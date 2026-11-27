@@ -3,15 +3,13 @@
 </template>
 
 <style>
-/* Used to keep the vanta.js background in place and overwrite the built-in position: absolute; */
+body {
+  background: #2a0909 url("/img/background/background.avif") center / cover no-repeat fixed;
+}
+
 #vanta-bg {
-  background: url("/img/background/background.avif") center center fixed !important;
-  background-size: cover;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  position: fixed;
+  inset: 0;
   z-index: -1;
 }
 </style>

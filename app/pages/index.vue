@@ -5,6 +5,14 @@
       :description="description"
       :links="[
         {
+          label: 'Donate',
+          to: '/donate',
+          size: 'lg',
+          icon: 'i-lucide-hand-coins',
+          color: 'neutral',
+          variant: 'subtle',
+        },
+        {
           label: 'Get Started',
           to: '/docs/getting-started',
           size: 'lg',
@@ -203,23 +211,28 @@
           " />
       </UPageSection>
 
-      <!-- Docker support -->
+      <!-- Deployment support -->
       <UPageSection
         v-bind="pageSectionUiReverse"
         orientation="horizontal"
         headline="Deployment"
-        title="Works Anywhere Docker Runs"
-        description="Deploy on your PC, home server, NAS, Unraid, or Synology. ARM or AMD CPU, if Docker runs on it, Reaparr runs on it."
+        title="Runs on Your Platform"
+        description="Run Reaparr on Windows, Linux, or macOS, or deploy it with Docker on a home server, NAS, Unraid, or Synology. Choose the setup that fits your system."
         :features="[
           {
-            title: 'Setup wizard',
-            description: 'Easy setup wizard to get you up and running in minutes.',
-            icon: 'i-lucide-terminal',
+            title: 'Desktop and Docker',
+            description: 'Install on Windows, Linux, or macOS, or run Reaparr in Docker.',
+            icon: 'i-lucide-monitor',
           },
           {
-            title: 'Platform agnostic',
-            description: 'Windows, Linux, macOS, Unraid, Synology — all supported.',
-            icon: 'i-lucide-globe',
+            title: 'NAS and home servers',
+            description: 'Docker deployments are supported on Synology, Unraid, and other compatible NAS and server platforms.',
+            icon: 'i-lucide-server',
+          },
+          {
+            title: 'Guided setup',
+            description: 'Follow the setup wizard to connect Plex and configure your downloads.',
+            icon: 'i-lucide-list-checks',
           },
         ]">
         <NuxtImg

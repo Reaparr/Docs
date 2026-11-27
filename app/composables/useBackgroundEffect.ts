@@ -1,5 +1,13 @@
 import { ref } from 'vue';
 
+interface VantaEffect {
+  destroy: () => void;
+  width: number;
+  height: number;
+  renderer?: { setPixelRatio: (ratio: number) => void };
+  onResize?: () => void;
+}
+
 declare global {
   interface Window {
     __vantaEffect?: { destroy: () => void } | null;
@@ -73,21 +81,30 @@ export function activateBackgroundEffect(): void {
     log('Creating Vanta WAVES effect');
 
     // @ts-expect-error - VANTA is loaded via script tag, so we need to ignore TypeScript checks
-    window.__vantaEffect = window.VANTA.WAVES({
+    const effect: VantaEffect = window.VANTA.WAVES({
       el,
       mouseControls: false,
       touchControls: false,
       gyroControls: false,
-      minHeight: 1000,
-      minWidth: 1200,
+      minHeight: 0,
+      minWidth: 0,
       scale: 1,
       scaleMobile: 1,
+      // Keep the static artwork visible where the wave mesh doesn't reach the viewport edges.
+      backgroundAlpha: 0,
       color: 0x880000,
       shininess: 43,
       waveHeight: 4,
       waveSpeed: 1.25,
       zoom: 0.65,
     });
+
+    // Keep the drawing buffer at or below 1080p without shrinking the on-screen canvas.
+    effect.onResize = () => {
+      effect.renderer?.setPixelRatio(Math.min(window.devicePixelRatio, 1920 / effect.width, 1080 / effect.height));
+    };
+    effect.onResize();
+    window.__vantaEffect = effect;
 
     _isAnimated.value = true;
     log('Effect created successfully');
