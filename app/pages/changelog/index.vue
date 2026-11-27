@@ -100,6 +100,7 @@ useSeoMeta({
 const { data: versions } = await useFetch(
   'https://api.github.com/repos/Reaparr/Reaparr/releases',
   {
+    server: false,
     transform: (
       data: Array<{
         name?: string;
