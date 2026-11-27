@@ -260,47 +260,26 @@ sudo chmod -R 755 /path/to/your/downloads
 ### Database Corruption
 
 **Symptoms**:
-- Reaparr won't start
-- Database errors in logs
-- Missing data after restart
+- Reaparr will not start.
+- Reaparr reports database errors in its logs.
+- Application data is missing after a restart.
 
-**Solutions**:
+**Database location:** Reaparr stores `ReaparrDB.db` and its SQLite sidecars in the config directory. Docker uses `/Config` inside the container; use the host directory mapped to `/Config` when working with files. Desktop installs use the OS configuration directory’s `Reaparr` folder. `REAPARR_CONFIG_PATH` overrides this location; see [Environment Variables](/docs/configuration/environment-variables).
 
-1. **Backup current database**:
-   ```bash
-   cp /path/to/config/reaparr.db /path/to/config/reaparr.db.backup
-   ```
+**Restore a backup:** Stop Reaparr first. Before replacing anything, copy the entire config directory to a separate safety location. Find a timestamped backup folder under `Database BackUp` in the config directory: for Docker, this is `/Config/Database BackUp/<timestamp>/` inside the container or the corresponding folder under the host’s `/Config` mount; on desktop, it is `<Reaparr config directory>/Database BackUp/<timestamp>/`. Replace the current `ReaparrDB.db` with the database from that one backup. If that backup contains `ReaparrDB.db-wal` or `ReaparrDB.db-shm`, restore those files from the same folder too; do not mix files from different backups. Keep Reaparr stopped while replacing SQLite files. Start it again and allow any pending migrations to finish.
 
-2. **Check database integrity**:
-   ```bash
-   sqlite3 /path/to/config/reaparr.db "PRAGMA integrity_check;"
-   ```
+Reaparr creates a timestamped local database backup before a database reset and some failed migrations. These backups are on the same device as the application data, so they are not a substitute for an off-device backup. For routine protection, stop Reaparr and copy the entire config directory to separate storage.
 
-3. **Restore from backup** (if available):
-   ```bash
-   # Stop Reaparr
-   docker stop reaparr
-   
-   # Restore backup
-   cp /path/to/config/backups/reaparr.db /path/to/config/reaparr.db
-   
-   # Start Reaparr
-   docker start reaparr
-   ```
+**Reset the database:** The app currently shows **Settings → Advanced → Database → Reset Database**, but its `/api/Settings/resetdb` endpoint only returns success and does not call the database reset operation. Do not rely on this button to back up or reset the database. For a corrupt database, use the restore procedure above; do not delete database files while Reaparr is running. Until the reset action is fixed, contact support before attempting a factory reset so you do not lose data without a recoverable backup.
 
-4. **Reset database** (last resort - loses all data):
-   ```bash
-   docker stop reaparr
-   rm /path/to/config/reaparr.db
-   docker start reaparr
-   ```
-
+If Reaparr cannot start or a restore fails, preserve the entire config directory and all recovery folders before seeking help.
 ### Slow Performance
 
-**Symptoms**: 
-- UI is sluggish
-- Downloads are slow
-- High CPU/RAM usage
+**Symptoms**:
+- UI is sluggish.
+- Downloads are slow.
+- High CPU/RAM usage.
+
 
 **Debugging Steps**:
 
@@ -449,11 +428,10 @@ netstat -an | grep ESTABLISHED
 
 ### Database Inspection
 
-Inspect the Reaparr database:
+If `sqlite3` is installed, inspect the Reaparr database while the app is stopped. Replace `/path/to/config` with the host directory mounted at `/Config` for Docker, or the Reaparr config directory for desktop installs.
 
 ```bash
-# Open database
-sqlite3 /path/to/config/reaparr.db
+sqlite3 /path/to/config/ReaparrDB.db
 
 # List tables
 .tables
@@ -461,27 +439,9 @@ sqlite3 /path/to/config/reaparr.db
 # Check schema
 .schema
 
-# Query example
-SELECT * FROM PlexServers;
-
 # Exit
 .quit
 ```
-
-## Getting Help
-
-If you've tried all the above steps and still have issues:
-
-### 1. Gather Information
-
-Before asking for help, collect:
-
-- **Reaparr version**: Check in Settings → About
-- **Docker version**: `docker --version`
-- **Operating system**: `uname -a` (Linux) or system info
-- **Docker compose file** or run command (remove sensitive data)
-- **Relevant log excerpts** (last 50-100 lines)
-- **Steps to reproduce** the issue
 
 ### 2. Search Existing Issues
 
@@ -514,21 +474,7 @@ Get real-time help:
 3. **Review logs periodically**: Catch issues early
 4. **Backup configuration**: Regularly backup `/Config` directory
 
-### Backup Strategy
-
-```bash
-# Create backup script
-#!/bin/bash
-DATE=$(date +%Y%m%d_%H%M%S)
-BACKUP_DIR="/backups/reaparr"
-CONFIG_DIR="/path/to/config"
-
-mkdir -p "$BACKUP_DIR"
-tar -czf "$BACKUP_DIR/reaparr-config-$DATE.tar.gz" "$CONFIG_DIR"
-
-# Keep only last 7 backups
-ls -t "$BACKUP_DIR"/reaparr-config-*.tar.gz | tail -n +8 | xargs rm -f
-```
+Database resets and some failed migrations create automatic local backups in timestamped subfolders of `Database BackUp` within the config directory. They help recover from a failed reset but are not off-device backups. Regularly copy the **entire config directory** to separate storage to protect settings and database data. In Docker, this is the host folder mounted at `/Config`; for desktop installs, it is the Reaparr config directory. Stop Reaparr before copying its SQLite database. For custom paths, see [Environment Variables](/docs/configuration/environment-variables).
 
 ### Monitoring
 
@@ -576,11 +522,10 @@ docker start reaparr
 |------|---------------|-------------|
 | Configuration | `/Config` | Main config directory |
 | Settings | `/Config/ReaparrSettings.json` | Application settings |
-| Database | `/Config/reaparr.db` | SQLite database |
+| Database | `/Config/ReaparrDB.db` | SQLite application database; desktop installs use the Reaparr config directory |
 | Logs | `/Config/Logs` | Log files |
 | Downloads | Varies | Your mapped download path |
-
-### Common Error Messages
+| Database backups | `/Config/Database BackUp/` | Timestamped recovery folders created during database resets |
 
 | Error | Likely Cause | Solution |
 |-------|-------------|----------|
