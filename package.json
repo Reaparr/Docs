@@ -9,7 +9,7 @@
 		"build": "nuxt build",
 		"generate": "nuxi generate",
 		"preview": "nuxi preview",
-		"npm-upgrade-packages": "npm-upgrade",
+		"npm-upgrade-packages": "ncu -i",
 		"typecheck": "vue-tsc --noEmit --pretty",
 		"typecheck-watch": "vue-tsc --noEmit --watch --pretty",
 		"lint": "eslint .",
