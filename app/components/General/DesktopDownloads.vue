@@ -1,17 +1,5 @@
 <template>
   <div class="my-4">
-    <p
-      v-if="release"
-      class="mb-2 text-sm text-muted">
-      Latest dev release:
-      <a
-        class="underline"
-        :href="release.html_url"
-        target="_blank"
-        rel="noreferrer">{{ release.tag_name }}</a>
-      — latest changes, may be unstable.
-    </p>
-
     <table class="w-full text-start">
       <thead>
         <tr class="border-b border-default">
@@ -42,7 +30,7 @@
             class="border-b border-default px-4 py-3 text-sm">
             <a
               class="text-primary underline"
-              :href="stableDownload(column.stableAsset)">Download {{ extension }}</a>
+              :href="stableDownload(column.stableAsset)">{{ column.label }} — Stable</a>
           </td>
         </tr>
         <tr>
@@ -58,7 +46,7 @@
             <a
               v-if="devAssets.get(column.devAsset)"
               class="text-primary underline"
-              :href="devAssets.get(column.devAsset)">Download {{ extension }}</a>
+              :href="devAssets.get(column.devAsset)">{{ column.label }} — Dev</a>
             <span
               v-else-if="!releases && !error"
               class="text-muted"
@@ -83,8 +71,6 @@
 type GitHubRelease = {
   draft: boolean;
   prerelease: boolean;
-  tag_name: string;
-  html_url: string;
   published_at: string;
   assets: Array<{
     name: string;
@@ -109,8 +95,8 @@ const columns = props.platform === 'windows'
       { label: 'Windows ARM64', stableAsset: 'Reaparr-win-arm64-stable-Setup.exe', devAsset: 'Reaparr-win-arm64-dev-Setup.exe' },
     ]
   : [
-      { label: 'Apple silicon', stableAsset: 'Reaparr-osx-arm64-stable-Setup.pkg', devAsset: 'Reaparr-osx-arm64-dev-Setup.pkg' },
-      { label: 'Intel Mac', stableAsset: 'Reaparr-osx-x64-stable-Setup.pkg', devAsset: 'Reaparr-osx-x64-dev-Setup.pkg' },
+      { label: 'macOS ARM64', stableAsset: 'Reaparr-osx-arm64-stable-Setup.pkg', devAsset: 'Reaparr-osx-arm64-dev-Setup.pkg' },
+      { label: 'macOS x64', stableAsset: 'Reaparr-osx-x64-stable-Setup.pkg', devAsset: 'Reaparr-osx-x64-dev-Setup.pkg' },
     ];
 
 const release = computed(() => [...(releases.value ?? [])]
@@ -124,8 +110,6 @@ const devAssets = computed(() => new Map(
     .filter((asset) => asset.state === 'uploaded')
     .map((asset) => [asset.name, asset.browser_download_url]),
 ));
-
-const extension = props.platform === 'windows' ? '.exe' : '.pkg';
 
 function stableDownload(assetName: string) {
   return `https://github.com/Reaparr/Reaparr/releases/latest/download/${assetName}`;

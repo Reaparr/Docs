@@ -17,14 +17,16 @@
       <UContainer>
         <UPage>
           <template #left>
-            <UPageAside>
+            <UPageAside :ui="{ root: 'lg:h-[calc(100dvh-var(--ui-header-height))] lg:!overflow-hidden', container: 'lg:flex lg:h-full lg:min-h-0 lg:flex-col', topBody: 'px-2' }">
               <template #top>
                 <UContentSearchButton :collapsed="false" />
               </template>
 
-              <UContentNavigation
-                :navigation="navigation"
-                highlight />
+              <div class="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain pe-6">
+                <UContentNavigation
+                  :navigation="navigation"
+                  highlight />
+              </div>
             </UPageAside>
           </template>
 
