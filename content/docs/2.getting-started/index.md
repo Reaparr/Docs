@@ -2,8 +2,8 @@
 title: Getting started
 description: This guide will help you get Reaparr up and running on your system. Follow the instructions for your platform to install and configure Reaparr, and start downloading media from your Plex servers in no time!
 seo:
-  title: Getting Started with Reaparr | Reaparr Docs
-  description: Install and configure Reaparr on Docker, Unraid, Windows, macOS, or Synology. Start downloading media from Plex servers in minutes.
+  title: Getting Started with Reaparr
+  description: Install Reaparr on Docker, Unraid, Linux, Windows, macOS, or Synology and start downloading media from Plex servers you can access.
 ---
 
 ## Reaparr variants
@@ -20,7 +20,7 @@ Two Docker image variants are available:
 Before installing Reaparr, make sure you have:
 
 - A **Plex account** with access to at least one Plex server
-- **Docker** installed on your system. The guides assume you already have Docker set up.
+- **Docker** installed on your system if you choose a Docker-based setup.
 
 ## Choose an installation method
 
@@ -30,6 +30,7 @@ Pick the guide that matches your setup:
 | -------- | ----- |
 | Docker (any OS) | [Docker installation](/docs/installation/docker) |
 | Unraid | [Unraid installation](/docs/installation/unraid) |
+| Linux | [Linux installation](/docs/installation/linux) |
 | Windows | [Windows installation](/docs/installation/windows) |
 | macOS | [macOS installation](/docs/installation/macos) |
 | Synology | [Synology installation](/docs/installation/synology) |

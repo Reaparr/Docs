@@ -1,6 +1,8 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { fileURLToPath } from 'url';
 
+const siteUrl = 'https://www.reaparr.rocks';
+
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/image', '@nuxt/ui', '@nuxt/content', '@vueuse/nuxt', '@nuxtjs/sitemap'],
   ssr: true,
@@ -48,12 +50,12 @@ export default defineNuxtConfig({
         },
         { name: 'color-scheme', content: 'dark only' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:site_name', content: 'Reaparr Docs' },
+        { property: 'og:site_name', content: 'Reaparr' },
         {
           property: 'og:description',
           content: 'Documentation website for the Reaparr project',
         },
-        { property: 'og:image', content: 'https://reaparr.rocks/og-image.png' },
+        { property: 'og:image', content: `${siteUrl}/og-image.png` },
         { name: 'twitter:card', content: 'summary_large_image' },
         {
           name: 'twitter:description',
@@ -61,7 +63,7 @@ export default defineNuxtConfig({
         },
         {
           name: 'twitter:image',
-          content: 'https://reaparr.rocks/og-image.png',
+          content: `${siteUrl}/og-image.png`,
         },
       ],
       link: [
@@ -78,8 +80,9 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   site: {
-    url: 'https://reaparr.rocks',
-    name: 'Reaparr Docs',
+    url: siteUrl,
+    name: 'Reaparr',
+    trailingSlash: false,
   },
 
   colorMode: {
@@ -96,7 +99,7 @@ export default defineNuxtConfig({
   },
 
   routeRules: {
-    '/docs': { redirect: '/docs/getting-started', prerender: false },
+    '/docs': { redirect: { to: '/docs/getting-started', statusCode: 301 }, prerender: false },
   },
 
   compatibilityDate: '2024-07-11',
@@ -147,6 +150,6 @@ export default defineNuxtConfig({
     provider: process.env.NODE_ENV === 'production' ? 'ipxStatic' : 'ipx',
   },
   sitemap: {
-    exclude: ['/_ipx/**'],
+    exclude: ['/docs', '/_ipx/**'],
   },
 });

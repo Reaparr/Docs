@@ -12,7 +12,7 @@ export const useNavigation = () => {
     {
       label: 'Docs',
       icon: 'i-lucide-book',
-      to: '/docs',
+      to: '/docs/getting-started',
       active: route.path.startsWith('/docs'),
     },
     {

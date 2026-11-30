@@ -38,6 +38,13 @@
 </template>
 
 <script setup lang="ts">
+const route = useRoute();
+const canonicalUrl = withSiteUrl(computed(() => route.path));
+
+useHead(() => ({
+  link: [{ rel: 'canonical', href: canonicalUrl.value }],
+}));
+
 const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('docs'), {
   transform: (data) => data.find((item) => item.path === '/docs')?.children || [],
 });

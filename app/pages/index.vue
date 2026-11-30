@@ -289,8 +289,10 @@ const pageSectionUiReverse = {
   },
 };
 
-const title = 'Reaparr';
-const description = 'Plex downloader that brings content from any server to yours!';
+const title = 'Reaparr: Open-Source Plex Media Downloader';
+const description = 'Reaparr downloads everything from the Plex servers you can access and saves them to your own server.';
+const homeUrl = withSiteUrl('/');
+const logoUrl = withSiteUrl('/favicon.svg');
 
 useSeoMeta({
   titleTemplate: '',
@@ -298,26 +300,28 @@ useSeoMeta({
   ogTitle: title,
   description,
   ogDescription: description,
-  ogImage: 'https://reaparr.rocks/og-image.png',
-  twitterCard: 'summary_large_image',
-  twitterImage: 'https://reaparr.rocks/og-image.png',
 });
 
-useHead({
+useHead(() => ({
   script: [
     {
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: 'Reaparr',
-        url: 'https://reaparr.rocks',
-        logo: 'https://reaparr.rocks/favicon.svg',
-        sameAs: ['https://github.com/Reaparr/Reaparr', 'https://discord.com/invite/k2KvDJbnNm'],
+        '@graph': [
+          { '@type': 'WebSite', name: 'Reaparr', url: homeUrl.value },
+          {
+            '@type': 'Organization',
+            name: 'Reaparr',
+            url: homeUrl.value,
+            logo: logoUrl.value,
+            sameAs: ['https://github.com/Reaparr/Reaparr', 'https://discord.com/invite/k2KvDJbnNm'],
+          },
+        ],
       }),
     },
   ],
-});
+}));
 
 const { openModal } = useImageModal();
 useImagePreloader();

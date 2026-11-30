@@ -72,20 +72,19 @@ const { data: surround } = await useAsyncData(`${route.path}-surround`, () => {
 
 const title = page.value.seo?.title || page.value.title;
 const description = page.value.seo?.description || page.value.description;
+const pageUrl = withSiteUrl(computed(() => route.path));
+const homeUrl = withSiteUrl('/');
 
 useSeoMeta({
   title,
   ogTitle: title,
   description,
   ogDescription: description,
-  ogImage: 'https://reaparr.rocks/og-image.png',
-  twitterCard: 'summary_large_image',
-  twitterImage: 'https://reaparr.rocks/og-image.png',
 });
 
 const isFaqPage = route.path === '/docs/faq';
 
-useHead({
+useHead(() => ({
   script: [
     {
       type: 'application/ld+json',
@@ -96,22 +95,22 @@ useHead({
               '@type': 'FAQPage',
               name: title,
               description,
-              url: `https://reaparr.rocks${route.path}`,
+              url: pageUrl.value,
             }
           : {
               '@context': 'https://schema.org',
               '@type': 'TechArticle',
               headline: title,
               description,
-              url: `https://reaparr.rocks${route.path}`,
+              url: pageUrl.value,
               isPartOf: {
                 '@type': 'WebSite',
-                name: 'Reaparr Docs',
-                url: 'https://reaparr.rocks',
+                name: 'Reaparr',
+                url: homeUrl.value,
               },
             },
       ),
     },
   ],
-});
+}));
 </script>
