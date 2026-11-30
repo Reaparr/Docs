@@ -151,5 +151,7 @@ export default defineNuxtConfig({
   },
   sitemap: {
     exclude: ['/docs', '/_ipx/**'],
+    // IPX modifier separators discovered in HTML are double-escaped in XML.
+    discoverImages: false,
   },
 });

@@ -49,6 +49,18 @@
 <script setup lang="ts">
 import { screenshots } from '~/composables';
 
+const title = 'Reaparr Screenshots';
+const description = 'See how Reaparr connects to Plex, lets you browse your media, and manages downloads to your own server.';
+
+useSeoMeta({
+  titleTemplate: '',
+  title,
+  description,
+  ogTitle: title,
+  ogDescription: description,
+  twitterDescription: description,
+});
+
 const { openModal } = useImageModal();
 const carousel = useTemplateRef('carousel');
 const activeIndex = ref(0);
