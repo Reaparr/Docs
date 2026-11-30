@@ -67,7 +67,7 @@
           src="/img/screenshots/demo-3-movies-library-1-poster-table.avif"
           width="800"
           height="450"
-          preload
+          loading="lazy"
           class="rounded-xl border border-default w-full cursor-zoom-in"
           alt="Movies library poster view"
           @click="
@@ -103,7 +103,7 @@
           height="450"
           class="rounded-xl border border-default w-full cursor-zoom-in"
           alt="Download screen"
-          preload
+          loading="lazy"
           @click="
             openModal({
               src: '/img/screenshots/demo-7-download-screen.avif',
@@ -135,6 +135,7 @@
           src="/img/screenshots/demo-5-settings-account-overview.avif"
           width="800"
           height="450"
+          loading="lazy"
           class="rounded-xl border border-default w-full cursor-zoom-in"
           alt="Account settings"
           @click="
@@ -168,6 +169,7 @@
           src="/img/screenshots/demo-5-settings-integration-overview.avif"
           width="800"
           height="450"
+          loading="lazy"
           class="rounded-xl border border-default w-full cursor-zoom-in"
           alt="Integration settings"
           @click="
@@ -201,6 +203,7 @@
           src="/img/screenshots/demo-5-settings-ui-language-select.avif"
           width="800"
           height="450"
+          loading="lazy"
           class="rounded-xl border border-default w-full cursor-zoom-in"
           alt="UI language settings"
           @click="
@@ -239,6 +242,7 @@
           src="/img/screenshots/demo-2-setup-1.avif"
           width="800"
           height="450"
+          loading="lazy"
           class="rounded-xl border border-default w-full cursor-zoom-in"
           alt="Setup screen"
           @click="
@@ -324,5 +328,4 @@ useHead(() => ({
 }));
 
 const { openModal } = useImageModal();
-useImagePreloader();
 </script>
