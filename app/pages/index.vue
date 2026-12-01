@@ -152,7 +152,7 @@
         orientation="horizontal"
         headline="Integration"
         title="Sonarr & Radarr Support"
-        description="Reaparr will act as an indexer and download client for Sonarr and Radarr. Add items to your Sonarr/Radarr queue and Reaparr will pick them up and process the downloads automatically."
+        description="Reaparr acts as an indexer and download client for Sonarr and Radarr, so you can use your Plex libraries as a media source."
         :features="[
           {
             title: 'Easy to setup',
@@ -161,8 +161,18 @@
           },
           {
             title: 'Media source for Sonarr/Radarr',
-            description: 'Acts as a source for media in Sonarr/Radarr, no more needing Torrents or Usenet indexers.',
+            description: 'Search accessible Plex libraries from Sonarr and Radarr and let Reaparr handle the downloads.',
             icon: 'i-lucide-database',
+          },
+        ]"
+        :links="[
+          {
+            label: 'Use Plex as a source for Sonarr and Radarr',
+            to: '/docs/integration/sonarr-radarr',
+            icon: 'i-lucide-arrow-right',
+            trailing: true,
+            color: 'neutral',
+            variant: 'subtle',
           },
         ]">
         <NuxtImg
@@ -294,7 +304,7 @@ const pageSectionUiReverse = {
 };
 
 const title = 'Reaparr: Open-Source Plex Media Downloader';
-const description = 'Reaparr downloads everything from the Plex servers you can access and saves them to your own server.';
+const description = 'Reaparr is a self-hosted Plex media downloader. Choose movies, TV shows, music, and photos from Plex servers you can access and save them to your own devices.';
 const homeUrl = withSiteUrl('/');
 const logoUrl = withSiteUrl('/favicon.svg');
 
@@ -304,6 +314,7 @@ useSeoMeta({
   ogTitle: title,
   description,
   ogDescription: description,
+  twitterDescription: description,
 });
 
 useHead(() => ({
