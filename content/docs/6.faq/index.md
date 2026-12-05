@@ -35,6 +35,7 @@ items:
 - [Docker](/docs/installation/docker)
 - [Unraid](/docs/installation/unraid)
 - [Windows](/docs/installation/windows)
+- [Linux](/docs/installation/linux)
 - [macOS](/docs/installation/macos)
 - [Synology](/docs/installation/synology)
 

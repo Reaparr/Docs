@@ -53,7 +53,8 @@
         <UChangelogVersion
           v-for="version in versions"
           :key="version.tag"
-          v-bind="version"
+          :title="version.title"
+          :date="version.date"
           :to="version.releaseUrl"
           :ui="{
             root: 'flex items-start',
@@ -74,11 +75,9 @@
             </NuxtLink>
           </template>
           <template #body>
-            <ClientOnly>
-              <MDC
-                v-if="version.markdown"
-                :value="version.markdown" />
-            </ClientOnly>
+            <MDC
+              v-if="version.markdown"
+              :value="version.markdown" />
           </template>
         </UChangelogVersion>
       </UChangelogVersions>
@@ -97,13 +96,12 @@ useSeoMeta({
 const { data: versions } = await useFetch(
   'https://api.github.com/repos/Reaparr/Reaparr/releases',
   {
-    server: false,
     transform: (
       data: Array<{
         name?: string;
         tag_name: string;
         published_at: string;
-        body: string;
+        body: string | null;
         html_url: string;
       }>,
     ) => {
@@ -111,12 +109,11 @@ const { data: versions } = await useFetch(
         tag: release.tag_name,
         title: release.name || release.tag_name,
         date: release.published_at,
-        markdown: release.body.replace(
+        markdown: (release.body ?? '').replace(
           /^# \[[^\]]+\]\([^)]+\) \(\d{4}-\d{2}-\d{2}\)\n+/m,
           '',
         ),
         releaseUrl: release.html_url,
-        release: release,
       }));
     },
   },

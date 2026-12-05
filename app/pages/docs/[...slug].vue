@@ -64,7 +64,7 @@ if (!page.value) {
   });
 }
 
-const { data: surround } = await useAsyncData(`${route.path}-surround`, () => {
+const { data: surround } = await useAsyncData(`docs-surround:${encodeURIComponent(route.path)}`, () => {
   return queryCollectionItemSurroundings('docs', route.path, {
     fields: ['description'],
   });
