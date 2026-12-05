@@ -1,36 +1,28 @@
 ---
 title: Getting started
-description: This guide will help you get Reaparr up and running on your system. Follow the instructions for your platform to install and configure Reaparr, and start downloading media from your Plex servers in no time!
+description: Choose a release channel and find the installation guide for the computer, server, or NAS that will run Reaparr.
 seo:
   title: Getting Started with Reaparr
   description: Install Reaparr on Docker, Unraid, Linux, Windows, macOS, or Synology and start downloading media from Plex servers you can access.
 ---
 
-## Reaparr variants
+Install Reaparr on a computer, server, or NAS. Once it’s running, you can use it from your phone’s browser. There’s no Reaparr app to install on iOS or Android, and your phone doesn’t run Reaparr itself.
 
-Two Docker image variants are available:
+## Release channels
 
-| Tag | Description | Command                               |
-| --- | ----------- |---------------------------------------|
-| [latest](https://hub.docker.com/r/reaparr/reaparr/tags?page=1&ordering=last_updated) | Stable — recommended for most users |  `docker pull reaparr/reaparr:latest` |
-| [dev](https://hub.docker.com/r/reaparr/reaparr/tags?page=1&ordering=last_updated) | Development — latest changes, may be unstable | `docker pull reaparr/reaparr:dev`     |
+| Channel | When to choose it |
+| --- | --- |
+| **Stable (recommended)** | Recommended for most users  |
+| **Development** | Latest changes, bug fixes and new features but may be unstable. |
 
 ## Prerequisites
 
-Before installing Reaparr, make sure you have:
-
-- A **Plex account** with access to at least one Plex server
-- **Docker** installed on your system if you choose a Docker-based setup.
+- A **Plex account** with access to at least one Plex server.
+- A **supported computer, server, or NAS** with enough storage for your downloads.
 
 ## Choose an installation method
 
-Pick the guide that matches your setup:
+Choose the guide for the machine that will run Reaparr, not the device you’re reading this on.
 
-| Platform | Guide |
-| -------- | ----- |
-| Docker (any OS) | [Docker installation](/docs/installation/docker) |
-| Unraid | [Unraid installation](/docs/installation/unraid) |
-| Linux | [Linux installation](/docs/installation/linux) |
-| Windows | [Windows installation](/docs/installation/windows) |
-| macOS | [macOS installation](/docs/installation/macos) |
-| Synology | [Synology installation](/docs/installation/synology) |
+::install-platform-chooser
+::
