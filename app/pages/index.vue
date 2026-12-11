@@ -39,13 +39,32 @@
     </UPageHero>
 
     <div>
+      <UPageSection
+        v-bind="pageSectionUi"
+        title="Download Files from a Plex Server"
+        description="Browse Plex libraries you can access, choose the movies, TV shows, music, or photos you want, and pick a destination folder on your computer, home server, or NAS. Unlike offline downloads in the Plex app, Reaparr saves media files you can use outside Plex."
+        :links="[
+          {
+            label: 'Get Started',
+            to: '/docs/getting-started',
+            icon: 'i-lucide-arrow-right',
+            trailing: true,
+          },
+          {
+            label: 'Explore Reaparr features',
+            to: '/docs/overview/features',
+            color: 'neutral',
+            variant: 'subtle',
+          },
+        ]" />
+
       <!-- Library Feature -->
       <UPageSection
         v-bind="pageSectionUi"
         orientation="horizontal"
         headline="Library"
-        title="Your Library, Your Way"
-        description="Browse your entire media collection in a rich poster grid or a compact table view. Filter and sort by any attribute, then choose exactly what to download and where it goes."
+        title="Download into your Plex library"
+        description="Browse any media collection in a rich poster grid or a compact table view. Filter and sort by any attribute, then choose exactly what to download and where it goes."
         :features="[
           {
             title: 'Poster & table views',
@@ -68,7 +87,7 @@
           width="800"
           height="450"
           loading="lazy"
-          class="rounded-xl border border-default w-full cursor-zoom-in"
+          class="rounded-xl border border-default w-full cursor-pointer"
           alt="Movies library poster view"
           @click="
             openModal({
@@ -101,7 +120,7 @@
           src="/img/screenshots/demo-7-download-screen.avif"
           width="800"
           height="450"
-          class="rounded-xl border border-default w-full cursor-zoom-in"
+          class="rounded-xl border border-default w-full cursor-pointer"
           alt="Download screen"
           loading="lazy"
           @click="
@@ -136,7 +155,7 @@
           width="800"
           height="450"
           loading="lazy"
-          class="rounded-xl border border-default w-full cursor-zoom-in"
+          class="rounded-xl border border-default w-full cursor-pointer"
           alt="Account settings"
           @click="
             openModal({
@@ -180,7 +199,7 @@
           width="800"
           height="450"
           loading="lazy"
-          class="rounded-xl border border-default w-full cursor-zoom-in"
+          class="rounded-xl border border-default w-full cursor-pointer"
           alt="Integration settings"
           @click="
             openModal({
@@ -214,7 +233,7 @@
           width="800"
           height="450"
           loading="lazy"
-          class="rounded-xl border border-default w-full cursor-zoom-in"
+          class="rounded-xl border border-default w-full cursor-pointer"
           alt="UI language settings"
           @click="
             openModal({

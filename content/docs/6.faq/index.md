@@ -53,7 +53,7 @@ Password: `R€Aℙℙ@rr69`
 4. Start Reaparr again, and you will be able to log in with the default username and password
 
 #name-change
-We received a trademark complaint from Plex Inc., so we had to change the name.
+**PlexRipper is now Reaparr.** We changed the name after receiving a trademark complaint from Plex Inc. If you’re looking for the current version, see [Getting Started](/docs/getting-started) for installation options.
 
 The new name, Reaparr, is a play on "Reaper" (as in the Grim Reaper), with an extra arr to match the naming style of projects like Sonarr and Radarr. 
 

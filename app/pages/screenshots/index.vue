@@ -5,13 +5,15 @@
       arrows
       fade
       :items="screenshots"
-      :prev="{ onClick: onClickPrev }"
-      :next="{ onClick: onClickNext }"
       class="pt-6"
       @select="onSelect">
-      <template #default="{ item }">
-        <div
-          class="relative w-full cursor-zoom-in"
+      <template #default="{ item, index }">
+        <button
+          type="button"
+          class="relative block w-full cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+          :tabindex="activeIndex === index ? 0 : -1"
+          :aria-label="`Enlarge image: ${item.text}`"
+          aria-haspopup="dialog"
           @click="openModal(item)">
           <NuxtImg
             :src="item.src"
@@ -19,29 +21,30 @@
             height="720"
             class="w-full h-auto rounded-lg object-contain cursor-pointer"
             :alt="item.text" />
-          <div class="absolute bottom-0 left-0 right-0 rounded-b-lg bg-black/50 px-4 py-2">
-            <p class="text-white text-sm text-center">
-              {{ item.text }}
-            </p>
-          </div>
-        </div>
+          <span class="absolute inset-x-0 bottom-0 block rounded-b-lg bg-black/50 px-4 py-2 text-center text-sm text-white">
+            {{ item.text }}
+          </span>
+        </button>
       </template>
     </UCarousel>
 
     <div class="flex gap-2 justify-center flex-wrap pt-4">
-      <div
+      <button
         v-for="(item, index) in screenshots"
-        :key="index"
-        class="size-14 cursor-pointer rounded-lg ring-2 ring-transparent transition-all hover:ring-red-500 hover:shadow-[0_0_8px_2px_rgba(239,68,68,0.7)]"
+        :key="item.src"
+        type="button"
+        :aria-label="`Show screenshot ${index + 1}: ${item.text}`"
+        :aria-current="activeIndex === index ? 'true' : undefined"
+        class="size-14 cursor-pointer rounded-lg ring-2 ring-transparent transition-all hover:ring-red-500 hover:shadow-[0_0_8px_2px_rgba(239,68,68,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         :class="activeIndex === index ? 'ring-red-500 shadow-[0_0_8px_2px_rgba(239,68,68,0.7)] animate-pulse-ring' : ''"
         @click="select(index)">
         <NuxtImg
           :src="item.src"
           width="56"
           height="56"
-          :alt="item.text"
+          alt=""
           class="rounded-lg w-full h-full object-cover" />
-      </div>
+      </button>
     </div>
   </UContainer>
 </template>
@@ -65,18 +68,11 @@ const { openModal } = useImageModal();
 const carousel = useTemplateRef('carousel');
 const activeIndex = ref(0);
 
-function onClickPrev() {
-  activeIndex.value--;
-}
-function onClickNext() {
-  activeIndex.value++;
-}
 function onSelect(index: number) {
   activeIndex.value = index;
 }
 
 function select(index: number) {
-  activeIndex.value = index;
   carousel.value?.emblaApi?.scrollTo(index);
 }
 </script>

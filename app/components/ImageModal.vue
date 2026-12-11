@@ -3,22 +3,27 @@
     v-model:open="modalOpen"
     title="Image Preview"
     :description="selectedImage?.text"
+    :close="false"
     :ui="{ content: 'max-w-[100vw] w-fit z-[100]', overlay: 'z-[99]', header: 'sr-only', body: 'p-0' }">
-    <template #body>
-      <div
-        class="relative"
-        :style="containerStyle">
+    <template #body="{ close }">
+      <figure class="relative m-0">
         <img
           :src="modalSrc"
           :alt="selectedImage?.text"
-          class="block w-full h-full object-contain rounded-lg"
-          @load="onImageLoad">
-        <div class="absolute bottom-0 left-0 right-0 rounded-b-lg bg-black/25 px-4 py-2">
-          <p class="text-white text-sm text-center">
-            {{ selectedImage?.text }}
-          </p>
-        </div>
-      </div>
+          class="mx-auto block h-auto w-auto max-h-[78dvh] max-w-[90vw] object-contain rounded-t-lg">
+        <UButton
+          type="button"
+          icon="i-lucide-x"
+          color="neutral"
+          aria-label="Close image preview"
+          class="absolute end-2 top-2"
+          @click="close" />
+        <figcaption
+          v-if="selectedImage?.text"
+          class="mx-auto max-w-[min(90vw,65ch)] px-4 py-3 text-center text-sm text-toned">
+          {{ selectedImage.text }}
+        </figcaption>
+      </figure>
     </template>
   </UModal>
 </template>
@@ -27,28 +32,4 @@
 const { modalOpen, selectedImage } = useImageModal();
 
 const modalSrc = computed(() => selectedImage.value?.src ?? '');
-
-const naturalRatio = ref<number | null>(null);
-
-watch(selectedImage, () => {
-  naturalRatio.value = null;
-});
-
-function onImageLoad(e: Event) {
-  const img = e.target as HTMLImageElement;
-  naturalRatio.value = img.naturalWidth / img.naturalHeight;
-}
-
-const containerStyle = computed(() => {
-  if (!naturalRatio.value) return { width: '90vw', height: '85vh' };
-  // Fit within 90vw × 85vh preserving ratio
-  // Try width-first: height = 90vw / ratio
-  const heightIfFullWidth = `${90 / naturalRatio.value}vw`;
-  // If that height exceeds 85vh, go height-first: width = 85vh * ratio
-  const widthIfFullHeight = `${85 * naturalRatio.value}vh`;
-  return {
-    width: `min(90vw, ${widthIfFullHeight})`,
-    height: `min(85vh, ${heightIfFullWidth})`,
-  };
-});
 </script>

@@ -1,10 +1,16 @@
 <template>
   <div class="min-h-screen xl:grid xl:grid-cols-2">
     <UPageSection
-      title="Reaparr Changelog"
-      description="Browse the latest Reaparr releases and updates."
+      title="Reaparr Releases & Changelog"
+      description="Find the latest stable Reaparr release and read the release notes."
       orientation="vertical"
       :links="[
+        {
+          label: 'Latest stable release',
+          icon: 'i-lucide-download',
+          size: 'md',
+          to: 'https://github.com/Reaparr/Reaparr/releases/latest',
+        },
         {
           label: 'Documentation',
           icon: 'i-lucide-book-open',
@@ -25,7 +31,7 @@
       <template #title>
         <div class="flex items-center gap-2">
           <ReaparrLogo :size="32" />
-          <span>Reaparr Changelog</span>
+          <span>Reaparr Releases &amp; Changelog</span>
         </div>
       </template>
       <template #top>
@@ -87,10 +93,10 @@
 
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Changelog',
-  ogTitle: 'Changelog | Reaparr Docs',
-  description: 'Browse the latest Reaparr releases and updates.',
-  ogDescription: 'Browse the latest Reaparr releases and updates.',
+  title: 'Reaparr Releases & Changelog',
+  ogTitle: 'Reaparr Releases & Changelog | Reaparr Docs',
+  description: 'Find the latest stable Reaparr release and read the release notes.',
+  ogDescription: 'Find the latest stable Reaparr release and read the release notes.',
 });
 
 const { data: versions } = await useFetch(

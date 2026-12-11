@@ -28,6 +28,12 @@ export const useNavigation = () => {
       active: route.path.startsWith('/changelog'),
     },
     {
+      label: 'Media',
+      icon: 'i-lucide-newspaper',
+      to: '/media',
+      active: route.path === '/media',
+    },
+    {
       label: 'Credits',
       icon: 'i-lucide-heart',
       to: '/credits',
@@ -56,6 +62,11 @@ export const useNavigation = () => {
       label: 'Changelog',
       icon: 'i-lucide-history',
       to: '/changelog',
+    },
+    {
+      label: 'Media',
+      icon: 'i-lucide-newspaper',
+      to: '/media',
     },
     {
       label: 'Credits',
