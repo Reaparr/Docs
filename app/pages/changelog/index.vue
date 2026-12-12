@@ -12,11 +12,23 @@
           to: 'https://github.com/Reaparr/Reaparr/releases/latest',
         },
         {
-          label: 'Documentation',
+          label: 'Installation options',
           icon: 'i-lucide-book-open',
           variant: 'ghost',
           size: 'md',
-          to: '/docs/getting-started',
+          to: '/docs/getting-started#choose-an-installation-method',
+        },
+        {
+          label: 'Docker Stable',
+          variant: 'ghost',
+          size: 'md',
+          to: '/docs/installation/docker#stable',
+        },
+        {
+          label: 'Docker Dev',
+          variant: 'ghost',
+          size: 'md',
+          to: '/docs/installation/docker#dev',
         },
       ]"
       :ui="{

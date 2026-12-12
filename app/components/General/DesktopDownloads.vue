@@ -26,26 +26,25 @@
           </ProseA>
         </ProseTd>
         <ProseTd>
-          <ProseA
-            v-if="devAssets.get(build.devAsset)"
-            :href="devAssets.get(build.devAsset)"
-            class="wrap-anywhere">
-            {{ build.devAsset }}
-          </ProseA>
+          <template v-if="devVersion">
+            <ProseA
+              :href="`https://github.com/Reaparr/Reaparr/releases/download/${devVersion}/${build.devAsset}`"
+              class="wrap-anywhere">
+              {{ build.devAsset }}
+            </ProseA>
+            <span class="block text-sm text-muted">{{ devVersion }}</span>
+          </template>
           <span
-            v-else-if="!releases && !error"
+            v-else-if="status === 'pending'"
             class="text-muted"
-            role="status">Checking GitHub…</span>
+            role="status">Loading downloads…</span>
           <ProseA
-            v-else-if="error"
+            v-else
             href="https://github.com/Reaparr/Reaparr/releases"
             target="_blank"
             rel="noreferrer">
             Browse releases
           </ProseA>
-          <span
-            v-else
-            class="text-muted">Not available</span>
         </ProseTd>
       </ProseTr>
     </ProseTbody>
@@ -53,26 +52,17 @@
 </template>
 
 <script setup lang="ts">
-type GitHubRelease = {
-  draft: boolean;
-  prerelease: boolean;
-  published_at: string;
-  assets: Array<{
-    name: string;
-    state: string;
-    browser_download_url: string;
-  }>;
-};
-
 const props = defineProps<{ platform: 'windows' | 'macos' | 'linux' }>();
 
-const { data: releases, error } = await useFetch<GitHubRelease[]>(
-  'https://api.github.com/repos/Reaparr/Reaparr/releases?per_page=10',
-  {
-    server: false,
-    lazy: true,
-  },
+const { data: badge, status } = await useFetch<{ value?: string }>(
+  'https://img.shields.io/github/v/release/Reaparr/Reaparr.json?include_prereleases&filter=v*-dev.*&sort=date',
+  { key: 'reaparr-dev-release', server: false, lazy: true, timeout: 5000, retry: 0 },
 );
+
+const devVersion = computed(() => {
+  const tag = badge.value?.value;
+  return typeof tag === 'string' && /^v\d+\.\d+\.\d+-dev\.\d+$/.test(tag) ? tag : null;
+});
 
 const builds = {
   windows: [
@@ -88,18 +78,6 @@ const builds = {
     { label: 'ARM64', stableAsset: 'Reaparr-linux-arm64-stable.AppImage', devAsset: 'Reaparr-linux-arm64-dev.AppImage' },
   ],
 }[props.platform];
-
-const release = computed(() => [...(releases.value ?? [])]
-  .filter((candidate) => candidate.prerelease && !candidate.draft)
-  .sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))
-  .find((candidate) => builds.some((build) => candidate.assets.some((asset) =>
-    asset.name === build.devAsset && asset.state === 'uploaded'))));
-
-const devAssets = computed(() => new Map(
-  (release.value?.assets ?? [])
-    .filter((asset) => asset.state === 'uploaded')
-    .map((asset) => [asset.name, asset.browser_download_url]),
-));
 
 function stableDownload(assetName: string) {
   return `https://github.com/Reaparr/Reaparr/releases/latest/download/${assetName}`;

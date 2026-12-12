@@ -5,13 +5,7 @@
     type="multiple"
     value-key="slot"
     :unmount-on-hide="false"
-    aria-label="Feature highlights"
-    class="my-6 rounded-xl border border-default bg-elevated px-2 py-1 sm:px-3"
-    :ui="{
-      trigger: 'min-h-11 rounded-md px-3 text-highlighted hover:bg-muted hover:text-primary data-[state=open]:text-primary sm:text-base',
-      content: 'motion-reduce:animate-none',
-      trailingIcon: 'text-primary motion-reduce:transition-none',
-    }">
+    aria-label="Feature highlights">
     <template #default="{ item }">
       <span
         :id="item.slot"
@@ -22,10 +16,8 @@
     <template
       v-for="item in items"
       :key="item.slot"
-      #[item.slot]>
-      <div class="grid gap-4 px-3 pt-1 pb-5 text-sm text-toned sm:text-base [&>p]:my-0 [&>p]:max-w-prose [&>p]:leading-relaxed [&>figure]:my-0">
-        <slot :name="item.slot" />
-      </div>
+      #[`${item.slot}-body`]>
+      <slot :name="item.slot" />
     </template>
   </UAccordion>
 </template>

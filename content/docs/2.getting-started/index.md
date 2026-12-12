@@ -15,6 +15,8 @@ Install Reaparr on a computer, server, or NAS. Once it’s running, you can use 
 | **Stable (recommended)** | Recommended for most users  |
 | **Development** | Latest changes, bug fixes and new features but may be unstable. |
 
+Already using Reaparr? [How to switch between Stable and Dev](/docs/faq#switching-channels).
+
 ## Prerequisites
 
 - A **Plex account** with access to at least one Plex server.

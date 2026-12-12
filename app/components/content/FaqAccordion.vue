@@ -3,41 +3,37 @@
     v-model="activeItems"
     :items="items"
     type="multiple"
-    :unmount-on-hide="false"
-    :ui="{
-      item: 'border-b border-default last:border-b-0 transition-colors duration-200',
-      trigger: 'group flex-1 flex items-center gap-1.5 font-medium text-sm py-3.5 focus-visible:outline-primary min-w-0 group-data-[state=open]:text-primary',
-      body: 'text-sm pb-3.5 pl-3 border-l-2 border-primary/40 ml-0.5',
-    }"
-    @update:model-value="onAccordionChange">
-    <template
-      v-if="isMounted"
-      #default="{ item, open }">
-      <div class="flex items-center justify-between w-full gap-2 pr-2">
-        <span :class="['flex-1 transition-colors duration-200', open ? 'text-primary font-semibold' : '']">{{ item.label }}</span>
+    :unmount-on-hide="false">
+    <template #default="{ item }">
+      <span
+        :id="item.value"
+        class="scroll-mt-[calc(var(--ui-header-height)+1rem)]">
+        {{ item.label }}
+      </span>
+    </template>
+    <template #trailing="{ item }">
+      <span class="ms-auto flex shrink-0 items-center gap-2">
         <UButton
-          :icon="
-            copiedItem === item.value ? 'i-heroicons-check' : 'i-heroicons-link'
-          "
+          v-if="isMounted"
+          :icon="copiedItem === item.value ? 'i-lucide-check' : 'i-lucide-link'"
           color="neutral"
           variant="ghost"
           size="xs"
-          class="copy-link-button"
-          :title="
-            copiedItem === item.value
-              ? 'Link copied!'
-              : 'Copy link to this question'
-          "
-          @click.stop="copyLink($event, item.value)" />
-      </div>
+          class="cursor-pointer text-muted hover:text-highlighted"
+          :aria-label="`Copy link to ${item.label}`"
+          :title="copiedItem === item.value ? 'Link copied!' : 'Copy link to this question'"
+          @keydown.stop
+          @click.stop.prevent="copyLink(item.value)" />
+        <UIcon
+          name="i-lucide-chevron-down"
+          class="size-5 text-primary transition-transform duration-200 group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
+      </span>
     </template>
     <template
-      v-for="(item, index) in items"
-      :key="item.value || index"
-      #[item.slot]>
-      <div :id="item.value">
-        <slot :name="item.slot" />
-      </div>
+      v-for="item in items"
+      :key="item.value"
+      #[`${item.slot}-body`]>
+      <slot :name="item.slot" />
     </template>
   </UAccordion>
 </template>
@@ -46,25 +42,18 @@
 import type { AccordionItem } from '#ui/types';
 
 interface Props {
-  items: AccordionItem[];
+  items: (AccordionItem & { slot: string; value: string })[];
 }
 
 const props = defineProps<Props>();
 const route = useRoute();
-const router = useRouter();
 const toast = useToast();
-const nuxtApp = useNuxtApp();
 
 const activeItems = ref<string[]>([]);
 const copiedItem = ref<string | null>(null);
 const isMounted = ref(false);
 
-const copyLink = async (event: Event, value?: string) => {
-  event.stopPropagation();
-  event.preventDefault();
-
-  if (!value) return;
-
+const copyLink = async (value: string) => {
   const url = `${window.location.origin}${route.path}#${value}`;
 
   try {
@@ -92,98 +81,18 @@ const copyLink = async (event: Event, value?: string) => {
   }
 };
 
-// Check if this accordion contains the target hash item
-const hasHashItem = (hash: string) => {
-  const itemValue = hash.replace('#', '');
-  return props.items.some((i) => i.value === itemValue);
-};
-
-// Handle accordion changes and update URL hash
-function onAccordionChange(value: string | string[] | undefined) {
-  if (value === undefined)
-    return;
-  // Convert to array if needed
-  const values = Array.isArray(value) ? value : [value];
-
-  // Find the last opened item that belongs to this accordion
-  const lastOpenedItem = values[values.length - 1];
-
-  if (lastOpenedItem && hasHashItem('#' + lastOpenedItem)) {
-    router.replace({ hash: '#' + lastOpenedItem });
-  }
-}
-
-// Handle initial hash on page load
 onMounted(() => {
   isMounted.value = true;
-});
+  watch(() => route.hash, async (hash) => {
+    const question = hash.slice(1);
+    if (!props.items.some((item) => item.value === question)) return;
 
-// Handle hash navigation after page finishes loading
-nuxtApp.hook('page:finish', () => {
-  if (route.hash && hasHashItem(route.hash)) {
-    const itemValue = route.hash.replace('#', '');
-
-    // Add to active items (keep existing items open)
-    if (!activeItems.value.includes(itemValue)) {
-      activeItems.value = [...activeItems.value, itemValue];
+    if (!activeItems.value.includes(question)) {
+      activeItems.value = [...activeItems.value, question];
     }
 
-    // Scroll to the item after a delay to ensure accordion is expanded
-    setTimeout(() => {
-      const targetElement = document.getElementById(itemValue);
-      if (!targetElement) return;
-
-      // Calculate position relative to viewport
-      const elementTop
-        = targetElement.getBoundingClientRect().top + window.scrollY;
-      const offset = 80; // Offset for header and spacing
-
-      window.scrollTo({
-        top: elementTop - offset,
-        behavior: 'smooth',
-      });
-    }, 500);
-  }
+    await nextTick();
+    document.getElementById(question)?.scrollIntoView();
+  }, { immediate: true });
 });
-
-// Watch for hash changes (back/forward navigation)
-watch(
-  () => route.hash,
-  (newHash) => {
-    if (newHash && hasHashItem(newHash)) {
-      const itemValue = newHash.replace('#', '');
-
-      // Add to active items (keep existing items open for back/forward)
-      if (!activeItems.value.includes(itemValue)) {
-        activeItems.value = [...activeItems.value, itemValue];
-      }
-
-      setTimeout(() => {
-        const targetElement = document.getElementById(itemValue);
-        if (!targetElement) return;
-
-        const elementTop
-          = targetElement.getBoundingClientRect().top + window.scrollY;
-        const offset = 80;
-
-        window.scrollTo({
-          top: elementTop - offset,
-          behavior: 'smooth',
-        });
-      }, 300);
-    }
-  },
-);
 </script>
-
-<style scoped>
-.copy-link-button {
-  opacity: 0.6;
-  transition: opacity 0.2s ease;
-  cursor: pointer;
-}
-
-.copy-link-button:hover {
-  opacity: 1;
-}
-</style>

@@ -10,6 +10,15 @@ export default defineAppConfig({
     main: {
       base: 'bg-stone-950/90',
     },
+    accordion: {
+      slots: {
+        root: 'my-6 rounded-xl border border-default bg-elevated px-2 py-1 sm:px-3',
+        trigger: 'min-h-11 rounded-md px-3 text-highlighted hover:bg-muted hover:text-primary data-[state=open]:text-primary sm:text-base',
+        content: 'motion-reduce:animate-none',
+        trailingIcon: 'text-primary motion-reduce:transition-none',
+        body: 'grid grid-cols-1 gap-4 px-3 pt-1 pb-5 text-sm text-toned sm:text-base [&>p]:my-0 [&>p]:max-w-prose [&>p]:leading-relaxed [&>figure]:my-0 [&>ul]:my-0 [&>ol]:my-0',
+      },
+    },
     pageCTA: {
       variants: {
         variant: {

@@ -26,9 +26,12 @@ items:
   - label: How is Reaparr spelled?
     slot: spelling
     value: spelling
-  - label: What is the difference between Reaparr stable and dev?
+  - label: What’s the difference between Stable and Dev?
     slot: stable-dev
     value: stable-dev
+  - label: How do I switch between Stable and Dev?
+    slot: switching-channels
+    value: switching-channels
 ---
 
 #platforms
@@ -66,7 +69,14 @@ We chose it because:
 Ah yes, the main question in life. Even I, as its almighty creator, am not too sure. But in my infinite, most likely misspelling, wisdom have settled on "Reaparr".
 
 #stable-dev
-The dev branch contains all the latest under development changes.
+**Stable** is the recommended release for everyday use. **Dev** includes fixes and features before they reach Stable, but you may run into bugs.
+
+#switching-channels
+**Back up your configuration first.** Stop Reaparr and copy the entire [configuration directory](/docs/configuration/environment-variables) to separate storage. If you use Docker, copy the host folder mounted at `/Config`.
+
+**Switching to Dev:** Choose the Dev build in your [installation guide](/docs/getting-started#choose-an-installation-method). On desktop, install the Dev version for your platform. For Docker, change the image tag from `latest` to `dev` and recreate the container with the same folder mappings.
+
+**Returning to Stable:** Some database migrations are one-way. Don’t open a database used by a newer Dev build with an older Stable build. Stop Reaparr, restore the configuration backup you made before switching, then start the Stable version that created it. Settings and database changes made since that backup won’t be restored.
 
 ::
 
