@@ -14,19 +14,19 @@
     <p class="mt-6 max-w-prose text-lg text-toned">
       {{ description }}
     </p>
-    <nav
-      aria-label="Installation guides"
-      class="my-6 flex flex-wrap gap-2">
-      <UButton
-        v-for="platform in platforms"
-        :key="platform.slug"
-        :label="platform.label"
-        :icon="platform.icon"
-        :to="`/docs/installation/${platform.slug}`"
-        color="neutral"
-        variant="subtle"
-        size="lg" />
-    </nav>
+    <section
+      aria-labelledby="choose-an-installation-method"
+      class="my-8 space-y-4">
+      <h2
+        id="choose-an-installation-method"
+        class="text-2xl font-semibold text-highlighted">
+        Choose an installation method
+      </h2>
+      <p class="text-toned">
+        Choose the guide for the machine that will run Reaparr, not the device you’re reading this on.
+      </p>
+      <InstallPlatformChooser />
+    </section>
     <div class="flex flex-wrap gap-4">
       <UButton
         label="Explore features"
@@ -44,10 +44,8 @@
 </template>
 
 <script setup lang="ts">
-import { containerPlatforms, desktopPlatforms } from '~/composables';
 import { trailerPoster, trailerSources } from '~/utils/trailer';
 
-const platforms = [...desktopPlatforms, ...containerPlatforms];
 const title = 'Reaparr launch trailer';
 const description = 'See how Reaparr compares Plex libraries, finds missing episodes and downloads them to your computer, home server or NAS. Watch how Sonarr and Radarr automate the process.';
 const url = withSiteUrl('/trailer');
