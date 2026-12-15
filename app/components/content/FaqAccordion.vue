@@ -1,7 +1,9 @@
 <template>
   <UAccordion
     v-model="activeItems"
-    :items="items"
+    :items="filteredItems"
+    :hidden="!filteredItems.length"
+    class="faq-group"
     type="multiple"
     :unmount-on-hide="false">
     <template #default="{ item }">
@@ -11,29 +13,17 @@
         {{ item.label }}
       </span>
     </template>
-    <template #trailing="{ item }">
-      <span class="ms-auto flex shrink-0 items-center gap-2">
-        <UButton
-          v-if="isMounted"
-          :icon="copiedItem === item.value ? 'i-lucide-check' : 'i-lucide-link'"
-          color="neutral"
-          variant="ghost"
-          size="xs"
-          class="cursor-pointer text-muted hover:text-highlighted"
-          :aria-label="`Copy link to ${item.label}`"
-          :title="copiedItem === item.value ? 'Link copied!' : 'Copy link to this question'"
-          @keydown.stop
-          @click.stop.prevent="copyLink(item.value)" />
-        <UIcon
-          name="i-lucide-chevron-down"
-          class="size-5 text-primary transition-transform duration-200 group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
-      </span>
-    </template>
-    <template
-      v-for="item in items"
-      :key="item.value"
-      #[`${item.slot}-body`]>
+    <template #body="{ item }">
       <slot :name="item.slot" />
+      <UButton
+        :icon="copiedItem === item.value ? 'i-lucide-check' : 'i-lucide-link'"
+        color="neutral"
+        variant="ghost"
+        size="sm"
+        class="mt-2 cursor-pointer"
+        label="Copy link"
+        :aria-label="`Copy link to ${item.label}`"
+        @click="copyLink(item.value)" />
     </template>
   </UAccordion>
 </template>
@@ -42,16 +32,28 @@
 import type { AccordionItem } from '#ui/types';
 
 interface Props {
-  items: (AccordionItem & { slot: string; value: string })[];
+  items: (AccordionItem & { label: string; slot: string; value: string })[];
 }
 
 const props = defineProps<Props>();
 const route = useRoute();
 const toast = useToast();
+const searchQuery = useState('faq-search-query', () => '');
+const searchResults = useState<Record<string, number>>('faq-search-results', () => ({}));
 
 const activeItems = ref<string[]>([]);
 const copiedItem = ref<string | null>(null);
-const isMounted = ref(false);
+const groupKey = useId();
+const filteredItems = computed(() => {
+  const query = searchQuery.value.trim().toLowerCase();
+  return query
+    ? props.items.filter((item) => item.label.toLowerCase().includes(query))
+    : props.items;
+});
+
+watchEffect(() => {
+  searchResults.value[groupKey] = filteredItems.value.length;
+});
 
 const copyLink = async (value: string) => {
   const url = `${window.location.origin}${route.path}#${value}`;
@@ -63,11 +65,10 @@ const copyLink = async (value: string) => {
       title: 'Link copied!',
       description:
         'The link to this question has been copied to your clipboard.',
-      icon: 'i-heroicons-check-circle',
+      icon: 'i-lucide-circle-check',
       color: 'success',
     });
 
-    // Reset the copied state after 2 seconds
     setTimeout(() => {
       copiedItem.value = null;
     }, 2000);
@@ -75,18 +76,18 @@ const copyLink = async (value: string) => {
     toast.add({
       title: 'Failed to copy',
       description: 'Could not copy the link to your clipboard.' + err,
-      icon: 'i-heroicons-x-circle',
+      icon: 'i-lucide-circle-x',
       color: 'error',
     });
   }
 };
 
 onMounted(() => {
-  isMounted.value = true;
   watch(() => route.hash, async (hash) => {
     const question = hash.slice(1);
     if (!props.items.some((item) => item.value === question)) return;
 
+    searchQuery.value = '';
     if (!activeItems.value.includes(question)) {
       activeItems.value = [...activeItems.value, question];
     }
@@ -96,3 +97,9 @@ onMounted(() => {
   }, { immediate: true });
 });
 </script>
+
+<style scoped>
+:global(h2:has(+ .faq-group[hidden])) {
+  display: none;
+}
+</style>

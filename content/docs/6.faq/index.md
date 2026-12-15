@@ -1,32 +1,35 @@
 ---
 title: Frequently Asked Questions
-description: Find answers to common questions about Reaparr, including installation, Plex account setup, troubleshooting, and how to support the project. If you have a question that isn't answered here, please check the documentation or ask in the community.
+description: Answers to common questions about installing and using Reaparr, Plex accounts, troubleshooting, and community support.
 seo:
   title: Frequently Asked Questions
-  description: Answers to common Reaparr questions covering installation, Plex account setup, troubleshooting, browser support, and how to support the project.
+  description: Find answers about Reaparr installation, Plex setup, troubleshooting, and support.
 ---
+
+::faq-search
+::
 
 ## Getting Started
 
 ::faq-accordion
 ---
 items:
-  - label: Which platforms are supported for installation?
+  - label: Can I install Reaparr on Windows, macOS, Linux, Docker, Unraid, or Synology?
     slot: platforms
     value: platforms
-  - label: What is the default username and password to log into Reaparr?
+  - label: What are the default Reaparr username and password?
     slot: default-creds
     value: default-creds
-  - label: What if I forgot my username and password to log into Reaparr?
+  - label: How do I reset a forgotten Reaparr password?
     slot: forgot-creds
     value: forgot-creds
-  - label: What happened to the name "PlexRipper"? Why is it now "Reaparr"?
+  - label: Why was PlexRipper renamed to Reaparr?
     slot: name-change
     value: name-change
   - label: How is Reaparr spelled?
     slot: spelling
     value: spelling
-  - label: What’s the difference between Stable and Dev?
+  - label: What is the difference between Stable and Dev?
     slot: stable-dev
     value: stable-dev
   - label: How do I switch between Stable and Dev?
@@ -35,6 +38,8 @@ items:
 ---
 
 #platforms
+Use the [Download page](/download) for desktop installers or choose a setup guide below. On iOS and Android, use your browser to control Reaparr running on another device.
+
 - [Docker](/docs/installation/docker)
 - [Unraid](/docs/installation/unraid)
 - [Windows](/docs/installation/windows)
@@ -43,40 +48,28 @@ items:
 - [Synology](/docs/installation/synology)
 
 #default-creds
-**Make sure to change this as soon as you log in!**
-
-Username: `ReaparrRocks`
-
-Password: `R€Aℙℙ@rr69`
+The default username is `ReaparrRocks` and the default password is `R€Aℙℙ@rr69`. Change these credentials after your first sign-in.
 
 #forgot-creds
-1. Shutdown Reaparr
-2. Open `/Config/ReaparrSettings.json` in a text editor
-3. Change `ResetCredentials` to `true`
-4. Start Reaparr again, and you will be able to log in with the default username and password
+Stop Reaparr and open `ReaparrSettings.json` in your [configuration directory](/docs/configuration/environment-variables). Set `ResetCredentials` to `true`, then start Reaparr again. Sign in with the [default credentials](#default-creds) and choose a new password.
 
 #name-change
-**PlexRipper is now Reaparr.** We changed the name after receiving a trademark complaint from Plex Inc. If you’re looking for the current version, see [Getting Started](/docs/getting-started) for installation options.
+**PlexRipper is now Reaparr.** The project changed its name after a trademark complaint from Plex Inc. For current installation options, see [Getting Started](/docs/getting-started).
 
-The new name, Reaparr, is a play on "Reaper" (as in the Grim Reaper), with an extra arr to match the naming style of projects like Sonarr and Radarr. 
-
-We chose it because:
-- It avoids trademark issues and is more future-proof.
-- "Reap" fits the idea of collecting/harvesting media, while keeping a subtle edge.
-- It aligns with the "arr" ecosystem we plan to integrate with.
+The name combines "Reaper" with the "arr" naming style used by projects such as Sonarr and Radarr. Reaparr can integrate with Sonarr and Radarr; see the [integration guide](/docs/integration/sonarr-radarr).
 
 #spelling
-Ah yes, the main question in life. Even I, as its almighty creator, am not too sure. But in my infinite, most likely misspelling, wisdom have settled on "Reaparr".
+**Reaparr**. Think “Reap” followed by “arr”, with two r’s at the end.
 
 #stable-dev
-**Stable** is the recommended release for everyday use. **Dev** includes fixes and features before they reach Stable, but you may run into bugs.
+**Stable** is recommended for everyday use. **Dev** includes changes before they reach Stable, so it may be less reliable.
 
 #switching-channels
-**Back up your configuration first.** Stop Reaparr and copy the entire [configuration directory](/docs/configuration/environment-variables) to separate storage. If you use Docker, copy the host folder mounted at `/Config`.
+**Back up your configuration first.** Stop Reaparr and copy the entire [configuration directory](/docs/configuration/environment-variables) to separate storage. For Docker, copy the host folder mounted at `/Config`.
 
-**Switching to Dev:** Choose the Dev build in your [installation guide](/docs/getting-started#choose-an-installation-method). On desktop, install the Dev version for your platform. For Docker, change the image tag from `latest` to `dev` and recreate the container with the same folder mappings.
+**Switching to Dev:** Follow the Dev instructions in your [installation guide](/docs/getting-started#choose-an-installation-method). For Docker, change the image tag from `latest` to `dev` and recreate the container with the same folder mappings.
 
-**Returning to Stable:** Some database migrations are one-way. Don’t open a database used by a newer Dev build with an older Stable build. Stop Reaparr, restore the configuration backup you made before switching, then start the Stable version that created it. Settings and database changes made since that backup won’t be restored.
+**Returning to Stable:** Some database migrations are one-way. Do not open a database used by a newer Dev build with an older Stable build. Stop Reaparr, restore your pre-switch configuration backup, then start the Stable version that created it. Changes made since that backup will not be restored.
 
 ::
 
@@ -85,59 +78,43 @@ Ah yes, the main question in life. Even I, as its almighty creator, am not too s
 ::faq-accordion
 ---
 items:
-  - label: I tried to use my username to set up my Plex account in Reaparr, but it's not working?
+  - label: Why can't I sign in to Plex with my username?
     slot: username-setup
     value: username-setup
-  - label: How do I get my Plex account auth token and use it in Reaparr?
+  - label: How do I find my Plex account authentication token?
     slot: auth-token
     value: auth-token
-  - label: Is Reaparr detectable by Plex server owners?
+  - label: Can Plex server owners see that I use Reaparr?
     slot: detectable
     value: detectable
-  - label: Will Plex ban my account for the use of Reaparr?
+  - label: Could using Reaparr get my Plex account banned?
     slot: ban-risk
     value: ban-risk
 ---
 
 #username-setup
-Make sure that the "Allow username to be used when signing in" is checked.
+Enable **Allow username to be used when signing in** in your Plex account settings:
 
-1. Go to [plex.tv](https://www.plex.tv/) and sign-in
-2. Go to Settings -> Account
-3. Click on the username and the below option will appear
-4. Make sure it's checked and then click "Save Changes"
+1. Sign in at [plex.tv](https://www.plex.tv/).
+2. Open **Settings**, then **Account**.
+3. Enable **Allow username to be used when signing in** and save the change.
 
 ![Username Plex Question](/img/faq/username-plex-question.avif)
 
 #auth-token
-Use Plex's official method:
+Plex's official guide explains how to [find an authentication token](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/). This reveals an existing account token; it does not create a new one.
 
-1. Sign in to [Plex Web](https://app.plex.tv/).
-2. Open a library and click a movie or show.
-3. Open the item menu and choose "View XML" (i.e., view the XML for the item).
-4. In the URL, copy the value after `X-Plex-Token=` (stop before the next `&`).
+Reaparr can also generate a token for sharing:
 
-This follows Plex's guide: [Finding an authentication token / X-Plex-Token](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/).
-
-**Note: This does not create a new token; it reveals an existing account token.**
-
-Reaparr method if you want to create a new token to share:
-
-1. Add your Plex account in Reaparr using your username and password,
-2. Open that Plex account in Reaparr.
-3. Click "Generate Token" to create a new token you can share.
+1. Add your Plex account in Reaparr.
+2. Open that account in Reaparr.
+3. Select **Generate Token**.
 
 #detectable
-Yes and no.
-
-Yes, in the sense that they can always cross-reference the IP connecting to the server which is using a lot of bandwidth with a PlexAccount that has access to their server.
-
-No, in the sense that programs such as Tautalli, etc. will not trigger.
-
-Take this with a grain of salt, as this might change at any moment and please make an issue if you are aware of some vulnerability in Reaparr.
+Server owners may be able to associate activity with your Plex account or network connection. Ask the owner before downloading from a shared library.
 
 #ban-risk
-Most likely not, but I do not own Plex, so I can't give guarantees. If you want to be extra safe then make a dummy account, and then use that account to request access to various Plex servers. Your real account will then never be exposed to a Plex server its downloading from.
+Plex controls its account policies, and Reaparr cannot guarantee whether Plex will take action. Use Reaparr in line with Plex's terms and the server owner's permissions.
 
 ::
 
@@ -146,80 +123,49 @@ Most likely not, but I do not own Plex, so I can't give guarantees. If you want 
 ::faq-accordion
 ---
 items:
-  - label: I'm getting "Permission denied" or "Access to the path is denied" errors when downloading files. How do I fix this?
+  - label: How do I fix permission errors when downloading files?
     slot: permission-denied
     value: permission-denied
-  - label: Why are the poster images not showing when viewing a Plex library?
+  - label: Why are Plex library poster images missing?
     slot: no-images
     value: no-images
-  - label: Which browsers are supported by Reaparr?
+  - label: Which browsers are supported?
     slot: browsers
     value: browsers
-  - label: The background of Reaparr is dark gray, is that normal?
+  - label: Why does the Reaparr interface look dark gray?
     slot: dark-background
     value: dark-background
-  - label: Where can I find the log files?
+  - label: Where can I find Reaparr logs?
     slot: log-files
     value: log-files
-  - label: Where does Reaparr store its configuration and data?
+  - label: Where are Reaparr settings and data stored?
     slot: config-location
     value: config-location
 ---
 
 #permission-denied
-This is typically a file permission issue with your mounted download directory. Reaparr runs as a specific user inside the Docker container and needs proper permissions to write to your host's file system.
+Permission errors mean Reaparr cannot write to the selected destination. The fix depends on how you installed Reaparr:
 
-**Solution:** Set the correct PUID and PGID environment variables in your Docker configuration.
+- **Docker:** Check that the host directory is mounted to the path selected in Reaparr and is writable by the container's user. The [Docker guide](/docs/installation/docker) explains the container user and folder mappings. If your image uses `PUID` and `PGID`, set them to a host user and group with write access.
+- **Windows, macOS, or Linux desktop:** Check that the selected download folder exists and that your operating-system account can write to it. Choose a different writable destination if needed.
+- **Unraid or Synology:** Check the share or folder mapping and its permissions in your NAS configuration, then verify the container can write to that mapped path.
 
-1. Find your user's PUID and PGID by running this command on your host system:
-   ```bash
-   id username
-   ```
-   Replace `username` with your actual username. This will output something like `uid=1000(username) gid=1000(groupname)`.
-
-2. Add these environment variables to your Docker configuration:
-   - **Docker Compose:** Add to your `environment:` section:
-     ```yaml
-     environment:
-       - PUID=1000
-       - PGID=1000
-     ```
-   - **Unraid:** Set these variables in the Unraid template editor (usually pre-configured, but verify they match your user).
-   - **Docker CLI:** Add `-e PUID=1000 -e PGID=1000` flags to your `docker run` command.
-
-3. **Verify folder permissions:** Ensure the mounted directories (especially your download path) have read/write permissions for the user/group you specified:
-   ```bash
-   sudo chown -R 1000:1000 /path/to/your/download/folder
-   sudo chmod -R 755 /path/to/your/download/folder
-   ```
-   Replace `1000:1000` with your PUID:PGID and `/path/to/your/download/folder` with your actual download directory path.
-
-4. Restart the container after making these changes.
-
-This ensures Reaparr runs with the same permissions as your user, allowing it to read and write files in mounted directories. For more details, see the [Linux Server documentation on PUID and PGID](https://docs.linuxserver.io/general/understanding-puid-and-pgid/#using-the-variables).
+Restart the app or recreate the container after changing its configuration.
 
 #no-images
-- Make sure the server is online, images are loaded directly from the Plex server.
-- Make sure you disable ad blockers like [uBlock Origin](https://ublockorigin.com/).
-- Make sure to disable extensions like Dark Reader.
-- Firefox can sometimes block non-https connections. Press F12 in Firefox and watch the console to verify this.
+If Plex library posters are missing, first confirm the Plex server is online and the library can load. Browser extensions or privacy settings may also block image requests; temporarily disable them for Reaparr to check. If images still do not load, inspect the browser console and contact the Reaparr community with the error details.
 
 #browsers
-Officially, all chromium based browsers such as [Google Chrome](https://www.google.com/chrome/) and [Ungoogled Chromium](https://github.com/ungoogled-software/ungoogled-chromium) and Firefox.
-
-[Brave](https://brave.com/) works as well, just disable the Brave shields functionality on Reaparr. See this [issue](https://github.com/brave/brave-browser/issues/19037#issuecomment-1287769602).
-
-It "should" however work with all browsers, except ancient ones like Internet Explorer and trash ones like Safari. Don't expect support for either of those.
+Use a current version of Chrome, Firefox, or another Chromium-based browser. If something only fails in one browser, [report the issue](#bug-report) with the browser name, version, and steps to reproduce it.
 
 #dark-background
-No it should be almost the same background you see on this website. Make sure you're not running an extensions such as [Dark Reader](https://chrome.google.com/webstore/detail/dark-reader/eimadpbcbfnmbkopoojfekhnkhdbieeh?hl=en) that makes the websites you visit dark
+The interface uses a dark background. If it looks different from the Reaparr website, check whether a browser extension such as [Dark Reader](https://darkreader.org/) is changing the page.
 
 #log-files
-Logs are stored in mounted Docker volume `/Config/Logs`.
+Logs are in Reaparr's configuration directory. For Docker, the default container path is `/Config/Logs`; see [where Reaparr stores its configuration and data](/docs/configuration/environment-variables) for desktop and container paths.
 
 #config-location
-- Inside the app data directory (container path is `/Config`).
-- When using Docker, map a host folder to `/Config` to persist settings, database, and logs across updates.
+The configuration directory contains Reaparr settings, database, and logs. Desktop builds use the user's Reaparr configuration directory; Docker uses `/Config` inside the container, which should be mapped to persistent host storage. See [environment variables and paths](/docs/configuration/environment-variables).
 
 ::
 
@@ -228,58 +174,49 @@ Logs are stored in mounted Docker volume `/Config/Logs`.
 ::faq-accordion
 ---
 items:
-  - label: How can I help?
+  - label: How can I help with Reaparr?
     slot: how-to-help
     value: how-to-help
   - label: How can I show my appreciation?
     slot: appreciation
     value: appreciation
-  - label: How can I donate?
+  - label: How can I donate to Reaparr?
     slot: donate
     value: donate
   - label: How do I report a bug or request a feature?
     slot: bug-report
     value: bug-report
-  - label: Is this project dead? Why no updates? Can you hurry up?
+  - label: Where can I find project updates?
     slot: project-status
     value: project-status
-  - label: I'm impressed with your work, can I hire you?
+  - label: Can I hire the Reaparr developer?
     slot: hire
     value: hire
 ---
 
 #how-to-help
-Check the [Contributing page](/docs/contributing/overview) to see what you can do to help!
+See the [Contributing page](/docs/contributing/overview) for ways to help.
 
 #appreciation
-The rising number of GitHub stars, docker pulls and users going out of their way to make bug reports and give feedback is already the biggest honor for me.
+Bug reports, feedback, code contributions, documentation improvements, and sharing the project all help Reaparr.
 
-- You can give a star on the GitHub pages for [Reaparr](https://github.com/Reaparr/Reaparr) and [Docs](https://github.com/Reaparr/Docs).
-- You can give a star on the Docker page for [Reaparr](https://hub.docker.com/r/reaparr/reaparr/).
+- Star the [Reaparr](https://github.com/Reaparr/Reaparr) and [Docs](https://github.com/Reaparr/Docs) GitHub repositories.
+- Star the [Reaparr Docker image](https://hub.docker.com/r/reaparr/reaparr/).
 
 #donate
-GitHub Sponsors is available:
+Support Reaparr through [GitHub Sponsors](https://github.com/sponsors/Reaparr), or select **Sponsor** on the [Reaparr GitHub repository](https://github.com/Reaparr/Reaparr) for a one-time or monthly contribution.
 
-- Use the GitHub Sponsors page: [github.com/sponsors/Reaparr](https://github.com/sponsors/Reaparr)
-- Click the "Sponsor" button on the [Reaparr](https://github.com/Reaparr/Reaparr) repo to make a one‑time or monthly contribution.
-
-Other ways to support:
-
-- Star the GitHub repos: [Reaparr](https://github.com/Reaparr/Reaparr) and [Docs](https://github.com/Reaparr/Docs)
-- Contribute code/docs, report bugs, or suggest features
-- Join the [Discord](https://discord.com/invite/k2KvDJbnNm) and spread the word
+You can also star the GitHub repositories, contribute code or documentation, report bugs, suggest features, or join the [Discord community](https://discord.com/invite/k2KvDJbnNm).
 
 #bug-report
-- Open an issue on GitHub: [Reaparr Issues](https://github.com/Reaparr/Reaparr/issues)
-- Include steps to reproduce, expected vs actual behavior, and relevant logs/screenshots.
-- You can also discuss first in the community [Discord](https://discord.com/invite/k2KvDJbnNm).
+- Open an issue on [Reaparr Issues](https://github.com/Reaparr/Reaparr/issues).
+- Include steps to reproduce, expected and actual behavior, and relevant logs or screenshots.
+- You can also discuss the issue in the [Discord community](https://discord.com/invite/k2KvDJbnNm).
 
 #project-status
-Check the [homepage](/) for what is currently happening or join the [discord](https://discord.com/invite/k2KvDJbnNm) so you can complain there about this FREE labour of love.
+Check the [changelog](/changelog) for Stable and Dev release notes or join the [Discord community](https://discord.com/invite/k2KvDJbnNm) for project updates.
 
 #hire
-Yes, I ([JasonLandbridge](https://github.com/JasonLandbridge)) work as a freelance Vue.js/.NET developer, and I'm always looking forward to the next awesome project. But if you're secretly hoping for more updates on Reaparr, then you might not want to hire me ;-)
+Yes. [JasonLandbridge](https://github.com/JasonLandbridge) works as a freelance Vue.js and .NET developer. Reaparr is a personal project, so client work can affect its development pace.
 
 ::
-
-
