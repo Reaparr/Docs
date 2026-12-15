@@ -55,7 +55,7 @@ const { data: files } = useLazyAsyncData('search', () => queryCollectionSearchSe
 const { footerLinks: links } = useNavigation();
 
 const docsNavigation = useDocsNavigation();
-docsNavigation.value = navigation.value;
+docsNavigation.value = navigation.value ?? null;
 
 onUnmounted(() => {
   docsNavigation.value = null;

@@ -32,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{ caption: string; src?: string; width?: string; height?: string }>();
+defineProps<{ caption: string; src?: string; width?: string | number; height?: string | number }>();
 
 const { openModal } = useImageModal();
 </script>
