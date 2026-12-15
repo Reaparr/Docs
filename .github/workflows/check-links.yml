@@ -21,13 +21,17 @@ jobs:
         with:
           bun-version: latest
       - run: bun install --frozen-lockfile
-      - run: bun run generate
+      - name: Generate the Amplify deployment bundle
+        run: bun run generate:amplify
+        env:
+          AWS_APP_ID: ci
+          AWS_AMPLIFY_DEPLOYMENT_ID: ci
       - name: Check local links and fragments
-        run: bun scripts/check-links.mjs local .output/public
+        run: bun scripts/check-links.mjs local .amplify-hosting/static
       - name: Monitor external URLs (non-blocking)
         continue-on-error: true
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: bun scripts/check-links.mjs external .output/public
+        run: bun scripts/check-links.mjs external .amplify-hosting/static
       - name: Check stable and dev installer assets
         run: bun scripts/check-links.mjs installers
         env:

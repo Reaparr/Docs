@@ -8,6 +8,7 @@
 		"dev": "nuxi dev --port=4000",
 		"build": "nuxt build",
 		"generate": "nuxi generate",
+		"generate:amplify": "env -u AWS_AMPLIFY_DEPLOYMENT_ID NITRO_PRESET=static bun run generate && node scripts/package-amplify.mjs",
 		"preview": "nuxi preview",
 		"npm-upgrade-packages": "ncu -i",
 		"typecheck": "vue-tsc --noEmit --pretty",
