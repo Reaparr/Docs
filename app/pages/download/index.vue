@@ -98,7 +98,8 @@ import { containerPlatforms, desktopPlatforms } from '~/composables';
 
 const title = 'Download Reaparr';
 const description = 'Download Stable or Dev builds for Windows, macOS, and Linux, or install Reaparr with Docker, Unraid, or Synology.';
-useSeoMeta({ title, description, ogTitle: title, ogDescription: description });
+useSeoMeta({ title, description, ogTitle: title, ogDescription: description, twitterTitle: title, twitterDescription: description });
+useSocialPreview('download', 'Download Reaparr for Windows, macOS, Linux, Docker or NAS.');
 
 const recommended = ref<typeof desktopPlatforms[number]['slug']>();
 const orderedPlatforms = computed(() => {
@@ -106,7 +107,9 @@ const orderedPlatforms = computed(() => {
   return first ? [first, ...desktopPlatforms.filter((platform) => platform !== first)] : desktopPlatforms;
 });
 
+const route = useRoute();
 onMounted(() => {
+  if (route.hash) return;
   const agent = navigator.userAgent;
   if (/Android|iPhone|iPad|iPod|Mobile|CrOS/.test(agent)) return;
   if (/Windows NT/.test(agent)) recommended.value = 'windows';

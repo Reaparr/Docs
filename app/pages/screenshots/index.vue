@@ -64,8 +64,10 @@ useSeoMeta({
   description,
   ogTitle: title,
   ogDescription: description,
+  twitterTitle: title,
   twitterDescription: description,
 });
+useSocialPreview('screenshots', 'The movie library in Reaparr’s poster view.');
 
 const all = { name: 'All', images: screenshots };
 const categories = [all, ...screenshotGroups];

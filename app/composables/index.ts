@@ -4,3 +4,4 @@ export * from './useDocsNavigation';
 export * from './useBackgroundEffect';
 export * from './useImageModal';
 export * from './useStableVersion';
+export * from './useSocialPreview';

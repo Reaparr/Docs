@@ -29,9 +29,15 @@
 <script setup lang="ts">
 const route = useRoute();
 const canonicalUrl = withSiteUrl(computed(() => route.path));
+const homeUrl = withSiteUrl('/');
+const { footerLinks: links } = useNavigation();
+const currentLink = computed(() => links.find((link) => link.to === route.path));
 
 useHead(() => ({
   link: [{ rel: 'canonical', href: canonicalUrl.value }],
+  script: currentLink.value
+    ? [{ type: 'application/ld+json', innerHTML: JSON.stringify(breadcrumbs(homeUrl.value, canonicalUrl.value, currentLink.value.label)) }]
+    : [],
 }));
 
 const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('docs'), {
@@ -40,6 +46,4 @@ const { data: navigation } = await useAsyncData('navigation', () => queryCollect
 const { data: files } = useLazyAsyncData('search', () => queryCollectionSearchSections('docs'), {
   server: false,
 });
-
-const { footerLinks: links } = useNavigation();
 </script>

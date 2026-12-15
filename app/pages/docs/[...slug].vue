@@ -80,12 +80,20 @@ useSeoMeta({
   ogTitle: title,
   description,
   ogDescription: description,
+  twitterTitle: title,
+  twitterDescription: description,
 });
 
+if (route.path === '/docs/overview/features') {
+  useSocialPreview('features', 'Reaparr’s Media Comparison filter for finding missing Plex media.');
+}
+
 const isFaqPage = route.path === '/docs/faq';
+const trail = breadcrumbs(homeUrl.value, pageUrl.value, page.value.title);
 
 useHead(() => ({
   script: [
+    { type: 'application/ld+json', innerHTML: JSON.stringify(trail) },
     {
       type: 'application/ld+json',
       innerHTML: JSON.stringify(

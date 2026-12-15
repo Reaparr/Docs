@@ -353,6 +353,8 @@ const title = 'Reaparr: Open-Source Plex Media Downloader';
 const description = 'Reaparr is a self-hosted Plex media downloader. Choose movies, TV shows, music, and photos from Plex servers you can access and save them to your own devices.';
 const homeUrl = withSiteUrl('/');
 const logoUrl = withSiteUrl('/favicon.svg');
+const downloadUrl = withSiteUrl('/download');
+const screenshotUrl = withSiteUrl('/img/new-screenshots/silver-nova-tv-episode-selection.avif');
 
 useSeoMeta({
   titleTemplate: '',
@@ -370,9 +372,31 @@ useHead(() => ({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': [
-          { '@type': 'WebSite', name: 'Reaparr', url: homeUrl.value },
+          {
+            '@type': 'WebSite',
+            '@id': `${homeUrl.value}#website`,
+            name: 'Reaparr',
+            url: homeUrl.value,
+            publisher: { '@id': `${homeUrl.value}#organization` },
+            about: { '@id': `${homeUrl.value}#software` },
+          },
+          {
+            '@type': 'SoftwareApplication',
+            '@id': `${homeUrl.value}#software`,
+            name: 'Reaparr',
+            description,
+            url: homeUrl.value,
+            applicationCategory: 'MultimediaApplication',
+            operatingSystem: ['Windows', 'macOS', 'Linux'],
+            downloadUrl: downloadUrl.value,
+            screenshot: screenshotUrl.value,
+            isAccessibleForFree: true,
+            offers: { '@type': 'Offer', price: 0, url: downloadUrl.value },
+            publisher: { '@id': `${homeUrl.value}#organization` },
+          },
           {
             '@type': 'Organization',
+            '@id': `${homeUrl.value}#organization`,
             name: 'Reaparr',
             url: homeUrl.value,
             logo: logoUrl.value,

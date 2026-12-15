@@ -96,6 +96,9 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/docs': { redirect: { to: '/docs/getting-started', statusCode: 301 }, prerender: false },
+    '/download/windows': { redirect: { to: '/download#windows', statusCode: 301 }, prerender: true },
+    '/download/macos': { redirect: { to: '/download#macos', statusCode: 301 }, prerender: true },
+    '/download/linux': { redirect: { to: '/download#linux', statusCode: 301 }, prerender: true },
   },
 
   compatibilityDate: '2024-07-11',
@@ -144,7 +147,7 @@ export default defineNuxtConfig({
     provider: process.env.NODE_ENV === 'production' ? 'ipxStatic' : 'ipx',
   },
   sitemap: {
-    exclude: ['/docs', '/_ipx/**'],
+    exclude: ['/docs', '/download/windows', '/download/macos', '/download/linux', '/_ipx/**'],
     // IPX modifier separators discovered in HTML are double-escaped in XML.
     discoverImages: false,
   },

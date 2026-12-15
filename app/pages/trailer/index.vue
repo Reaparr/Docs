@@ -49,6 +49,7 @@ import { trailerPoster, trailerSources } from '~/utils/trailer';
 const title = 'Reaparr launch trailer';
 const description = 'See how Reaparr compares Plex libraries, finds missing episodes and downloads them to your computer, home server or NAS. Watch how Sonarr and Radarr automate the process.';
 const url = withSiteUrl('/trailer');
+const homeUrl = withSiteUrl('/');
 const video = trailerSources[0].url;
 
 useSeoMeta({
@@ -57,18 +58,14 @@ useSeoMeta({
   ogTitle: title,
   ogDescription: description,
   ogType: 'video.other',
-  ogUrl: url,
-  ogImage: trailerPoster,
-  ogImageAlt: title,
   ogVideo: video,
   ogVideoType: 'video/mp4',
   ogVideoWidth: 1920,
   ogVideoHeight: 1080,
-  twitterCard: 'summary_large_image',
   twitterTitle: title,
   twitterDescription: description,
-  twitterImage: trailerPoster,
 });
+useSocialPreview('trailer', 'Reaparr launch trailer, 1 minute 49 seconds.');
 
 useHead(() => ({
   script: [
@@ -77,6 +74,13 @@ useHead(() => ({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'VideoObject',
+        '@id': `${url.value}#video`,
+        mainEntityOfPage: url.value,
+        about: { '@id': `${homeUrl.value}#software`, '@type': 'SoftwareApplication', name: 'Reaparr' },
+        publisher: { '@id': `${homeUrl.value}#organization`, '@type': 'Organization', name: 'Reaparr' },
+        encodingFormat: 'video/mp4',
+        width: 1920,
+        height: 1080,
         name: title,
         description,
         url: url.value,

@@ -1,10 +1,12 @@
 <template>
   <section
+    ref="section"
     aria-label="Reaparr screenshots"
     class="relative h-[400px] w-full overflow-hidden rounded-xl bg-muted">
     <div
+      v-show="visibleOnce"
       class="group/screenshots absolute inset-0"
-      :class="{ 'is-paused': paused || modalOpen }">
+      :class="{ 'is-paused': paused || modalOpen || !inView }">
       <UMarquee
         v-for="(column, index) in columns"
         :key="index"
@@ -29,6 +31,8 @@
             width="460"
             height="258"
             :alt="screenshot.text"
+            loading="lazy"
+            fetchpriority="low"
             class="aspect-video" />
         </button>
       </UMarquee>
@@ -56,12 +60,20 @@
 import { screenshotGroups } from '~/composables';
 
 const { openModal, modalOpen } = useImageModal();
+const section = useTemplateRef('section');
+const inView = ref(false);
+const visibleOnce = ref(false);
 const paused = ref(false);
+const screenshots = screenshotGroups.flatMap((group) => group.images.slice(0, 2));
 const third = Math.ceil(screenshots.length / 3);
 const columns = [
   { images: screenshots.slice(0, third), position: '-left-[100px] -top-[300px] h-[940px]' },
   { images: screenshots.slice(third, third * 2), position: '-top-[400px] left-[480px] h-[1160px]' },
   { images: screenshots.slice(third * 2), position: 'hidden md:flex -top-[300px] left-[1020px] h-[1060px]' },
 ];
+
+useIntersectionObserver(section, ([entry]) => {
+  inView.value = !!entry?.isIntersecting;
+  if (inView.value) visibleOnce.value = true;
+});
 </script>
-const screenshots = screenshotGroups.flatMap((group) => group.images.slice(0, 2));
