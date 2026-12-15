@@ -10,11 +10,12 @@
       <template #default="{ item, index }">
         <button
           type="button"
+          data-gallery-slide
           class="relative block w-full cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
           :tabindex="activeIndex === index ? 0 : -1"
           :aria-label="`Enlarge image: ${item.text}`"
           aria-haspopup="dialog"
-          @click="openModal(item)">
+          @click="openModal(item, screenshots, index)">
           <NuxtImg
             :src="item.src"
             width="1280"
@@ -64,9 +65,13 @@ useSeoMeta({
   twitterDescription: description,
 });
 
-const { openModal } = useImageModal();
+const { openModal, selectedIndex, modalOpen } = useImageModal();
 const carousel = useTemplateRef('carousel');
 const activeIndex = ref(0);
+
+watch([selectedIndex, modalOpen], ([index, isOpen]) => {
+  if (isOpen) select(index);
+});
 
 function onSelect(index: number) {
   activeIndex.value = index;
@@ -79,16 +84,18 @@ function select(index: number) {
 
 <style scoped>
 @keyframes pulse-ring {
-	0%,
-	100% {
-		box-shadow: 0 0 4px 4px rgba(239, 68, 68, 1);
-	}
-	50% {
-		box-shadow: 0 0 4px 2px rgba(239, 68, 68, 0.6);
-	}
+  0%,
+  100% {
+    box-shadow: 0 0 4px 4px rgba(239, 68, 68, 1);
+  }
+  50% {
+    box-shadow: 0 0 4px 2px rgba(239, 68, 68, 0.6);
+  }
 }
 
-.animate-pulse-ring {
-	animation: pulse-ring 1.5s ease-in-out infinite;
+@media (prefers-reduced-motion: no-preference) {
+  .animate-pulse-ring {
+    animation: pulse-ring 1.5s ease-in-out infinite;
+  }
 }
 </style>
