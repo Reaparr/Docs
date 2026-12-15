@@ -13,7 +13,10 @@
         {{ item.label }}
       </span>
     </template>
-    <template #body="{ item }">
+    <template
+      v-for="item in filteredItems"
+      :key="item.value"
+      #[`${item.slot}-body`]>
       <slot :name="item.slot" />
       <UButton
         :icon="copiedItem === item.value ? 'i-lucide-check' : 'i-lucide-link'"
@@ -43,7 +46,6 @@ const searchResults = useState<Record<string, number>>('faq-search-results', () 
 
 const activeItems = ref<string[]>([]);
 const copiedItem = ref<string | null>(null);
-const groupKey = useId();
 const filteredItems = computed(() => {
   const query = searchQuery.value.trim().toLowerCase();
   return query
@@ -52,7 +54,8 @@ const filteredItems = computed(() => {
 });
 
 watchEffect(() => {
-  searchResults.value[groupKey] = filteredItems.value.length;
+  const groupKey = props.items[0]?.value;
+  if (groupKey) searchResults.value[groupKey] = filteredItems.value.length;
 });
 
 const copyLink = async (value: string) => {
