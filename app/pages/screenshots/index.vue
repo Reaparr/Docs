@@ -73,6 +73,7 @@ useSocialPreview('screenshots', 'The movie library in Reaparr’s poster view.')
 const all = { name: 'All', images: screenshots };
 const categories = [all, ...screenshotGroups];
 const active = shallowRef(all);
+watch(active, ({ name }) => track(`reaparr_screenshot_category_${name.toLowerCase().replaceAll(' ', '_')}`));
 const visibleGroups = computed(() => active.value === all ? screenshotGroups : [active.value]);
 const { openModal, selectedImage } = useImageModal();
 </script>

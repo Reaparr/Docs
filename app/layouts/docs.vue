@@ -8,7 +8,8 @@
         :navigation="navigation"
         :links="links"
         :color-mode="false"
-        :fuse="{ resultLimit: 42 }" />
+        :fuse="{ resultLimit: 42 }"
+        @update:search-term="trackSearch" />
     </ClientOnly>
     <AppHeader />
     <ImageModal />
@@ -39,6 +40,7 @@
 
 <script setup lang="ts">
 const route = useRoute();
+const trackSearch = useSearchTracking();
 const canonicalUrl = withSiteUrl(computed(() => route.path));
 
 useHead(() => ({

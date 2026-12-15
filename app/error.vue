@@ -56,7 +56,8 @@
       :navigation="navigation"
       :links="links"
       :color-mode="false"
-      :fuse="{ resultLimit: 42 }" />
+      :fuse="{ resultLimit: 42 }"
+      @update:search-term="trackSearch" />
 
     <UToaster />
   </UApp>
@@ -64,6 +65,8 @@
 
 <script setup lang="ts">
 import type { NuxtError } from '#app';
+
+const trackSearch = useSearchTracking();
 
 const props = defineProps({
   error: {
