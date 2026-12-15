@@ -6,10 +6,6 @@ const siteUrl = 'https://www.reaparr.rocks';
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/image', '@nuxt/ui', '@nuxt/content', '@vueuse/nuxt', '@nuxtjs/sitemap'],
   ssr: true,
-  /*
-	 ** Auto-import components
-	 *  Doc: https://github.com/nuxt/components
-	 */
   components: {
     loader: true,
     dirs: [
@@ -106,7 +102,7 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      routes: ['/'],
+      routes: ['/', '/trailer'],
       crawlLinks: true,
       // Generates /path.html instead of /path/index.html so AWS Amplify can
       // serve routes without trailing slashes directly, avoiding 404 on hard refresh.
@@ -140,9 +136,6 @@ export default defineNuxtConfig({
     fallbackToApi: false,
     fetchTimeout: 0,
   },
-  /*
-	 ** Nuxt Image module configuration
-	 */
   image: {
     quality: 80,
     format: ['avif', 'webp'],

@@ -3,24 +3,38 @@
     <UPageHero
       :title="title"
       :description="description"
-      :links="[
-        {
-          label: 'Donate',
-          to: '/donate',
-          size: 'lg',
-          icon: 'i-lucide-hand-coins',
-          color: 'neutral',
-          variant: 'subtle',
-        },
-        {
-          label: 'Get Started',
-          to: '/docs/getting-started',
-          size: 'lg',
-          icon: 'i-lucide-arrow-right',
-          trailing: true,
-        },
-      ]"
       :ui="pageHeroUi">
+      <template #links>
+        <UButton
+          label="Donate"
+          to="/donate"
+          size="lg"
+          icon="i-lucide-hand-coins"
+          color="neutral"
+          variant="subtle" />
+        <UModal
+          v-model:open="trailerOpen"
+          title="Reaparr launch trailer"
+          description="Watch the trailer or open it on its own page."
+          :ui="{ content: 'max-w-5xl z-[100]', overlay: 'z-[99] bg-black/90', description: 'sr-only', body: 'p-0 sm:p-0' }">
+          <UButton
+            label="Watch trailer"
+            size="lg"
+            icon="i-lucide-play"
+            color="neutral"
+            variant="outline" />
+          <template #body>
+            <TrailerPlayer
+              v-if="trailerOpen"
+              play-on-open />
+          </template>
+        </UModal>
+        <UButton
+          label="Get Started"
+          to="/docs/getting-started"
+          size="lg"
+          trailing-icon="i-lucide-arrow-right" />
+      </template>
       <template #top>
         <HeroBackground />
       </template>
@@ -305,6 +319,8 @@
 </template>
 
 <script setup lang="ts">
+const trailerOpen = ref(false);
+
 const pageHeroUi = {
   container: 'flex flex-col lg:grid py-10 sm:py-14 lg:py-18 gap-8 sm:gap-y-12',
 };
