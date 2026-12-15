@@ -1,8 +1,23 @@
 <template>
   <div>
+    <aside
+      aria-label="Reaparr 1.0 launch"
+      class="border-b border-primary/25 bg-primary/10">
+      <UContainer class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-3 text-sm">
+        <strong class="text-highlighted">{{ launched ? 'Reaparr 1.0 is here' : 'Reaparr 1.0 launch · December 18, 2026' }}</strong>
+        <UButton
+          to="/download"
+          label="Download Reaparr"
+          icon="i-lucide-download" />
+        <NuxtLink
+          class="underline underline-offset-4 hover:text-primary"
+          to="/changelog">Release notes</NuxtLink>
+      </UContainer>
+    </aside>
     <UPageHero
       :title="title"
-      :description="description"
+      orientation="horizontal"
+      description="Download movies, TV shows, music, photos and other videos from Plex servers you can access. Save them on your computer, home server or NAS."
       :ui="pageHeroUi">
       <template #links>
         <UButton
@@ -12,23 +27,6 @@
           icon="i-lucide-hand-coins"
           color="neutral"
           variant="subtle" />
-        <UModal
-          v-model:open="trailerOpen"
-          title="Reaparr launch trailer"
-          description="Watch the trailer or open it on its own page."
-          :ui="{ content: 'max-w-5xl z-[100]', overlay: 'z-[99] bg-black/90', description: 'sr-only', body: 'p-0 sm:p-0' }">
-          <UButton
-            label="Watch trailer"
-            size="lg"
-            icon="i-lucide-play"
-            color="neutral"
-            variant="outline" />
-          <template #body>
-            <TrailerPlayer
-              v-if="trailerOpen"
-              play-on-open />
-          </template>
-        </UModal>
         <UButton
           label="Get Started"
           to="/docs/getting-started"
@@ -40,23 +38,58 @@
       </template>
 
       <template #title>
-        <div class="flex flex-col items-center justify-center">
+        <div class="flex flex-col items-center justify-center lg:items-start">
+          <span class="sr-only">Reaparr Plex media downloader</span>
           <ReaparrLogo
-            :size="128"
+            :size="96"
+            aria-hidden="true"
             class="my-2" />
-          <ReaparrLogoTitle :height="100" />
+          <ReaparrLogoTitle
+            aria-hidden="true"
+            :height="80" />
         </div>
       </template>
-      <ScreenshotsMarquee />
-
-      <LazyStarsBg />
+      <UModal
+        v-model:open="trailerOpen"
+        title="Reaparr launch trailer"
+        description="Watch the trailer or open it on its own page."
+        :ui="{ content: 'max-w-5xl z-[100]', overlay: 'z-[99] bg-black/90', description: 'sr-only', body: 'p-0 sm:p-0' }">
+        <button
+          type="button"
+          class="group relative overflow-hidden rounded-xl border border-default hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <img
+            :src="trailerPoster"
+            width="1600"
+            height="900"
+            alt=""
+            fetchpriority="high"
+            class="block w-full group-hover:brightness-110">
+          <span class="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-black/80 px-3 py-3 font-semibold text-white">
+            <UIcon
+              name="i-lucide-play"
+              class="size-5 text-primary" />
+            Watch trailer · 1:49
+          </span>
+        </button>
+        <template #body>
+          <TrailerPlayer
+            v-if="trailerOpen"
+            play-on-open />
+        </template>
+      </UModal>
+      <template #bottom>
+        <LazyStarsBg />
+      </template>
     </UPageHero>
+    <UContainer>
+      <ScreenshotsMarquee />
+    </UContainer>
 
     <div>
       <UPageSection
         v-bind="pageSectionUi"
-        title="Download Files from a Plex Server"
-        description="Browse Plex libraries you can access, choose the movies, TV shows, music, or photos you want, and pick a destination folder on your computer, home server, or NAS. Unlike offline downloads in the Plex app, Reaparr saves media files you can use outside Plex."
+        title="Download files from Plex for your own library"
+        description="Plex’s offline downloads stay in the Plex app. Reaparr saves files in folders you choose, so you can play them outside Plex or add them to your own server."
         :links="[
           {
             label: 'Download Reaparr',
@@ -77,72 +110,67 @@
         v-bind="pageSectionUi"
         orientation="horizontal"
         headline="Library"
-        title="Download into your Plex library"
-        description="Browse any media collection in a rich poster grid or a compact table view. Filter and sort by any attribute, then choose exactly what to download and where it goes."
+        title="Find the episodes you’re missing"
+        description="Reaparr compares your collection with other Plex libraries you can access. If you’re two episodes short of a full season, you can download just those two."
         :features="[
           {
-            title: 'Poster & table views',
-            description: 'Switch between a visual poster grid and a detailed table layout instantly.',
+            title: 'Browse Plex libraries',
+            description: 'Search by title or filter by genre and cast.',
             icon: 'i-lucide-layout-grid',
+            to: '/docs/overview/features#library-browsing',
           },
           {
-            title: 'Powerful filter & sort',
-            description: 'Slice your library by genre, year, quality, country and more.',
+            title: 'Compare your media',
+            description: 'See what you own, what’s missing and where a higher-quality copy is available.',
             icon: 'i-lucide-list-filter',
+            to: '/docs/overview/features#media-comparison',
           },
           {
-            title: 'Download to anywhere',
-            description: 'Pick the destination folder per item — full control over where files land.',
+            title: 'Choose what to download',
+            description: 'Check the total size and pick a folder before you start.',
             icon: 'i-lucide-hard-drive-download',
+            to: '/docs/overview/features#download-selection',
           },
         ]">
-        <NuxtImg
+        <ProseImg
           src="/img/screenshots/demo-3-movies-library-1-poster-table.avif"
           width="800"
           height="450"
+          sizes=""
           loading="lazy"
-          class="rounded-xl border border-default w-full cursor-pointer"
-          alt="Movies library poster view"
-          @click="
-            openModal({
-              src: '/img/screenshots/demo-3-movies-library-1-poster-table.avif',
-              text: 'Movies library poster view',
-            })
-          " />
+          class="w-full rounded-xl border border-default"
+          alt="Movies library poster view" />
       </UPageSection>
 
       <!-- Download Features -->
       <UPageSection
         v-bind="pageSectionUiReverse"
         orientation="horizontal"
-        headline="Performance"
-        title="Scalable, Multi-Threaded Downloads"
-        description="A resilient download manager built to handle massive libraries. Multiple threads work in parallel so your queue never stalls."
+        headline="Downloads"
+        title="One queue per Plex server"
+        description="Reaparr downloads one item at a time from each server. If you have access to several servers, they can all send files at once."
         :features="[
           {
-            title: 'Parallel downloads',
-            description: 'Multiple threads process your queue simultaneously.',
-            icon: 'i-lucide-layers',
+            title: 'Pause and resume direct downloads',
+            description: 'If a server goes offline, the transfer resumes when it comes back.',
+            icon: 'i-lucide-pause',
+            to: '/docs/overview/features#download-management',
           },
           {
-            title: 'Resilient & resumable',
-            description: 'Downloads recover automatically from interruptions.',
-            icon: 'i-lucide-shield-check',
+            title: 'Schedule speed limits',
+            description: 'Limit downloads during work hours and lift the cap overnight.',
+            icon: 'i-lucide-clock',
+            to: '/docs/overview/features#speed-schedule',
           },
         ]">
-        <NuxtImg
+        <ProseImg
           src="/img/screenshots/demo-7-download-screen.avif"
           width="800"
           height="450"
-          class="rounded-xl border border-default w-full cursor-pointer"
-          alt="Download screen"
+          sizes=""
           loading="lazy"
-          @click="
-            openModal({
-              src: '/img/screenshots/demo-7-download-screen.avif',
-              text: 'Download screen',
-            })
-          " />
+          class="w-full rounded-xl border border-default"
+          alt="Download screen" />
       </UPageSection>
 
       <!-- Multi account support -->
@@ -150,33 +178,30 @@
         v-bind="pageSectionUi"
         orientation="horizontal"
         headline="Accounts"
-        title="Multi-Account Management"
-        description="Connect multiple Plex accounts and servers. Organize and download content from any accessible source into your personal Plex server."
+        title="Browse all your Plex accounts in one place"
+        description="Connect the accounts you use for different servers. Switch libraries without signing out of Plex."
         :features="[
           {
-            title: 'Multiple servers',
-            description: 'Pull from any Plex server you have access to.',
-            icon: 'i-lucide-server',
+            title: 'Connect multiple accounts',
+            description: 'Browse the servers shared with each account.',
+            icon: 'i-lucide-users',
+            to: '/docs/overview/features#multiple-plex-accounts',
           },
           {
-            title: 'Organized library',
-            description: 'Downloads land exactly where you want them.',
+            title: 'Rename or hide libraries',
+            description: 'Give two libraries called Movies different names in Reaparr without changing them in Plex.',
             icon: 'i-lucide-folder-open',
+            to: '/docs/overview/features#organize-plex',
           },
         ]">
-        <NuxtImg
+        <ProseImg
           src="/img/screenshots/demo-5-settings-account-overview.avif"
           width="800"
           height="450"
+          sizes=""
           loading="lazy"
-          class="rounded-xl border border-default w-full cursor-pointer"
-          alt="Account settings"
-          @click="
-            openModal({
-              src: '/img/screenshots/demo-5-settings-account-overview.avif',
-              text: 'Account settings',
-            })
-          " />
+          class="w-full rounded-xl border border-default"
+          alt="Account settings" />
       </UPageSection>
 
       <!-- Sonarr/Radarr integration -->
@@ -184,23 +209,25 @@
         v-bind="pageSectionUiReverse"
         orientation="horizontal"
         headline="Integration"
-        title="Sonarr & Radarr Support"
-        description="Reaparr acts as an indexer and download client for Sonarr and Radarr, so you can use your Plex libraries as a media source."
+        title="Automate downloads with Sonarr and Radarr"
+        description="Sonarr looks for episodes and Radarr looks for movies. Reaparr searches your Plex libraries and downloads the matches they select."
         :features="[
           {
-            title: 'Easy to setup',
-            description: 'Point Reaparr to your Sonarr/Radarr instance and it will configure itself.',
-            icon: 'i-lucide-sparkles',
+            title: 'Import completed downloads',
+            description: 'Reaparr leaves the files in the download folder for Sonarr or Radarr to import.',
+            icon: 'i-lucide-folder-input',
+            to: '/docs/overview/features#sonarr-and-radarr',
           },
           {
-            title: 'Media source for Sonarr/Radarr',
-            description: 'Search accessible Plex libraries from Sonarr and Radarr and let Reaparr handle the downloads.',
-            icon: 'i-lucide-database',
+            title: 'Get notified when a download finishes',
+            description: 'Send selected events to Apprise or a custom webhook.',
+            icon: 'i-lucide-bell',
+            to: '/docs/overview/features#notifications',
           },
         ]"
         :links="[
           {
-            label: 'Use Plex as a source for Sonarr and Radarr',
+            label: 'Set up Sonarr and Radarr',
             to: '/docs/integration/sonarr-radarr',
             icon: 'i-lucide-arrow-right',
             trailing: true,
@@ -208,97 +235,75 @@
             variant: 'subtle',
           },
         ]">
-        <NuxtImg
+        <ProseImg
           src="/img/screenshots/demo-5-settings-integration-overview.avif"
           width="800"
           height="450"
+          sizes=""
           loading="lazy"
-          class="rounded-xl border border-default w-full cursor-pointer"
-          alt="Integration settings"
-          @click="
-            openModal({
-              src: '/img/screenshots/demo-5-settings-integration-overview.avif',
-              text: 'Integration settings',
-            })
-          " />
+          class="w-full rounded-xl border border-default"
+          alt="Integration settings" />
       </UPageSection>
 
       <!-- Multi language support -->
       <UPageSection
         v-bind="pageSectionUi"
         orientation="horizontal"
-        headline="Accessibility"
-        title="Multi-Language Support"
-        description="Reaparr speaks your language. The interface is available in English, French, German, Polish, and more languages are on the way!"
+        headline="Languages"
+        title="Use Reaparr in your language"
+        description="Choose a language for the menus and settings, including English, French, German and Polish."
         :features="[
           {
-            title: 'Growing language support',
-            description: 'New languages added regularly by the community.',
+            title: 'See language options',
+            description: 'Find the language selector or help translate Reaparr.',
             icon: 'i-lucide-languages',
-          },
-          {
-            title: 'Full UI translation',
-            description: 'Every screen, dialog, and label is fully localised.',
-            icon: 'i-lucide-type',
+            to: '/docs/overview/features#interface-languages',
           },
         ]">
-        <NuxtImg
+        <ProseImg
           src="/img/screenshots/demo-5-settings-ui-language-select.avif"
           width="800"
           height="450"
+          sizes=""
           loading="lazy"
-          class="rounded-xl border border-default w-full cursor-pointer"
-          alt="UI language settings"
-          @click="
-            openModal({
-              src: '/img/screenshots/demo-5-settings-ui-language-select.avif',
-              text: 'UI language settings',
-            })
-          " />
+          class="w-full rounded-xl border border-default"
+          alt="UI language settings" />
       </UPageSection>
 
       <!-- Deployment support -->
       <UPageSection
         v-bind="pageSectionUiReverse"
         orientation="horizontal"
-        headline="Deployment"
-        title="Runs on Your Platform"
-        description="Run Reaparr on Windows, Linux, or macOS, or deploy it with Docker on a home server, NAS, Unraid, or Synology. Choose the setup that fits your system."
+        headline="Installation"
+        title="Run Reaparr on your computer or NAS"
+        description="Install the desktop app on Windows, macOS or Linux, or use Docker on a server, Unraid or Synology."
         :features="[
           {
-            title: 'Desktop and Docker',
-            description: 'Install on Windows, Linux, or macOS, or run Reaparr in Docker.',
+            title: 'Choose an installation method',
+            description: 'Find the guide for the device that will store your downloads.',
             icon: 'i-lucide-monitor',
+            to: '/docs/overview/features#platforms',
           },
           {
-            title: 'NAS and home servers',
-            description: 'Docker deployments are supported on Synology, Unraid, and other compatible NAS and server platforms.',
-            icon: 'i-lucide-server',
-          },
-          {
-            title: 'Guided setup',
-            description: 'Follow the setup wizard to connect Plex and configure your downloads.',
-            icon: 'i-lucide-list-checks',
+            title: 'Check the queue from your phone',
+            description: 'Open Reaparr in your browser while downloads run on your computer or server.',
+            icon: 'i-lucide-smartphone',
+            to: '/docs/overview/features#phone-access',
           },
         ]">
-        <NuxtImg
+        <ProseImg
           src="/img/screenshots/demo-2-setup-1.avif"
           width="800"
           height="450"
+          sizes=""
           loading="lazy"
-          class="rounded-xl border border-default w-full cursor-zoom-in"
-          alt="Setup screen"
-          @click="
-            openModal({
-              src: '/img/screenshots/demo-2-setup-1.avif',
-              text: 'Setup screen',
-            })
-          " />
+          class="w-full rounded-xl border border-default"
+          alt="Setup screen" />
       </UPageSection>
 
       <UPageCTA
         title="Shut up and take my money!"
-        description="Set up Reaparr in minutes and take control of your media library."
+        description="Reaparr is free. If it’s helped you fill a gap in your collection, you can support development with a donation."
         :links="[
           {
             label: 'Donate',
@@ -319,10 +324,16 @@
 </template>
 
 <script setup lang="ts">
+import { trailerPoster } from '~/utils/trailer';
+
 const trailerOpen = ref(false);
+const stableVersion = useStableVersion();
+const launched = computed(() => Number(stableVersion.value?.slice(1).split('.')[0]) >= 1);
 
 const pageHeroUi = {
   container: 'flex flex-col lg:grid py-10 sm:py-14 lg:py-18 gap-8 sm:gap-y-12',
+  wrapper: 'text-center lg:text-start',
+  links: 'justify-center lg:justify-start',
 };
 
 const pageSectionUi = {
@@ -372,6 +383,4 @@ useHead(() => ({
     },
   ],
 }));
-
-const { openModal } = useImageModal();
 </script>

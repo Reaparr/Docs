@@ -1,59 +1,66 @@
 <template>
-  <div class="relative w-full h-[400px] bg-muted overflow-hidden">
-    <UMarquee
-      reverse
-      orientation="vertical"
-      :overlay="false"
-      :ui="{
-        root: '[--duration:40s] absolute w-[460px] -left-[100px] -top-[300px] h-[940px] transform-3d rotate-x-55 rotate-y-0 rotate-z-30',
-      }">
-      <NuxtImg
-        v-for="screenshot in col1"
-        :key="screenshot.src"
-        :src="screenshot.src"
-        width="460"
-        height="258"
-        :alt="screenshot.text"
-        class="aspect-video border border-default rounded-lg bg-white" />
-    </UMarquee>
-    <UMarquee
-      orientation="vertical"
-      :overlay="false"
-      :ui="{
-        root: '[--duration:40s] absolute w-[460px] -top-[400px] left-[480px] h-[1160px] transform-3d rotate-x-55 rotate-y-0 rotate-z-30',
-      }">
-      <NuxtImg
-        v-for="screenshot in col2"
-        :key="screenshot.src"
-        :src="screenshot.src"
-        width="460"
-        height="258"
-        class="aspect-video border border-default rounded-lg bg-white" />
-    </UMarquee>
-    <UMarquee
-      reverse
-      orientation="vertical"
-      :overlay="false"
-      :ui="{
-        root: 'hidden md:flex [--duration:40s] absolute w-[460px] -top-[300px] left-[1020px] h-[1060px] transform-3d rotate-x-55 rotate-y-0 rotate-z-30',
-      }">
-      <NuxtImg
-        v-for="screenshot in col3"
-        :key="screenshot.src"
-        :src="screenshot.src"
-        width="460"
-        height="258"
-        :alt="screenshot.text"
-        class="aspect-video border border-default rounded-lg bg-white" />
-    </UMarquee>
-  </div>
+  <section
+    aria-label="Reaparr screenshots"
+    class="relative h-[400px] w-full overflow-hidden rounded-xl bg-muted">
+    <div
+      class="group/screenshots absolute inset-0"
+      :class="{ 'is-paused': paused || modalOpen }">
+      <UMarquee
+        v-for="(column, index) in columns"
+        :key="index"
+        :reverse="index !== 1"
+        :repeat="2"
+        orientation="vertical"
+        :overlay="false"
+        :ui="{
+          root: `absolute w-[460px] [--duration:40s] transform-3d rotate-x-55 rotate-z-30 ${column.position}`,
+          content: 'motion-reduce:animate-none group-hover/screenshots:[animation-play-state:paused] in-[.is-paused]:[animation-play-state:paused]',
+        }">
+        <button
+          v-for="(screenshot, offset) in column.images"
+          :key="screenshot.src"
+          type="button"
+          tabindex="-1"
+          aria-haspopup="dialog"
+          class="shrink-0 overflow-hidden rounded-lg border border-default hover:border-primary hover:brightness-125"
+          @click="openModal(screenshot, screenshots, index * third + offset)">
+          <NuxtImg
+            :src="screenshot.src"
+            width="460"
+            height="258"
+            :alt="screenshot.text"
+            class="aspect-video" />
+        </button>
+      </UMarquee>
+    </div>
+    <div class="absolute end-3 bottom-3 flex gap-2 rounded-lg bg-black/90 p-1">
+      <UButton
+        color="neutral"
+        variant="ghost"
+        class="min-h-11 motion-reduce:hidden"
+        :icon="paused ? 'i-lucide-play' : 'i-lucide-pause'"
+        :aria-label="paused ? 'Resume screenshots' : 'Pause screenshots'"
+        @click="paused = !paused" />
+      <UButton
+        color="neutral"
+        variant="ghost"
+        class="min-h-11"
+        icon="i-lucide-images"
+        label="View screenshots"
+        @click="openModal(screenshots[0]!, screenshots, 0)" />
+    </div>
+  </section>
 </template>
 
 <script setup lang="ts">
 import { screenshots } from '~/composables';
 
+const { openModal, modalOpen } = useImageModal();
+const paused = ref(false);
 const third = Math.ceil(screenshots.length / 3);
-const col1 = screenshots.slice(0, third);
-const col2 = screenshots.slice(third, third * 2);
-const col3 = screenshots.slice(third * 2);
+const columns = [
+  { images: screenshots.slice(0, third), position: '-left-[100px] -top-[300px] h-[940px]' },
+  { images: screenshots.slice(third, third * 2), position: '-top-[400px] left-[480px] h-[1160px]' },
+  { images: screenshots.slice(third * 2), position: 'hidden md:flex -top-[300px] left-[1020px] h-[1060px]' },
+];
 </script>

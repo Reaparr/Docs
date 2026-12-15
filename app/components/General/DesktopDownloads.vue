@@ -23,7 +23,15 @@
         </ProseTd>
         <ProseTd class="@max-xl:border-s">
           <span class="mb-1 block font-medium @xl:hidden">Stable download</span>
+          <UButton
+            v-if="recommended"
+            :href="stableDownload(build.stableAsset)"
+            icon="i-lucide-download"
+            class="max-w-full whitespace-normal text-start wrap-anywhere">
+            {{ build.stableAsset }}
+          </UButton>
           <ProseA
+            v-else
             :href="stableDownload(build.stableAsset)"
             class="wrap-anywhere">
             {{ build.stableAsset }}
@@ -60,17 +68,8 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ platform: 'windows' | 'macos' | 'linux' }>();
-
-const { data: stableBadge } = useFetch<{ value?: string }>(
-  'https://img.shields.io/github/v/release/Reaparr/Reaparr.json?sort=date',
-  { key: 'reaparr-stable-release', server: false, lazy: true, dedupe: 'defer', timeout: 5000, retry: 0 },
-);
-
-const stableVersion = computed(() => {
-  const tag = stableBadge.value?.value;
-  return typeof tag === 'string' && /^v\d+\.\d+\.\d+$/.test(tag) ? tag : null;
-});
+const props = defineProps<{ platform: 'windows' | 'macos' | 'linux'; recommended?: boolean }>();
+const stableVersion = useStableVersion();
 
 const { data: devBadge, status } = useFetch<{ value?: string }>(
   'https://img.shields.io/github/v/release/Reaparr/Reaparr.json?include_prereleases&filter=v*-dev.*&sort=date',

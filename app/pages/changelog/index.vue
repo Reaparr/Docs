@@ -70,7 +70,7 @@
             v-for="filter in releaseFilters"
             :key="filter.value"
             type="button"
-            class="min-h-11 cursor-pointer border-b-2 px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            class="min-h-11 border-b-2 px-3 text-sm font-medium transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             :class="activeFilter === filter.value
               ? 'border-primary text-highlighted'
               : 'border-transparent text-muted hover:text-highlighted'"
@@ -100,7 +100,7 @@
         No {{ activeFilter === 'stable' ? 'stable' : 'dev' }} builds in the latest releases.
         <NuxtLink
           to="https://github.com/Reaparr/Reaparr/releases"
-          class="underline">Browse all releases</NuxtLink>.
+          class="underline hover:text-highlighted">Browse all releases</NuxtLink>.
       </p>
       <UChangelogVersions
         v-else

@@ -1,7 +1,7 @@
 <template>
   <button
     type="button"
-    class="inline-block max-w-full cursor-pointer rounded-lg align-middle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+    class="inline-block max-w-full rounded-lg align-middle hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     :aria-label="alt ? `Enlarge image: ${alt}` : 'Enlarge image'"
     aria-haspopup="dialog"
     @click="openModal({ src, text: alt })">
@@ -10,8 +10,9 @@
       :alt="alt"
       :width="width"
       :height="height"
-      sizes="100vw sm:100vw md:100vw lg:1280px xl:2560px"
-      class="h-auto max-w-full rounded-lg" />
+      :sizes="sizes"
+      :loading="loading"
+      class="h-auto w-full rounded-[inherit]" />
   </button>
 </template>
 
@@ -24,6 +25,14 @@ const props = defineProps({
   alt: {
     type: String,
     default: '',
+  },
+  loading: {
+    type: String as PropType<'lazy' | 'eager'>,
+    default: undefined,
+  },
+  sizes: {
+    type: String,
+    default: '100vw sm:100vw md:100vw lg:1280px xl:2560px',
   },
   width: {
     type: [String, Number],

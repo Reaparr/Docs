@@ -4,7 +4,7 @@
       v-if="!started"
       type="button"
       aria-label="Play the Reaparr launch trailer (1 minute 49 seconds)"
-      class="block w-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
+      class="block w-full hover:brightness-125 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
       @click="start">
       <img
         :src="trailerPoster"
@@ -16,6 +16,7 @@
     <video
       v-else
       ref="player"
+      data-trailer
       aria-label="Reaparr launch trailer"
       class="block aspect-video w-full"
       :class="{ 'max-h-[calc(100dvh-12rem)]': playOnOpen }"
@@ -28,7 +29,7 @@
         Quality
         <select
           v-model="source"
-          class="min-h-11 cursor-pointer rounded-md border border-white/30 bg-black px-2 text-base"
+          class="min-h-11 rounded-md border border-white/30 bg-black px-2 text-base hover:border-white"
           @change="switchSource">
           <option
             v-for="quality in trailerSources"
@@ -41,7 +42,7 @@
       <NuxtLink
         v-if="playOnOpen"
         to="/trailer"
-        class="inline-flex min-h-11 items-center gap-1 underline underline-offset-4">
+        class="inline-flex min-h-11 items-center gap-1 underline underline-offset-4 hover:text-primary">
         Trailer page <UIcon name="i-lucide-arrow-up-right" />
       </NuxtLink>
     </div>
@@ -52,7 +53,7 @@
       The trailer couldn’t play. Try a different quality or
       <a
         :href="source"
-        class="underline">open the MP4 directly</a>.
+        class="underline hover:text-primary">open the MP4 directly</a>.
     </p>
   </div>
 </template>

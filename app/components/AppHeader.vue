@@ -3,7 +3,7 @@
     <template #left>
       <NuxtLink
         to="/"
-        class="flex items-center gap-2">
+        class="flex items-center gap-2 rounded-md hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
         <ReaparrLogo :size="32" />
         <span class="hidden sm:block lg:hidden xl:block">
           <ReaparrLogoTitle :height="32" />
@@ -16,9 +16,14 @@
       orientation="horizontal"
       :color="scrolled ? 'primary' : 'neutral'"
       :ui="navUi"
-      class="hidden lg:flex" />
+      class="hidden xl:flex" />
 
     <template #right>
+      <UButton
+        to="/download"
+        label="Download"
+        icon="i-lucide-download"
+        class="min-h-11 xl:hidden" />
       <!-- Discord Link -->
       <UButton
         as="a"
@@ -95,9 +100,9 @@
     <!-- Mobile menu body (shown when hamburger is open) -->
     <template #body>
       <UNavigationMenu
-        :items="items"
+        :items="[items.slice(0, 3), items.slice(3)]"
         orientation="vertical"
-        :ui="{ linkLabel: 'text-white', linkLeadingIcon: 'text-white shrink-0 size-5' }"
+        :ui="{ link: 'min-h-11', linkLabel: 'text-white', linkLeadingIcon: 'text-white shrink-0 size-5' }"
         class="-mx-2.5" />
 
       <UContentNavigation
@@ -163,12 +168,15 @@ const btnUi = computed(() => scrolled.value
 );
 
 const headerUi = computed(() => ({
-  toggle: `lg:hidden -me-1.5 transition-colors duration-300 ${scrolled.value ? 'text-primary' : 'text-white'}`,
+  center: 'lg:hidden xl:flex',
+  content: 'lg:block xl:hidden',
+  overlay: 'lg:block xl:hidden',
+  toggle: `lg:inline-flex xl:hidden -me-1.5 transition-colors duration-300 ${scrolled.value ? 'text-primary' : 'text-white'}`,
 }));
 
 const navUi = computed(() => scrolled.value
   ? {
-      link: 'group hover:before:bg-primary/10 data-[active]:before:bg-primary/15 data-[active]:before:ring-1 data-[active]:before:ring-primary/50',
+      link: 'group hover:before:bg-primary/25 data-[active]:before:bg-primary/15 data-[active]:before:ring-1 data-[active]:before:ring-primary/50',
       linkLabel: 'text-primary group-data-[active]:text-primary transition-colors duration-300',
       linkLeadingIcon: 'text-primary! group-data-[active]:text-primary! shrink-0 size-5 transition-colors duration-300',
     }

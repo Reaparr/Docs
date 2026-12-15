@@ -10,7 +10,7 @@
         :href="item.url"
         target="_blank"
         :aria-label="item.name"
-        class="flex flex-col items-center gap-1 w-20 py-2 rounded-md hover:bg-black/40 transition-colors">
+        class="flex flex-col items-center gap-1 w-20 py-2 rounded-md hover:bg-white/10 transition-colors">
         <UIcon
           :name="item.icon"
           class="size-6" />
@@ -27,7 +27,7 @@
         :href="item.url"
         target="_blank"
         :aria-label="item.name"
-        class="flex flex-col items-center gap-1 w-20 py-2rounded-md hover:bg-black/40 transition-colors">
+        class="flex flex-col items-center gap-1 w-20 py-2 rounded-md hover:bg-white/10 transition-colors">
         <UIcon
           :name="item.icon"
           class="size-6" />

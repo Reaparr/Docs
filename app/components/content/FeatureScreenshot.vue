@@ -3,7 +3,7 @@
     <button
       v-if="src"
       type="button"
-      class="block w-full cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+      class="block w-full hover:brightness-125 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
       :aria-label="`Enlarge image: ${caption}`"
       aria-haspopup="dialog"
       @click="openModal({ src, text: caption })">

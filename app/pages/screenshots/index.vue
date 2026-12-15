@@ -11,7 +11,7 @@
         <button
           type="button"
           data-gallery-slide
-          class="relative block w-full cursor-pointer rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+          class="relative block w-full rounded-lg hover:brightness-125 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
           :tabindex="activeIndex === index ? 0 : -1"
           :aria-label="`Enlarge image: ${item.text}`"
           aria-haspopup="dialog"
