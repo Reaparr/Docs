@@ -2,7 +2,7 @@
   <div class="min-h-screen xl:grid xl:grid-cols-2">
     <UPageSection
       title="Reaparr Releases & Changelog"
-      description="Find the latest stable Reaparr release and read the release notes."
+      description="Read the release notes for Stable and Dev builds of Reaparr."
       orientation="vertical"
       :links="[
         {
@@ -61,27 +61,67 @@
     </UPageSection>
 
     <section class="px-4 sm:px-6 xl:px-0 xl:-ms-30 xl:flex-1">
+      <div class="mx-auto max-w-xl pt-8 sm:pt-12">
+        <div
+          class="flex gap-2 border-b border-default"
+          role="group"
+          aria-label="Filter releases">
+          <button
+            v-for="filter in releaseFilters"
+            :key="filter.value"
+            type="button"
+            class="min-h-11 cursor-pointer border-b-2 px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            :class="activeFilter === filter.value
+              ? 'border-primary text-highlighted'
+              : 'border-transparent text-muted hover:text-highlighted'"
+            :aria-pressed="activeFilter === filter.value"
+            @click="activeFilter = filter.value">
+            {{ filter.label }}
+          </button>
+        </div>
+      </div>
+
+      <p
+        v-if="pending"
+        class="mx-auto max-w-xl py-12 text-muted"
+        role="status">
+        Loading releases…
+      </p>
+      <p
+        v-else-if="error"
+        class="mx-auto max-w-xl py-12 text-error"
+        role="alert">
+        Release notes could not be loaded. Try again later.
+      </p>
+      <p
+        v-else-if="!filteredVersions.length"
+        class="mx-auto max-w-xl py-12 text-muted"
+        role="status">
+        No {{ activeFilter === 'stable' ? 'stable' : 'dev' }} builds in the latest releases.
+        <NuxtLink
+          to="https://github.com/Reaparr/Reaparr/releases"
+          class="underline">Browse all releases</NuxtLink>.
+      </p>
       <UChangelogVersions
-        as="main"
+        v-else
+        as="div"
         :indicator-motion="false"
         :ui="{
-          root: 'py-16 sm:py-24 lg:py-32',
+          root: 'py-8 sm:py-12 lg:py-16',
           indicator: 'inset-y-0',
         }">
         <UChangelogVersion
-          v-for="version in versions"
+          v-for="version in filteredVersions"
           :key="version.tag"
           :title="version.title"
           :date="version.date"
-          :to="version.releaseUrl"
           :ui="{
             root: 'flex items-start',
             container: 'max-w-xl',
             header: 'border-b border-default pb-4',
             title: 'text-3xl',
             date: 'text-xs/9 text-highlighted font-mono',
-            indicator:
-              'sticky top-0 pt-16 -mt-16 sm:pt-24 sm:-mt-24 lg:pt-32 lg:-mt-32',
+            indicator: 'sticky top-32',
           }">
           <template #title>
             <NuxtLink
@@ -104,14 +144,22 @@
 </template>
 
 <script setup lang="ts">
+import { computed, shallowRef } from 'vue';
+
 useSeoMeta({
   title: 'Reaparr Releases & Changelog',
   ogTitle: 'Reaparr Releases & Changelog | Reaparr Docs',
-  description: 'Find the latest stable Reaparr release and read the release notes.',
-  ogDescription: 'Find the latest stable Reaparr release and read the release notes.',
+  description: 'Read the release notes for Stable and Dev builds of Reaparr.',
+  ogDescription: 'Read the release notes for Stable and Dev builds of Reaparr.',
 });
 
-const { data: versions } = await useFetch(
+const activeFilter = shallowRef<'stable' | 'dev'>('stable');
+const releaseFilters = [
+  { label: 'Stable', value: 'stable' },
+  { label: 'Dev', value: 'dev' },
+] as const;
+
+const { data: versions, pending, error } = await useFetch(
   'https://api.github.com/repos/Reaparr/Reaparr/releases',
   {
     transform: (
@@ -121,9 +169,10 @@ const { data: versions } = await useFetch(
         published_at: string;
         body: string | null;
         html_url: string;
+        prerelease: boolean;
       }>,
     ) => {
-      return data.map((release) => ({
+      return data.filter((release) => release.tag_name !== 'dev-latest').map((release) => ({
         tag: release.tag_name,
         title: release.name || release.tag_name,
         date: release.published_at,
@@ -132,8 +181,15 @@ const { data: versions } = await useFetch(
           '',
         ),
         releaseUrl: release.html_url,
+        prerelease: release.prerelease,
       }));
     },
   },
+);
+
+const filteredVersions = computed(() =>
+  (versions.value ?? []).filter((version) =>
+    activeFilter.value === 'dev' ? version.prerelease : !version.prerelease,
+  ),
 );
 </script>
