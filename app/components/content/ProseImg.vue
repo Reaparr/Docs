@@ -11,7 +11,9 @@
       :width="width"
       :height="height"
       :sizes="sizes"
+      quality="85"
       :loading="loading"
+      decoding="async"
       class="h-auto w-full rounded-[inherit]" />
   </button>
 </template>
@@ -28,11 +30,11 @@ const props = defineProps({
   },
   loading: {
     type: String as PropType<'lazy' | 'eager'>,
-    default: undefined,
+    default: 'lazy',
   },
   sizes: {
     type: String,
-    default: '100vw sm:100vw md:100vw lg:1280px xl:2560px',
+    default: '640px sm:960px',
   },
   width: {
     type: [String, Number],

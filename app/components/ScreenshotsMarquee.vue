@@ -29,7 +29,8 @@
           <NuxtImg
             :src="screenshot.src"
             width="460"
-            height="258"
+            height="259"
+            decoding="async"
             :alt="screenshot.text"
             loading="lazy"
             fetchpriority="low"

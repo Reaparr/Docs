@@ -37,14 +37,15 @@
           :aria-label="`Enlarge image: ${item.text}`"
           aria-haspopup="dialog"
           @click="openModal(item, active.images, active.images.indexOf(item))">
-          <img
+          <NuxtImg
             :src="item.src"
-            width="2880"
-            height="1620"
+            width="400"
+            height="225"
+            sizes="400px 400:640px 639:400px"
             loading="lazy"
             decoding="async"
             class="aspect-video w-full rounded-lg ring-1 ring-default group-hover:ring-primary"
-            alt="">
+            alt="" />
           <span class="text-sm font-medium text-toned group-hover:text-highlighted">{{ item.text }}</span>
         </button>
       </div>

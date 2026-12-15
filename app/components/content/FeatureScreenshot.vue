@@ -7,14 +7,16 @@
       :aria-label="`Enlarge image: ${caption}`"
       aria-haspopup="dialog"
       @click="openModal({ src, text: caption })">
-      <img
+      <NuxtImg
         :src="src"
+        sizes="640px sm:960px"
+        quality="85"
         :width="width"
         :height="height"
         alt=""
         loading="lazy"
         decoding="async"
-        class="mx-auto h-auto max-w-full">
+        class="mx-auto h-auto max-w-full" />
     </button>
     <div
       v-else

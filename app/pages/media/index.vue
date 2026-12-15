@@ -94,9 +94,9 @@ const entries = [
     description: 'Includes Reaparr in its roundup of tools for Plex users.',
   },
   {
-    title: 'PlexRipper Listing', publisher: 'SelfHost Hub', kind: 'Directory listing', icon: 'i-lucide-list',
+    title: 'Reaparr Listing', publisher: 'SelfHost Hub', kind: 'Directory listing', icon: 'i-lucide-list',
     href: 'https://selfhost-hub.com/en/plexripper/', image: 'selfhost-hub', width: 180, height: 180,
-    description: 'Catalogs the project under its original name, PlexRipper. A Reaparr branding and link update is awaiting review.',
+    description: 'Lists Reaparr in Media Management with its official website, source code, and desktop and Docker platforms.',
   },
   {
     title: 'PlexRipper Project Entry', publisher: 'OpenApps', kind: 'Directory source', icon: 'i-lucide-list',
@@ -109,19 +109,14 @@ const entries = [
     description: 'Maintains a community Helm chart for running Reaparr on Kubernetes.',
   },
   {
-    title: 'Legacy PlexRipper Chart', publisher: 'TrueCharts', kind: 'Historical package', icon: 'i-lucide-archive',
-    href: 'https://truecharts.org/charts/stable/plexripper/', image: 'truecharts', width: 189, height: 233,
-    description: 'Preserves the older PlexRipper chart. Reaparr has a separate maintained chart; a rename documentation page is awaiting review.',
-  },
-  {
     title: 'Portainer App Catalog', publisher: 'Pi-Hosted', kind: 'Historical listing', icon: 'i-lucide-archive',
     href: 'https://github.com/novaspirit/pi-hosted/blob/master/docs/AppList.md', image: 'pi-hosted', width: 320, height: 320,
     description: 'Lists PlexRipper in its app catalog. A Reaparr template update with the current image and ARM64 support is awaiting review.',
   },
   {
-    title: 'README Examples', publisher: 'Awesome README', kind: 'Community roundup', icon: 'i-lucide-book-open',
-    href: 'https://github.com/matiassingers/awesome-readme#examples', image: 'awesome-readme', width: 320, height: 320,
-    description: 'Highlights the original PlexRipper README. A Reaparr name, link, and description correction is awaiting review.',
+    title: 'PlexRipper Application', publisher: 'NewPush Labs', kind: 'Application documentation', icon: 'i-lucide-book-open',
+    href: 'https://labs.newpush.com/applications/PlexRipper.html',
+    description: 'Documents the PlexRipper application and deployment settings. A Reaparr name, image, logo, and configuration update is awaiting review.',
   },
   {
     title: 'December 8, 2024 Archive', publisher: 'Track Awesome List', kind: 'Historical listing', icon: 'i-lucide-archive',

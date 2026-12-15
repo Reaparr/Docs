@@ -136,7 +136,7 @@
           src="/img/new-screenshots/silver-nova-tv-episode-selection.avif"
           width="800"
           height="450"
-          sizes=""
+          sizes="480px 480:800px lg:600px"
           loading="lazy"
           class="w-full rounded-xl border border-default"
           alt="Selecting individual episodes of Shadows of the City" />
@@ -167,7 +167,7 @@
           src="/img/new-screenshots/silver-nova-settings-schedule-editor.avif"
           width="800"
           height="450"
-          sizes=""
+          sizes="480px 480:800px lg:600px"
           loading="lazy"
           class="w-full rounded-xl border border-default"
           alt="Weekly download speed schedule" />
@@ -198,7 +198,7 @@
           src="/img/new-screenshots/silver-nova-settings-accounts.avif"
           width="800"
           height="450"
-          sizes=""
+          sizes="480px 480:800px lg:600px"
           loading="lazy"
           class="w-full rounded-xl border border-default"
           alt="Account settings" />
@@ -239,7 +239,7 @@
           src="/img/new-screenshots/silver-nova-settings-integrations.avif"
           width="800"
           height="450"
-          sizes=""
+          sizes="480px 480:800px lg:600px"
           loading="lazy"
           class="w-full rounded-xl border border-default"
           alt="Integration settings" />
@@ -264,7 +264,7 @@
           src="/img/new-screenshots/silver-nova-settings-language.avif"
           width="800"
           height="450"
-          sizes=""
+          sizes="480px 480:800px lg:600px"
           loading="lazy"
           class="w-full rounded-xl border border-default"
           alt="UI language settings" />
@@ -295,7 +295,7 @@
           src="/img/new-screenshots/silver-nova-settings-paths-movie.avif"
           width="800"
           height="450"
-          sizes=""
+          sizes="480px 480:800px lg:600px"
           loading="lazy"
           class="w-full rounded-xl border border-default"
           alt="Movie destination folders on your computer or NAS" />
