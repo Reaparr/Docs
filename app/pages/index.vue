@@ -45,9 +45,9 @@
         description="Browse Plex libraries you can access, choose the movies, TV shows, music, or photos you want, and pick a destination folder on your computer, home server, or NAS. Unlike offline downloads in the Plex app, Reaparr saves media files you can use outside Plex."
         :links="[
           {
-            label: 'Get Started',
-            to: '/docs/getting-started',
-            icon: 'i-lucide-arrow-right',
+            label: 'Download Reaparr',
+            to: '/download',
+            icon: 'i-lucide-download',
             trailing: true,
           },
           {

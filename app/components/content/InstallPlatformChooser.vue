@@ -30,24 +30,18 @@
 </template>
 
 <script setup lang="ts">
+import { containerPlatforms, desktopPlatforms } from '~/composables';
+
 const groups = [
   {
     id: 'desktop-app',
     label: 'Desktop app',
-    platforms: [
-      { slug: 'windows', label: 'Windows', icon: 'i-simple-icons-windows' },
-      { slug: 'macos', label: 'macOS', icon: 'i-simple-icons-apple' },
-      { slug: 'linux', label: 'Linux', icon: 'i-simple-icons-linux' },
-    ],
+    platforms: desktopPlatforms,
   },
   {
     id: 'container-or-nas',
     label: 'Container or NAS',
-    platforms: [
-      { slug: 'docker', label: 'Docker', icon: 'i-simple-icons-docker' },
-      { slug: 'unraid', label: 'Unraid', icon: 'i-simple-icons-unraid' },
-      { slug: 'synology', label: 'Synology', icon: 'i-simple-icons-synology' },
-    ],
+    platforms: containerPlatforms,
   },
 ];
 </script>

@@ -1,6 +1,6 @@
 <template>
-  <ProseTable>
-    <ProseThead>
+  <ProseTable class="@container">
+    <ProseThead class="@max-xl:sr-only">
       <ProseTr>
         <ProseTh scope="col">
           Architecture
@@ -16,16 +16,24 @@
     <ProseTbody>
       <ProseTr
         v-for="build in builds"
-        :key="build.stableAsset">
-        <ProseTd>{{ build.label }}</ProseTd>
-        <ProseTd>
+        :key="build.stableAsset"
+        class="@max-xl:grid @max-xl:grid-cols-1">
+        <ProseTd class="@max-xl:border-t @max-xl:bg-elevated @max-xl:font-semibold">
+          {{ build.label }}
+        </ProseTd>
+        <ProseTd class="@max-xl:border-s">
+          <span class="mb-1 block font-medium @xl:hidden">Stable download</span>
           <ProseA
             :href="stableDownload(build.stableAsset)"
             class="wrap-anywhere">
             {{ build.stableAsset }}
           </ProseA>
+          <span
+            v-if="stableVersion"
+            class="block text-sm text-muted">{{ stableVersion }}</span>
         </ProseTd>
-        <ProseTd>
+        <ProseTd class="@max-xl:border-s">
+          <span class="mb-1 block font-medium @xl:hidden">Dev download</span>
           <template v-if="devVersion">
             <ProseA
               :href="`https://github.com/Reaparr/Reaparr/releases/download/${devVersion}/${build.devAsset}`"
@@ -54,13 +62,23 @@
 <script setup lang="ts">
 const props = defineProps<{ platform: 'windows' | 'macos' | 'linux' }>();
 
-const { data: badge, status } = await useFetch<{ value?: string }>(
+const { data: stableBadge } = useFetch<{ value?: string }>(
+  'https://img.shields.io/github/v/release/Reaparr/Reaparr.json?sort=date',
+  { key: 'reaparr-stable-release', server: false, lazy: true, dedupe: 'defer', timeout: 5000, retry: 0 },
+);
+
+const stableVersion = computed(() => {
+  const tag = stableBadge.value?.value;
+  return typeof tag === 'string' && /^v\d+\.\d+\.\d+$/.test(tag) ? tag : null;
+});
+
+const { data: devBadge, status } = useFetch<{ value?: string }>(
   'https://img.shields.io/github/v/release/Reaparr/Reaparr.json?include_prereleases&filter=v*-dev.*&sort=date',
-  { key: 'reaparr-dev-release', server: false, lazy: true, timeout: 5000, retry: 0 },
+  { key: 'reaparr-dev-release', server: false, lazy: true, dedupe: 'defer', timeout: 5000, retry: 0 },
 );
 
 const devVersion = computed(() => {
-  const tag = badge.value?.value;
+  const tag = devBadge.value?.value;
   return typeof tag === 'string' && /^v\d+\.\d+\.\d+-dev\.\d+$/.test(tag) ? tag : null;
 });
 

@@ -6,7 +6,9 @@ seo:
   description: Install Reaparr on Docker, Unraid, Linux, Windows, macOS, or Synology and start downloading media from Plex servers you can access.
 ---
 
-Install Reaparr on a computer, server, or NAS. Once it’s running, you can use it from your phone’s browser. There’s no Reaparr app to install on iOS or Android, and your phone doesn’t run Reaparr itself.
+**On a phone?** Install Reaparr on a computer, server, or NAS first. Then open it in your phone’s browser to manage downloads. Reaparr doesn’t run on iOS or Android.
+
+Already know your platform? [Download Reaparr](/download) or follow the installation guides below.
 
 ## Release channels
 

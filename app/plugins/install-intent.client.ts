@@ -1,7 +1,6 @@
 import { defineNuxtPlugin } from '#app';
 
-const stableDownloadPrefix = 'https://github.com/Reaparr/Reaparr/releases/latest/download/';
-const stableInstaller = /^Reaparr-(win|osx|linux)-(?:x64|arm64)-stable(?:-Setup\.(?:exe|pkg)|\.AppImage)$/;
+const installer = /^https:\/\/github\.com\/Reaparr\/Reaparr\/releases\/(?:latest\/download|download\/v\d+\.\d+\.\d+-dev\.\d+)\/Reaparr-(win|osx|linux)-(?:x64|arm64)-(stable|dev)(?:-Setup\.(?:exe|pkg)|\.AppImage)$/;
 const platforms = { win: 'windows', osx: 'macos', linux: 'linux' } as const;
 
 const setupLinks: Record<string, string> = {
@@ -17,11 +16,9 @@ export default defineNuxtPlugin(() => {
     if (!(link instanceof HTMLAnchorElement)) return;
 
     const { href } = link;
-    const platform = href.startsWith(stableDownloadPrefix)
-      ? stableInstaller.exec(href.slice(stableDownloadPrefix.length))?.[1] as keyof typeof platforms | undefined
-      : undefined;
-    const eventName = platform
-      ? `reaparr_stable_download_${platforms[platform]}_click`
+    const match = installer.exec(href);
+    const eventName = match
+      ? `reaparr_${match[2]}_download_${platforms[match[1] as keyof typeof platforms]}_click`
       : setupLinks[link.origin === location.origin ? link.pathname + link.hash : href];
     if (!eventName) return;
 

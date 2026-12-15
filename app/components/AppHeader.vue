@@ -5,7 +5,7 @@
         to="/"
         class="flex items-center gap-2">
         <ReaparrLogo :size="32" />
-        <span class="hidden sm:block">
+        <span class="hidden sm:block lg:hidden xl:block">
           <ReaparrLogoTitle :height="32" />
         </span>
       </NuxtLink>
@@ -31,7 +31,7 @@
         aria-label="Join our Discord"
         target="_blank">
         <UIcon name="simple-icons:discord" />
-        <span class="hidden xl:inline">Discord</span>
+        <span class="hidden 2xl:inline">Discord</span>
       </UButton>
 
       <UButton
@@ -45,7 +45,7 @@
         aria-label="Reaparr on GitHub"
         target="_blank">
         <UIcon name="mdi:github" />
-        <span class="hidden xl:inline">Reaparr</span>
+        <span class="hidden 2xl:inline">Reaparr</span>
       </UButton>
 
       <!-- Github Docs Link -->
@@ -60,7 +60,7 @@
         aria-label="Reaparr Docs on GitHub"
         target="_blank">
         <UIcon name="mdi:github" />
-        <span class="hidden xl:inline">Docs</span>
+        <span class="hidden 2xl:inline">Docs</span>
       </UButton>
 
       <!-- Background Toggle -->

@@ -1,5 +1,17 @@
 import type { IScreenshot } from '@interfaces';
 
+export const desktopPlatforms = [
+  { slug: 'windows', label: 'Windows', icon: 'i-simple-icons-windows' },
+  { slug: 'macos', label: 'macOS', icon: 'i-simple-icons-apple' },
+  { slug: 'linux', label: 'Linux', icon: 'i-simple-icons-linux' },
+] as const;
+
+export const containerPlatforms = [
+  { slug: 'docker', label: 'Docker', icon: 'i-simple-icons-docker' },
+  { slug: 'unraid', label: 'Unraid', icon: 'i-simple-icons-unraid' },
+  { slug: 'synology', label: 'Synology', icon: 'i-simple-icons-synology' },
+] as const;
+
 export const screenshots: IScreenshot[] = [
   {
     text: 'Login screen with authentication form and branding',

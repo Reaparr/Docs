@@ -10,6 +10,12 @@ export const useNavigation = () => {
 
   const headerItems = computed<NavigationItem[]>(() => [
     {
+      label: 'Download',
+      icon: 'i-lucide-download',
+      to: '/download',
+      active: route.path === '/download',
+    },
+    {
       label: 'Docs',
       icon: 'i-lucide-book',
       to: '/docs/getting-started',
@@ -48,6 +54,11 @@ export const useNavigation = () => {
   ]);
 
   const footerLinks = [
+    {
+      label: 'Download',
+      icon: 'i-lucide-download',
+      to: '/download',
+    },
     {
       label: 'Docs',
       icon: 'i-lucide-book',
