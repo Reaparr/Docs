@@ -3,6 +3,7 @@ node_modules
 .nuxt
 .nitro
 .cache
+/.data/content/contents.sqlite*
 .output
 .amplify-hosting
 .env
