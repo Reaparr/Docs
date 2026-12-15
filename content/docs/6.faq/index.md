@@ -99,7 +99,9 @@ Enable **Allow username to be used when signing in** in your Plex account settin
 2. Open **Settings**, then **Account**.
 3. Enable **Allow username to be used when signing in** and save the change.
 
-![Username Plex Question](/img/faq/username-plex-question.avif)
+Back in Reaparr, enter your Plex username in the **Username & Password** tab.
+
+![Plex account sign-in form in Reaparr](/img/new-screenshots/silver-nova-settings-add-account.avif)
 
 #auth-token
 Plex's official guide explains how to [find an authentication token](https://support.plex.tv/articles/204059436-finding-an-authentication-token-x-plex-token/). This reveals an existing account token; it does not create a new one.

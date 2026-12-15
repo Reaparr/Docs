@@ -47,13 +47,13 @@
         class="min-h-11"
         icon="i-lucide-images"
         label="View screenshots"
-        @click="openModal(screenshots[0]!, screenshots, 0)" />
+        to="/screenshots" />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { screenshots } from '~/composables';
+import { screenshotGroups } from '~/composables';
 
 const { openModal, modalOpen } = useImageModal();
 const paused = ref(false);
@@ -64,3 +64,4 @@ const columns = [
   { images: screenshots.slice(third * 2), position: 'hidden md:flex -top-[300px] left-[1020px] h-[1060px]' },
 ];
 </script>
+const screenshots = screenshotGroups.flatMap((group) => group.images.slice(0, 2));

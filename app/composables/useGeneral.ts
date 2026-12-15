@@ -12,101 +12,111 @@ export const containerPlatforms = [
   { slug: 'synology', label: 'Synology', icon: 'i-simple-icons-synology' },
 ] as const;
 
-export const screenshots: IScreenshot[] = [
+function screenshot(id: string, text: string): IScreenshot {
+  return { src: `/img/new-screenshots/silver-nova-${id}.avif`, text };
+}
+
+export const screenshotGroups = [
   {
-    text: 'Login screen with authentication form and branding',
-    src: '/img/screenshots/demo-1-login-screen.avif',
+    name: 'Movies',
+    images: [
+      screenshot('movies-posters', 'Browse movies by poster'),
+      screenshot('movies-detail', 'Voidwalker in 4K'),
+      screenshot('movies-search', 'Search movie titles for “light”'),
+      screenshot('movies-table', 'Compare movie quality, duration and file size'),
+      screenshot('movies-alphabet', 'Jump to a letter in the movie library'),
+      screenshot('movies-sorting', 'Sort movies by title, year, size or quality'),
+      screenshot('movies-filters', 'Browse the available movie filters'),
+      screenshot('movies-genres', 'Filter movies by genre'),
+      screenshot('movies-country', 'Filter movies by country'),
+      screenshot('movies-comparison', 'Filter by library comparison status'),
+      screenshot('movies-scifi', 'Browse science fiction movies'),
+      screenshot('movies-quality', 'Choose a resolution for science fiction movies'),
+      screenshot('movies-scifi-4k', 'Combine genre and 4K filters'),
+    ],
   },
   {
-    text: 'Initial setup step 1 – introduction or welcome configuration screen',
-    src: '/img/screenshots/demo-2-setup-1.avif',
+    name: 'TV Shows',
+    images: [
+      screenshot('tv-posters', 'Browse shows by poster and season count'),
+      screenshot('tv-series', 'Explore the seasons of Shadows of the City'),
+      screenshot('tv-episode-selection', 'Select individual episodes from a season'),
+      screenshot('tv-table', 'Compare shows in table view'),
+    ],
   },
   {
-    text: 'Initial setup step 2 – server or connection configuration',
-    src: '/img/screenshots/demo-2-setup-2.avif',
+    name: 'Music',
+    images: [
+      screenshot('music-artists', 'Browse artists and their album counts'),
+      screenshot('music-albums', 'Explore albums by Elo Maris'),
+      screenshot('music-selected-tracks', 'Pick individual tracks from Lowland Radio'),
+      screenshot('music-table', 'View the music library as a table'),
+    ],
   },
   {
-    text: 'Initial setup step 3 – account or authentication setup',
-    src: '/img/screenshots/demo-2-setup-3.avif',
+    name: 'Photos',
+    images: [
+      screenshot('photos-grid', 'Browse photo albums'),
+      screenshot('photos-album', 'Open the Aster Lake album'),
+      screenshot('photos-viewer', 'View a photo at full size'),
+      screenshot('photos-view-modes', 'Switch between albums, folders and all photos'),
+      screenshot('photos-all-assets', 'Browse photos across albums'),
+      screenshot('photos-search', 'Search for Blue Hour across albums'),
+      screenshot('photos-selection', 'Select photos from search results'),
+      screenshot('photos-table', 'View photo locations and file sizes'),
+    ],
   },
   {
-    text: 'Initial setup step 4 – folder or storage configuration',
-    src: '/img/screenshots/demo-2-setup-4.avif',
+    name: 'Other Videos',
+    images: [
+      screenshot('videos-grid', 'Browse personal videos by thumbnail'),
+      screenshot('videos-table', 'Review video details in a table'),
+    ],
   },
   {
-    text: 'Initial setup step 5 – integration or service configuration',
-    src: '/img/screenshots/demo-2-setup-5.avif',
+    name: 'Downloads',
+    images: [
+      screenshot('movies-download-preview', 'Check the destination before downloading Voidwalker'),
+      screenshot('movies-selection', 'Select multiple movies'),
+      screenshot('movies-batch-options', 'Select movies by index range'),
+      screenshot('movies-batch-preview', 'Review a selection of four movies'),
+      screenshot('movies-bulk-download', 'Check the combined size of a large selection'),
+      screenshot('tv-download-tree', 'Expand a season in the download preview'),
+      screenshot('tv-batch', 'Review episodes from multiple seasons'),
+      screenshot('music-track-preview', 'Review selected music tracks'),
+      screenshot('videos-preview', 'Download several personal videos together'),
+      screenshot('settings-paths-movie', 'Manage movie destination folders'),
+      screenshot('settings-advanced', 'Configure the download manager'),
+      screenshot('settings-schedule-editor', 'Set bandwidth limits for selected hours'),
+    ],
   },
   {
-    text: 'Initial setup step 6 – final review and confirmation',
-    src: '/img/screenshots/demo-2-setup-6.avif',
+    name: 'Integrations',
+    images: [
+      screenshot('settings-integrations', 'Manage connected services'),
+      screenshot('settings-integration-picker', 'Choose an integration to add'),
+      screenshot('settings-sonarr', 'Connect Sonarr for TV shows'),
+      screenshot('settings-radarr', 'Connect Radarr for movies'),
+      screenshot('settings-apprise', 'Set up Apprise notifications'),
+      screenshot('settings-notification-events', 'Choose which events trigger notifications'),
+      screenshot('settings-webhook', 'Configure a webhook and request headers'),
+    ],
   },
   {
-    text: 'Movies library – poster table view with grid layout',
-    src: '/img/screenshots/demo-3-movies-library-1-poster-table.avif',
-  },
-  {
-    text: 'Movies library – filter menu with filtering options',
-    src: '/img/screenshots/demo-3-movies-library-2-filter-menu.avif',
-  },
-  {
-    text: 'Movies library – sorting menu with sort options',
-    src: '/img/screenshots/demo-3-movies-library-2-sort-menu.avif',
-  },
-  {
-    text: 'Movies library – full detailed view of selected movie',
-    src: '/img/screenshots/demo-3-movies-library-2-full-view.avif',
-  },
-  {
-    text: 'TV show library – download confirmation dialog',
-    src: '/img/screenshots/demo-4-tv-show-library-1-download-confirmation.avif',
-  },
-  {
-    text: 'Movies library – table view with list layout',
-    src: '/img/screenshots/demo-3-movies-library-2-table-view.avif',
-  },
-  {
-    text: 'TV show library – detail view with episode information',
-    src: '/img/screenshots/demo-4-tv-show-library-1-detail-view.avif',
-  },
-  {
-    text: 'Movies library – refresh progress and status overview',
-    src: '/img/screenshots/demo-5-movies-library-refresh.avif',
-  },
-  {
-    text: 'TV show library – refresh progress and status overview',
-    src: '/img/screenshots/demo-6-tv-show-library-refresh.avif',
-  },
-  {
-    text: 'Download overview – All downloads will show here with progress and status',
-    src: '/img/screenshots/demo-7-download-screen.avif',
-  },
-  {
-    text: 'Settings – account overview and management screen',
-    src: '/img/screenshots/demo-5-settings-account-overview.avif',
-  },
-  {
-    text: 'Settings – create or add new account screen',
-    src: '/img/screenshots/demo-5-settings-new-account.avif',
-  },
-  {
-    text: 'Settings – advanced configuration overview',
-    src: '/img/screenshots/demo-5-settings-advanced-overview.avif',
-  },
-  {
-    text: 'Settings – folder configuration overview',
-    src: '/img/screenshots/demo-5-settings-folder-overview.avif',
-  },
-  {
-    text: 'Settings – integration configuration overview',
-    src: '/img/screenshots/demo-5-settings-integration-overview.avif',
-  },
-  {
-    text: 'Settings – user interface customization overview',
-    src: '/img/screenshots/demo-5-settings-ui-overview.avif',
-  },
-  {
-    text: 'Settings – language select and other general settings overview',
-    src: '/img/screenshots/demo-5-settings-ui-language-select.avif',
+    name: 'Settings',
+    images: [
+      screenshot('settings-accounts', 'Manage Plex accounts'),
+      screenshot('settings-add-account', 'Add a Plex account'),
+      screenshot('settings-authentication', 'Manage Reaparr sign-in settings'),
+      screenshot('settings-ui', 'Choose how account and server names appear'),
+      screenshot('settings-language', 'Change the interface language'),
+      screenshot('settings-date-time', 'Choose date and time formats'),
+      screenshot('settings-confirmations', 'Choose which actions need confirmation'),
+      screenshot('settings-network', 'Configure network and reverse proxy settings'),
+      screenshot('settings-advanced-bottom', 'Access setup and debugging options'),
+      screenshot('settings-logs-levels', 'Filter live logs by severity'),
+    ],
   },
 ];
+
+export const screenshots = screenshotGroups.flatMap((group) => group.images);

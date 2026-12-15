@@ -56,10 +56,10 @@ let touchStart: Touch | null = null;
 
 function restoreGalleryFocus(event: Event) {
   if (!isGallery.value) return;
-  const activeSlide = document.querySelector<HTMLButtonElement>('[data-gallery-slide][tabindex="0"]');
+  const activeSlide = document.querySelector<HTMLButtonElement>('[data-gallery-slide][data-active="true"]');
   if (!activeSlide) return;
   event.preventDefault();
-  activeSlide.focus({ preventScroll: true });
+  activeSlide.focus();
 }
 
 function onKeydown(event: KeyboardEvent) {

@@ -133,13 +133,13 @@
           },
         ]">
         <ProseImg
-          src="/img/screenshots/demo-3-movies-library-1-poster-table.avif"
+          src="/img/new-screenshots/silver-nova-tv-episode-selection.avif"
           width="800"
           height="450"
           sizes=""
           loading="lazy"
           class="w-full rounded-xl border border-default"
-          alt="Movies library poster view" />
+          alt="Selecting individual episodes of Shadows of the City" />
       </UPageSection>
 
       <!-- Download Features -->
@@ -164,13 +164,13 @@
           },
         ]">
         <ProseImg
-          src="/img/screenshots/demo-7-download-screen.avif"
+          src="/img/new-screenshots/silver-nova-settings-schedule-editor.avif"
           width="800"
           height="450"
           sizes=""
           loading="lazy"
           class="w-full rounded-xl border border-default"
-          alt="Download screen" />
+          alt="Weekly download speed schedule" />
       </UPageSection>
 
       <!-- Multi account support -->
@@ -195,7 +195,7 @@
           },
         ]">
         <ProseImg
-          src="/img/screenshots/demo-5-settings-account-overview.avif"
+          src="/img/new-screenshots/silver-nova-settings-accounts.avif"
           width="800"
           height="450"
           sizes=""
@@ -236,7 +236,7 @@
           },
         ]">
         <ProseImg
-          src="/img/screenshots/demo-5-settings-integration-overview.avif"
+          src="/img/new-screenshots/silver-nova-settings-integrations.avif"
           width="800"
           height="450"
           sizes=""
@@ -261,7 +261,7 @@
           },
         ]">
         <ProseImg
-          src="/img/screenshots/demo-5-settings-ui-language-select.avif"
+          src="/img/new-screenshots/silver-nova-settings-language.avif"
           width="800"
           height="450"
           sizes=""
@@ -292,13 +292,13 @@
           },
         ]">
         <ProseImg
-          src="/img/screenshots/demo-2-setup-1.avif"
+          src="/img/new-screenshots/silver-nova-settings-paths-movie.avif"
           width="800"
           height="450"
           sizes=""
           loading="lazy"
           class="w-full rounded-xl border border-default"
-          alt="Setup screen" />
+          alt="Movie destination folders on your computer or NAS" />
       </UPageSection>
 
       <UPageCTA
