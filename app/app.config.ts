@@ -60,6 +60,9 @@ export default defineAppConfig({
       },
     },
     prose: {
+      codeIcon: {
+        json: 'i-lucide-file-json',
+      },
       img: {
         slots: {
           overlay: 'z-[200]',

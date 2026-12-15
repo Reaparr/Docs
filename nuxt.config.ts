@@ -131,6 +131,7 @@ export default defineNuxtConfig({
     },
     clientBundle: {
       scan: true,
+      icons: ['lucide:file-json'],
       sizeLimitKb: 512,
     },
     fallbackToApi: false,
