@@ -17,7 +17,7 @@
     <UPageHero
       :title="title"
       orientation="horizontal"
-      description="Download movies, TV shows, music, photos and other videos from Plex servers you can access. Save them on your computer, home server or NAS."
+      description="Build your own media library from the Plex servers you have access to. Reaparr downloads movies, TV shows, music, photos and other videos to your computer, home server or NAS."
       :ui="pageHeroUi">
       <template #links>
         <UButton
@@ -88,8 +88,8 @@
     <div>
       <UPageSection
         v-bind="pageSectionUi"
-        title="Download files from Plex for your own library"
-        description="Plex’s offline downloads stay in the Plex app. Reaparr saves files in folders you choose, so you can play them outside Plex or add them to your own server."
+        title="Download from Plex and keep the original files"
+        description="Plex’s offline downloads stay in the Plex app. With a direct download, Reaparr saves the original file in a folder you choose. Play it in your favorite media player or save it where your own Plex server can find it."
         :links="[
           {
             label: 'Download Reaparr',
@@ -109,25 +109,25 @@
       <UPageSection
         v-bind="pageSectionUi"
         orientation="horizontal"
-        headline="Library"
-        title="Find the episodes you’re missing"
-        description="Reaparr compares your collection with other Plex libraries you can access. If you’re two episodes short of a full season, you can download just those two."
+        headline="Library comparison"
+        title="Find missing episodes and 4K upgrades"
+        description="Reaparr automatically compares your Plex library with the others you can access. See which server has the season finale you’re missing or a 4K copy of a movie you own in 1080p."
         :features="[
           {
-            title: 'Browse Plex libraries',
-            description: 'Search by title or filter by genre and cast.',
+            title: 'Narrow down a large library',
+            description: 'Filter by genre, year or resolution. Switch to table view to compare file sizes and video quality side by side.',
             icon: 'i-lucide-layout-grid',
             to: '/docs/overview/features#library-browsing',
           },
           {
-            title: 'Compare your media',
-            description: 'See what you own, what’s missing and where a higher-quality copy is available.',
+            title: 'See exactly what’s missing',
+            description: 'Check individual episodes in a season or tracks on an album, even if you already have most of them.',
             icon: 'i-lucide-list-filter',
             to: '/docs/overview/features#media-comparison',
           },
           {
-            title: 'Choose what to download',
-            description: 'Check the total size and pick a folder before you start.',
+            title: 'Download only what you need',
+            description: 'Select a few episodes or a whole series, check the total size and choose where to save them.',
             icon: 'i-lucide-hard-drive-download',
             to: '/docs/overview/features#download-selection',
           },
@@ -147,18 +147,24 @@
         v-bind="pageSectionUiReverse"
         orientation="horizontal"
         headline="Downloads"
-        title="One queue per Plex server"
-        description="Reaparr downloads one item at a time from each server. If you have access to several servers, they can all send files at once."
+        title="A resilient, multi-threaded download client"
+        description="Reaparr can split a large file into parts and download them in parallel. You can also download from several Plex servers at once."
         :features="[
           {
-            title: 'Pause and resume direct downloads',
-            description: 'If a server goes offline, the transfer resumes when it comes back.',
+            title: 'Pick up where you left off',
+            description: 'Server went offline halfway through a 4K movie? Reaparr automatically resumes the direct download when the server comes back.',
+            icon: 'i-lucide-refresh-cw',
+            to: '/docs/overview/features#download-management',
+          },
+          {
+            title: 'Track and control each download',
+            description: 'Check the speed, progress and time remaining for each file. Pause a direct download whenever you need to and resume it later.',
             icon: 'i-lucide-pause',
             to: '/docs/overview/features#download-management',
           },
           {
-            title: 'Schedule speed limits',
-            description: 'Limit downloads during work hours and lift the cap overnight.',
+            title: 'Set speed limits by server and time of day',
+            description: 'Give each server its own speed limit. Set a weekly schedule to cap total bandwidth during work hours and lift that cap overnight.',
             icon: 'i-lucide-clock',
             to: '/docs/overview/features#speed-schedule',
           },
@@ -178,18 +184,18 @@
         v-bind="pageSectionUi"
         orientation="horizontal"
         headline="Accounts"
-        title="Browse all your Plex accounts in one place"
-        description="Connect the accounts you use for different servers. Switch libraries without signing out of Plex."
+        title="One place for all your Plex accounts"
+        description="Use one account for your own server and another for shared libraries? Connect both to Reaparr and download from either without signing out."
         :features="[
           {
-            title: 'Connect multiple accounts',
-            description: 'Browse the servers shared with each account.',
+            title: 'Browse shared libraries',
+            description: 'Reaparr finds the servers and libraries available to each account when you connect it.',
             icon: 'i-lucide-users',
             to: '/docs/overview/features#multiple-plex-accounts',
           },
           {
-            title: 'Rename or hide libraries',
-            description: 'Give two libraries called Movies different names in Reaparr without changing them in Plex.',
+            title: 'Tell your “Movies” libraries apart',
+            description: 'Rename servers and libraries or hide the ones you never use. Your changes stay in Reaparr and won’t affect anyone else on Plex.',
             icon: 'i-lucide-folder-open',
             to: '/docs/overview/features#organize-plex',
           },
@@ -208,19 +214,19 @@
       <UPageSection
         v-bind="pageSectionUiReverse"
         orientation="horizontal"
-        headline="Integration"
-        title="Automate downloads with Sonarr and Radarr"
-        description="Sonarr looks for episodes and Radarr looks for movies. Reaparr searches your Plex libraries and downloads the matches they select."
+        headline="Automation"
+        title="Use Plex as a source for Sonarr and Radarr"
+        description="Reaparr works as both an indexer and a download client. Sonarr and Radarr can search your Plex libraries for wanted episodes and movies, then ask Reaparr to download the matches automatically."
         :features="[
           {
-            title: 'Import completed downloads',
-            description: 'Reaparr leaves the files in the download folder for Sonarr or Radarr to import.',
+            title: 'Let Sonarr and Radarr handle the import',
+            description: 'Reaparr reports download progress, then leaves the finished file for Sonarr or Radarr to rename and move into your library.',
             icon: 'i-lucide-folder-input',
             to: '/docs/overview/features#sonarr-and-radarr',
           },
           {
-            title: 'Get notified when a download finishes',
-            description: 'Send selected events to Apprise or a custom webhook.',
+            title: 'Choose which alerts go where',
+            description: 'Send download confirmations through Apprise and use a custom webhook to alert you when a Plex server goes offline.',
             icon: 'i-lucide-bell',
             to: '/docs/overview/features#notifications',
           },
@@ -251,13 +257,13 @@
         orientation="horizontal"
         headline="Languages"
         title="Use Reaparr in your language"
-        description="Choose a language for the menus and settings, including English, French, German and Polish."
+        description="Switch the menus, buttons and settings to English, French, German, Polish or another available language."
         :features="[
           {
-            title: 'See language options',
-            description: 'Find the language selector or help translate Reaparr.',
+            title: 'Help translate Reaparr',
+            description: 'Missing your language? Help add it, or fix a translation that doesn’t sound quite right.',
             icon: 'i-lucide-languages',
-            to: '/docs/overview/features#interface-languages',
+            to: '/docs/contributing/translating',
           },
         ]">
         <ProseImg
@@ -275,18 +281,18 @@
         v-bind="pageSectionUiReverse"
         orientation="horizontal"
         headline="Installation"
-        title="Run Reaparr on your computer or NAS"
-        description="Install the desktop app on Windows, macOS or Linux, or use Docker on a server, Unraid or Synology."
+        title="Let your NAS do the downloading"
+        description="Run Reaparr in Docker on your home server, Unraid or Synology NAS. Queue a season from your laptop, close the lid and let the server finish the downloads."
         :features="[
           {
-            title: 'Choose an installation method',
-            description: 'Find the guide for the device that will store your downloads.',
+            title: 'Prefer a desktop app?',
+            description: 'Install Reaparr directly on Windows, macOS or Linux. You don’t need Docker or a separate server.',
             icon: 'i-lucide-monitor',
             to: '/docs/overview/features#platforms',
           },
           {
-            title: 'Check the queue from your phone',
-            description: 'Open Reaparr in your browser while downloads run on your computer or server.',
+            title: 'Manage downloads from your phone',
+            description: 'Browse libraries, start downloads and check progress in your phone’s browser. The files stay on the machine running Reaparr.',
             icon: 'i-lucide-smartphone',
             to: '/docs/overview/features#phone-access',
           },
@@ -303,7 +309,7 @@
 
       <UPageCTA
         title="Shut up and take my money!"
-        description="Reaparr is free. If it’s helped you fill a gap in your collection, you can support development with a donation."
+        description="Finally found that one missing episode? Reaparr is free, but if you’d like to say thanks, a donation helps cover hosting and development costs."
         :links="[
           {
             label: 'Donate',
