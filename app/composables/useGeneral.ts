@@ -76,6 +76,8 @@ export const screenshotGroups = [
   {
     name: 'Downloads',
     images: [
+      screenshot('downloads-progress', 'Track download speed, progress and time remaining'),
+      screenshot('downloads-details', 'Inspect a download’s file name, source and destination'),
       screenshot('movies-download-preview', 'Check the destination before downloading Voidwalker'),
       screenshot('movies-selection', 'Select multiple movies'),
       screenshot('movies-batch-options', 'Select movies by index range'),

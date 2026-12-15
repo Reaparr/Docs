@@ -164,13 +164,13 @@
           },
         ]">
         <ProseImg
-          src="/img/screenshots/silver-nova-settings-schedule-editor.avif"
+          src="/img/screenshots/silver-nova-downloads-progress.avif"
           width="800"
           height="450"
           sizes="480px 480:800px lg:600px"
           loading="lazy"
           class="w-full rounded-xl border border-default"
-          alt="Weekly download speed schedule" />
+          alt="Silver Nova download queue with Voidwalker in progress and four movies waiting" />
       </UPageSection>
 
       <!-- Multi account support -->
