@@ -133,7 +133,7 @@
           },
         ]">
         <ProseImg
-          src="/img/new-screenshots/silver-nova-tv-episode-selection.avif"
+          src="/img/screenshots/silver-nova-tv-episode-selection.avif"
           width="800"
           height="450"
           sizes="480px 480:800px lg:600px"
@@ -164,7 +164,7 @@
           },
         ]">
         <ProseImg
-          src="/img/new-screenshots/silver-nova-settings-schedule-editor.avif"
+          src="/img/screenshots/silver-nova-settings-schedule-editor.avif"
           width="800"
           height="450"
           sizes="480px 480:800px lg:600px"
@@ -195,7 +195,7 @@
           },
         ]">
         <ProseImg
-          src="/img/new-screenshots/silver-nova-settings-accounts.avif"
+          src="/img/screenshots/silver-nova-settings-accounts.avif"
           width="800"
           height="450"
           sizes="480px 480:800px lg:600px"
@@ -236,7 +236,7 @@
           },
         ]">
         <ProseImg
-          src="/img/new-screenshots/silver-nova-settings-integrations.avif"
+          src="/img/screenshots/silver-nova-settings-integrations.avif"
           width="800"
           height="450"
           sizes="480px 480:800px lg:600px"
@@ -261,7 +261,7 @@
           },
         ]">
         <ProseImg
-          src="/img/new-screenshots/silver-nova-settings-language.avif"
+          src="/img/screenshots/silver-nova-settings-language.avif"
           width="800"
           height="450"
           sizes="480px 480:800px lg:600px"
@@ -292,7 +292,7 @@
           },
         ]">
         <ProseImg
-          src="/img/new-screenshots/silver-nova-settings-paths-movie.avif"
+          src="/img/screenshots/silver-nova-settings-paths-movie.avif"
           width="800"
           height="450"
           sizes="480px 480:800px lg:600px"
@@ -354,7 +354,7 @@ const description = 'Reaparr is a self-hosted Plex media downloader. Choose movi
 const homeUrl = withSiteUrl('/');
 const logoUrl = withSiteUrl('/favicon.svg');
 const downloadUrl = withSiteUrl('/download');
-const screenshotUrl = withSiteUrl('/img/new-screenshots/silver-nova-tv-episode-selection.avif');
+const screenshotUrl = withSiteUrl('/img/screenshots/silver-nova-tv-episode-selection.avif');
 
 useSeoMeta({
   titleTemplate: '',

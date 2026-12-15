@@ -13,7 +13,7 @@ export const containerPlatforms = [
 ] as const;
 
 function screenshot(id: string, text: string): IScreenshot {
-  return { src: `/img/new-screenshots/silver-nova-${id}.avif`, text };
+  return { src: `/img/screenshots/silver-nova-${id}.avif`, text };
 }
 
 export const screenshotGroups = [
