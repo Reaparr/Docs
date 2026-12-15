@@ -1,5 +1,6 @@
 <template>
-  <search
+  <div
+    role="search"
     class="my-6 block"
     aria-label="Search frequently asked questions">
     <label
@@ -31,7 +32,7 @@
       role="status">
       {{ matchCount ? `${matchCount} matching ${matchCount === 1 ? 'question' : 'questions'}` : 'No questions match this search. Try another term or clear the search.' }}
     </p>
-  </search>
+  </div>
 </template>
 
 <script setup lang="ts">
