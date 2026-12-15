@@ -20,11 +20,6 @@ export default defineAppConfig({
         { variant: 'link', class: 'hover:not-disabled:not-aria-disabled:underline underline-offset-4' },
       ],
     },
-    navigationMenu: {
-      compoundVariants: [
-        { disabled: false, variant: 'pill', class: { link: 'hover:before:bg-white/15' } },
-      ],
-    },
     contentNavigation: {
       compoundVariants: [
         { disabled: false, variant: 'pill', class: { link: 'hover:before:bg-white/15' } },

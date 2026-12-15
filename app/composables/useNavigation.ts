@@ -1,14 +1,9 @@
-interface NavigationItem {
-  label: string;
-  to: string;
-  icon?: string;
-  active?: boolean;
-}
+import type { NavigationMenuItem } from '@nuxt/ui';
 
 export const useNavigation = () => {
   const route = useRoute();
 
-  const headerItems = computed<NavigationItem[]>(() => [
+  const headerItems = computed<NavigationMenuItem[]>(() => [
     {
       label: 'Docs',
       icon: 'i-lucide-book',
@@ -34,22 +29,21 @@ export const useNavigation = () => {
       active: route.path.startsWith('/changelog'),
     },
     {
-      label: 'Media',
-      icon: 'i-lucide-newspaper',
-      to: '/media',
-      active: route.path === '/media',
-    },
-    {
-      label: 'Credits',
-      icon: 'i-lucide-heart',
-      to: '/credits',
-      active: route.path.startsWith('/credits'),
+      label: 'Community',
+      icon: 'i-lucide-users',
+      active: route.path === '/media' || route.path === '/credits',
+      children: [
+        { label: 'Media', icon: 'i-lucide-newspaper', to: '/media' },
+        { label: 'Credits', icon: 'i-lucide-heart', to: '/credits' },
+        { label: 'Discord', icon: 'i-simple-icons-discord', to: 'https://discord.com/invite/k2KvDJbnNm', target: '_blank', rel: 'noopener' },
+        { label: 'GitHub', icon: 'i-mdi-github', to: 'https://github.com/Reaparr/Reaparr', target: '_blank', rel: 'noopener' },
+      ],
     },
     {
       label: 'Donate',
       icon: 'i-lucide-hand-coins',
       to: '/donate',
-      active: route.path.startsWith('/donate'),
+      active: route.path === '/donate',
     },
   ]);
 
