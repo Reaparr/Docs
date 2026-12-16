@@ -30,7 +30,7 @@
           class="min-h-11"
           :label="copied === example.code ? 'Copied' : example.label"
           :icon="copied === example.code ? 'i-lucide-check' : 'i-lucide-copy'"
-          @click="copy(example.code)" />
+          @click="copy(example.code, example.event)" />
       </div>
       <pre class="overflow-x-auto rounded-lg border border-default bg-elevated p-4 text-sm"><code>{{ example.code }}</code></pre>
       <p
@@ -63,7 +63,7 @@ watch(channel, () => {
 });
 onUnmounted(() => clearTimeout(timer));
 
-async function copy(code: string) {
+async function copy(code: string, event: string) {
   clearTimeout(timer);
   copied.value = failed.value = '';
   try {
@@ -74,12 +74,16 @@ async function copy(code: string) {
     }, 2500);
   } catch {
     failed.value = code;
+    return;
   }
+  track(event);
+  track('reaparr_install_intent', { platform: 'docker', action: event });
 }
 
 const examples = computed(() => [
   {
     id: 'option-a-docker-run',
+    event: 'reaparr_docker_run_copied',
     title: 'Option A: docker run',
     label: 'Copy command',
     code: `docker run -d \\
@@ -96,6 +100,7 @@ const examples = computed(() => [
   },
   {
     id: 'option-b-docker-compose',
+    event: 'reaparr_docker_compose_copied',
     title: 'Option B: Docker Compose',
     label: 'Copy Compose file',
     code: `services:
