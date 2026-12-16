@@ -28,7 +28,17 @@ export function startAnalytics(measurementId: string) {
     bootstrap.textContent = 'window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}';
     document.head.append(bootstrap);
     googleTag('js', new Date());
+    // Attribute the landing visit without sending the full query string or fragment.
+    const query = new URLSearchParams(location.search);
+    const campaign: Record<string, string> = {};
+    for (const key of ['source', 'medium', 'campaign', 'content']) {
+      const value = query.get(`utm_${key}`);
+      if (value && /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(value)) {
+        campaign[key === 'campaign' ? 'campaign_name' : `campaign_${key}`] = value;
+      }
+    }
     googleTag('config', measurementId, {
+      ...campaign,
       send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,

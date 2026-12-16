@@ -2,7 +2,7 @@
 
 The documentation website for [Reaparr](https://github.com/Reaparr/Reaparr).
 
-Hosted on https://www.reaparr.rocks/
+Hosted on [www.reaparr.rocks](https://www.reaparr.rocks/?utm_source=github&utm_medium=referral&utm_campaign=docs_readme&utm_content=homepage)
 
 ## Contributing
 
