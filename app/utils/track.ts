@@ -37,6 +37,24 @@ export function startAnalytics(measurementId: string) {
         campaign[key === 'campaign' ? 'campaign_name' : `campaign_${key}`] = value;
       }
     }
+    // Explicit UTMs take precedence as a set; never forward arbitrary ref values.
+    const ref = query.get('ref');
+    if (ref && !Object.keys(campaign).length) {
+      const referral = [
+        ['app', 'reaparr', 'app', 'product_help', 'app'],
+        ['update', 'reaparr', 'app', 'product_help', 'update_dialog'],
+        ['github', 'github', 'referral', 'launch_trailer', 'org_profile'],
+        ['reddit', 'reddit', 'social', 'launch_trailer', 'post'],
+        ['youtube', 'youtube', 'video', 'launch_trailer', 'description'],
+        ['discord', 'discord', 'community', 'launch_trailer', 'announcement'],
+        ['yt-arr', 'youtube', 'video', 'feature_showcase', 'sonarr_radarr'],
+        ['yt-mobile', 'youtube', 'video', 'feature_showcase', 'mobile'],
+      ].find(([code]) => code === ref);
+      if (referral) {
+        const [, source, medium, name, content] = referral;
+        Object.assign(campaign, { campaign_source: source, campaign_medium: medium, campaign_name: name, campaign_content: content });
+      }
+    }
     googleTag('config', measurementId, {
       ...campaign,
       send_page_view: false,
