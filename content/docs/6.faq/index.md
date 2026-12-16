@@ -206,7 +206,7 @@ Bug reports, feedback, code contributions, documentation improvements, and shari
 - Star the [Reaparr Docker image](https://hub.docker.com/r/reaparr/reaparr/).
 
 #donate
-Support Reaparr through [GitHub Sponsors](https://github.com/sponsors/Reaparr), or select **Sponsor** on the [Reaparr GitHub repository](https://github.com/Reaparr/Reaparr) for a one-time or monthly contribution.
+Sponsor the Reaparr project through [GitHub Sponsors](https://github.com/sponsors/Reaparr) or send a personal tip to Jason Landbridge on [Ko-fi](https://ko-fi.com/jasonlandbridge). The [Donate page](/donate) explains what your support helps pay for.
 
 You can also star the GitHub repositories, contribute code or documentation, report bugs, suggest features, or join the [Discord community](https://discord.com/invite/k2KvDJbnNm).
 
