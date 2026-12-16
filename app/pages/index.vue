@@ -38,7 +38,7 @@
       </template>
 
       <template #title>
-        <div class="flex flex-col items-center justify-center lg:items-start">
+        <div class="flex flex-col items-center justify-center lg:w-fit">
           <span class="sr-only">Reaparr Plex media downloader</span>
           <ReaparrLogo
             :size="96"
