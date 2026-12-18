@@ -32,6 +32,21 @@
           to="/docs/getting-started"
           size="lg"
           trailing-icon="i-lucide-arrow-right" />
+        <div class="mt-1 flex basis-full flex-wrap items-center justify-center gap-2 lg:justify-start">
+          <a
+            v-for="badge in communityBadges"
+            :key="badge.href"
+            :href="badge.href"
+            class="rounded-sm py-1 hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <img
+              :src="badge.src"
+              :alt="badge.alt"
+              :width="badge.width"
+              height="20"
+              class="h-5 object-contain"
+              fetchpriority="low">
+          </a>
+        </div>
       </template>
       <template #top>
         <HeroBackground />
@@ -335,6 +350,27 @@ import { trailerPoster } from '~/utils/trailer';
 const trailerOpen = ref(false);
 const stableVersion = useStableVersion();
 const launched = computed(() => Number(stableVersion.value?.slice(1).split('.')[0]) >= 1);
+
+const communityBadges = [
+  {
+    href: 'https://github.com/Reaparr/Reaparr/stargazers',
+    src: 'https://img.shields.io/github/stars/Reaparr/Reaparr?style=flat&logo=github&label=GitHub%20stars&color=facc15',
+    alt: 'Reaparr stars on GitHub',
+    width: 127,
+  },
+  {
+    href: 'https://hub.docker.com/r/reaparr/reaparr/',
+    src: 'https://img.shields.io/docker/pulls/reaparr/reaparr?logo=docker&logoColor=white&label=Docker%20pulls&color=0d78d5',
+    alt: 'Reaparr pulls on Docker Hub',
+    width: 133,
+  },
+  {
+    href: 'https://discord.com/invite/k2KvDJbnNm',
+    src: 'https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2Fk2KvDJbnNm%3Fwith_counts%3Dtrue&query=%24.approximate_member_count&label=Discord&suffix=%20members&logo=discord&logoColor=white&color=5865F2',
+    alt: 'Reaparr Discord members — join the server',
+    width: 155,
+  },
+];
 
 const pageHeroUi = {
   container: 'flex flex-col lg:grid py-10 sm:py-14 lg:py-18 gap-8 sm:gap-y-12',
