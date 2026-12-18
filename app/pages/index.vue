@@ -353,7 +353,7 @@ const launched = computed(() => Number(stableVersion.value?.slice(1).split('.')[
 
 const communityBadges = [
   {
-    href: 'https://github.com/Reaparr/Reaparr/stargazers',
+    href: 'https://github.com/Reaparr/Reaparr',
     src: 'https://img.shields.io/github/stars/Reaparr/Reaparr?style=flat&logo=github&label=GitHub%20stars&color=facc15',
     alt: 'Reaparr stars on GitHub',
     width: 127,
