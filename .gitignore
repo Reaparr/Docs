@@ -3,11 +3,25 @@ node_modules
 .nuxt
 .nitro
 .cache
-/.data/content/contents.sqlite*
 .output
 .amplify-hosting
-.env
 /TODO.md
+/plans/
+
+# Local credentials and certificates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Databases and backups
+*.sqlite*
+*.db
+*.bak
+*.sql
 
 # Covers JetBrains IDEs: IntelliJ, RubyMine, PhpStorm, AppCode, PyCharm, CLion, Android Studio, WebStorm and Rider
 # Reference: https://intellij-support.jetbrains.com/hc/en-us/articles/206544839

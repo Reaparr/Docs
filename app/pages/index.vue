@@ -11,7 +11,7 @@
           icon="i-lucide-download" />
         <NuxtLink
           class="underline underline-offset-4 hover:text-primary"
-          to="/changelog">Release notes</NuxtLink>
+          to="/v1.0">What’s new in 1.0</NuxtLink>
       </UContainer>
     </aside>
     <UPageHero

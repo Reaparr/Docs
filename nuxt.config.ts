@@ -103,7 +103,7 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      routes: ['/', '/trailer', '/media', '/credits'],
+      routes: ['/', '/v1.0', '/trailer', '/media', '/credits'],
       crawlLinks: true,
       // Generates /path.html instead of /path/index.html so AWS Amplify can
       // serve routes without trailing slashes directly, avoiding 404 on hard refresh.
