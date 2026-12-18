@@ -53,9 +53,7 @@
           variant="link"
           trailing-icon="i-lucide-arrow-right" />
       </div>
-      <DesktopDownloads
-        :platform="platform.slug"
-        :recommended="platform.slug === recommended" />
+      <DesktopDownloads :platform="platform.slug" />
     </section>
 
     <section

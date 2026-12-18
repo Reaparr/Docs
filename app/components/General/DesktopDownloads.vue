@@ -1,66 +1,61 @@
 <template>
-  <ProseTable class="@container">
-    <ProseThead class="@max-xl:sr-only">
+  <ProseTable class="@container download-buttons">
+    <ProseThead>
       <ProseTr>
         <ProseTh scope="col">
           Architecture
         </ProseTh>
         <ProseTh scope="col">
-          Stable download
+          Stable
+          <span
+            v-if="stableVersion"
+            class="block text-xs font-normal text-toned @xl:inline @xl:ms-2">{{ stableVersion }}</span>
         </ProseTh>
         <ProseTh scope="col">
-          Dev download
+          Dev
+          <span
+            v-if="devVersion"
+            class="block text-xs font-normal text-toned @xl:inline @xl:ms-2">{{ devVersion }}</span>
         </ProseTh>
       </ProseTr>
     </ProseThead>
     <ProseTbody>
       <ProseTr
         v-for="build in builds"
-        :key="build.stableAsset"
-        class="@max-xl:grid @max-xl:grid-cols-1">
-        <ProseTd class="@max-xl:border-t @max-xl:bg-elevated @max-xl:font-semibold">
+        :key="build.stableAsset">
+        <ProseTd>
           {{ build.label }}
         </ProseTd>
-        <ProseTd class="@max-xl:border-s">
-          <span class="mb-1 block font-medium @xl:hidden">Stable download</span>
+        <ProseTd>
           <UButton
-            v-if="recommended"
             :href="stableDownload(build.stableAsset)"
             icon="i-lucide-download"
-            class="max-w-full whitespace-normal text-start wrap-anywhere">
+            class="whitespace-nowrap">
             {{ build.stableAsset }}
           </UButton>
-          <ProseA
-            v-else
-            :href="stableDownload(build.stableAsset)"
-            class="wrap-anywhere">
-            {{ build.stableAsset }}
-          </ProseA>
-          <span
-            v-if="stableVersion"
-            class="block text-sm text-muted">{{ stableVersion }}</span>
         </ProseTd>
-        <ProseTd class="@max-xl:border-s">
-          <span class="mb-1 block font-medium @xl:hidden">Dev download</span>
-          <template v-if="devVersion">
-            <ProseA
-              :href="`https://github.com/Reaparr/Reaparr/releases/download/${devVersion}/${build.devAsset}`"
-              class="wrap-anywhere">
-              {{ build.devAsset }}
-            </ProseA>
-            <span class="block text-sm text-muted">{{ devVersion }}</span>
-          </template>
+        <ProseTd>
+          <UButton
+            v-if="devVersion"
+            :href="devDownload(build.devAsset)"
+            color="neutral"
+            variant="subtle"
+            icon="i-lucide-download"
+            class="whitespace-nowrap">
+            {{ build.devAsset }}
+          </UButton>
           <span
             v-else-if="status === 'pending'"
             class="text-muted"
             role="status">Loading downloads…</span>
-          <ProseA
+          <UButton
             v-else
             href="https://github.com/Reaparr/Reaparr/releases"
             target="_blank"
-            rel="noreferrer">
-            Browse releases
-          </ProseA>
+            color="neutral"
+            variant="subtle"
+            icon="i-lucide-external-link"
+            label="Releases" />
         </ProseTd>
       </ProseTr>
     </ProseTbody>
@@ -68,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ platform: 'windows' | 'macos' | 'linux'; recommended?: boolean }>();
+const props = defineProps<{ platform: 'windows' | 'macos' | 'linux' }>();
 const stableVersion = useStableVersion();
 
 const { data: devBadge, status } = useFetch<{ value?: string }>(
@@ -99,4 +94,57 @@ const builds = {
 function stableDownload(assetName: string) {
   return `https://github.com/Reaparr/Reaparr/releases/latest/download/${assetName}`;
 }
+
+function devDownload(assetName: string) {
+  return `https://github.com/Reaparr/Reaparr/releases/download/${devVersion.value}/${assetName}`;
+}
 </script>
+
+<style scoped>
+.download-buttons :deep(:is(th, td)) {
+  vertical-align: middle;
+}
+
+.download-buttons :deep(:is(th, td):not(:first-child)) {
+  width: 40%;
+  text-align: center;
+}
+
+@container (width < 52rem) {
+  .download-buttons :deep(:is(th, td)) {
+    padding-inline: 0.5rem;
+  }
+
+  .download-buttons :deep(a) {
+    padding-inline: 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+@container (width < 45rem) {
+  .download-buttons :deep(tr) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .download-buttons :deep(th:first-child) {
+    display: none;
+  }
+
+  .download-buttons :deep(:is(th, td):not(:first-child)) {
+    width: auto;
+    border-inline-start-width: 1px;
+  }
+
+  .download-buttons :deep(td) {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}
+
+@container (width < 22rem) {
+  .download-buttons :deep(a [aria-hidden="true"]) {
+    display: none;
+  }
+}
+</style>
