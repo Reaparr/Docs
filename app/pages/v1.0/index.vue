@@ -132,7 +132,7 @@
           Thank you for always being there for me and for being the greatest support an overly passionate developer could ever ask for.
         </p>
         <p class="font-medium text-highlighted">
-          — {{ author.name }}
+          Cheers! <br> {{ author.name }}
         </p>
       </section>
 
@@ -187,11 +187,31 @@
           <h2 class="text-3xl font-bold tracking-tight text-highlighted">
             So, what’s next?
           </h2>
-          <p>If you think reaching 1.0 means I’m finally done working on Reaparr, you clearly haven’t met me.</p>
-          <p>That list of two bullet points is now a ridiculously long list of things I want to build, improve and probably rewrite for the third time.</p>
-          <p>Reaparr will remain free and open source.</p>
+          <p>
+            It took me six years to cross those <a
+              class="underline underline-offset-4 hover:text-primary"
+              href="https://github.com/Reaparr/Reaparr/blob/v0.1.1-alpha/README.md#upcoming-features">two bullet points</a> off my list.
+          </p>
+          <p>
+            Plex was the first media server I wanted Reaparr to support. It won’t be the last. My long-term plans include support for Jellyfin, Emby and Silo.
+            I want you to be able to browse, compare and download media across all four, even if you run Jellyfin at home and your friends use Plex.
+          </p>
+          <p>
+            Getting to 1.0 was a huge personal milestone, but in many ways I feel like I’m just getting started. One thing won’t change: Reaparr will remain free and open source.
+          </p>
+          <p>
+            If you’d like to follow along, keep an eye on the
+            <a
+              class="underline underline-offset-4 hover:text-primary"
+              href="https://github.com/Reaparr/Reaparr/releases">releases on GitHub</a>
+            or come say hello on
+            <a
+              class="underline underline-offset-4 hover:text-primary"
+              href="https://discord.com/invite/k2KvDJbnNm">Discord</a>.
+            I’d love to hear what you’re running at home and what you’d like me to tackle next.
+          </p>
           <p class="font-semibold text-highlighted">
-            Here’s to the next six years.
+            Here’s to the next six years!
           </p>
         </div>
         <UPageCTA
@@ -307,8 +327,10 @@ const highlights = [
     id: 'media-types',
     title: 'Music, photos and home videos are fully supported',
     text: 'Reaparr now supports all five Plex library types. Alongside movies and TV shows, you can download an artist’s entire discography, browse family photos in full screen or pick a recording from Other Videos. Each media type can have its own destination folder.',
-    image: '/img/screenshots/silver-nova-photos-grid.avif',
-    caption: 'Browse albums in a Plex photo library and open any photo in full screen.',
+    image: '/img/docs/features/plex-media-types-supported.avif',
+    width: 1672,
+    height: 941,
+    caption: 'Reaparr supports all five Plex library types: Movies, TV Shows, Music, Photos and Other Videos.',
   },
   {
     id: 'language-filters',
