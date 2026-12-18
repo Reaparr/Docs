@@ -15,7 +15,7 @@
             Reaparr 1.0
           </h1>
           <p class="text-xl leading-relaxed text-highlighted">
-            Six years ago today, I released the first alpha of a Plex downloader called PlexRipper.
+            Exactly 6 years ago today, I released the first alpha of a Plex downloader called PlexRipper.
             <strong>8,239 commits and 113 releases later, Reaparr 1.0 is finally here.</strong>
           </p>
           <p class="text-lg leading-relaxed text-toned">
