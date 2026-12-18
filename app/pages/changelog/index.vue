@@ -12,6 +12,13 @@
           to: 'https://github.com/Reaparr/Reaparr/releases/latest',
         },
         {
+          label: 'What’s new in 1.0',
+          icon: 'i-lucide-sparkles',
+          variant: 'subtle',
+          size: 'md',
+          to: '/v1.0',
+        },
+        {
           label: 'Installation options',
           icon: 'i-lucide-book-open',
           variant: 'ghost',
