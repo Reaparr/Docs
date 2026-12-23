@@ -36,6 +36,7 @@ export const useNavigation = () => {
         { label: 'Media', icon: 'i-lucide-newspaper', to: '/media' },
         { label: 'Credits', icon: 'i-lucide-heart', to: '/credits' },
         { label: 'Discord', icon: 'i-simple-icons-discord', to: 'https://discord.com/invite/k2KvDJbnNm', target: '_blank', rel: 'noopener' },
+        { label: 'X (Twitter)', icon: 'i-simple-icons-x', to: 'https://x.com/ReaparrDev', target: '_blank', rel: 'noopener' },
         { label: 'GitHub', icon: 'i-mdi-github', to: 'https://github.com/Reaparr/Reaparr', target: '_blank', rel: 'noopener' },
       ],
     },
