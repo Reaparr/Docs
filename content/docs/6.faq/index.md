@@ -14,7 +14,7 @@ seo:
 ::faq-accordion
 ---
 items:
-  - label: Can I install Reaparr on Windows, macOS, Linux, Docker, Unraid, or Synology?
+  - label: Where can I run Reaparr?
     slot: platforms
     value: platforms
   - label: What are the default Reaparr username and password?
@@ -35,6 +35,9 @@ items:
   - label: How do I switch between Stable and Dev?
     slot: switching-channels
     value: switching-channels
+  - label: How do I turn off analytics?
+    slot: analytics
+    value: analytics
 ---
 
 #platforms
@@ -46,12 +49,26 @@ Use the [Download page](/download) for desktop installers or choose a setup guid
 - [Linux](/docs/installation/linux)
 - [macOS](/docs/installation/macos)
 - [Synology](/docs/installation/synology)
+- [Umbrel App Store](https://apps.umbrel.com/app/reaparr) (umbrelOS 1.1 or later)
 
 #default-creds
-The default username is `ReaparrRocks` and the default password is `R€Aℙℙ@rr69`. Change these credentials after your first sign-in.
+Use these to sign in to Reaparr, then change the default password.
+
+:::default-credentials
+:::
 
 #forgot-creds
-Stop Reaparr and open `ReaparrSettings.json` in your [configuration directory](/docs/configuration/environment-variables). Set `ResetCredentials` to `true`, then start Reaparr again. Sign in with the [default credentials](#default-creds) and choose a new password.
+Stop Reaparr. In your [configuration directory](/docs/configuration/environment-variables#storage-paths), open the following file:
+
+:::copyable-value{label="Settings file name" value="ReaparrSettings.json" copy-label="Copy file name"}
+:::
+
+Set `ResetCredentials` to `true`, save the file and start Reaparr again. Sign in with the [default username and password](#default-creds), then choose a new password.
+
+#analytics
+Under **Settings → Advanced → Analytics**, turn off **Usage data and error reports**. 
+
+You can also set [`REAPARR_DISABLE_TELEMETRY=true`](/docs/configuration/environment-variables#logging-and-diagnostics) before starting Reaparr.
 
 #name-change
 **PlexRipper is now Reaparr.** The project changed its name after a trademark complaint from Plex Inc. For current installation options, see [Getting Started](/docs/getting-started).
