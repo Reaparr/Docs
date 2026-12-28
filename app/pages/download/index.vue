@@ -5,13 +5,9 @@
         Download Reaparr
       </h1>
       <p class="max-w-prose text-lg text-toned">
-        Choose <strong>Stable</strong> for everyday use or <strong>Dev</strong> to try the latest changes. Dev builds may be unstable.
+        We recommend <strong>Stable</strong> for everyday use. Choose <strong>Dev</strong> if you want to test changes before the next release.
       </p>
-      <p
-        v-if="!recommended"
-        class="text-toned">
-        On a phone? Install Reaparr on a computer, server, or NAS first. Then use your phone’s browser to manage downloads.
-      </p>
+      <MobileInstallShare v-if="!recommended" />
       <nav
         aria-label="Download by platform"
         class="flex flex-wrap gap-2">
@@ -48,7 +44,7 @@
             class="text-sm font-medium text-primary">Recommended for this device</span>
         </h2>
         <UButton
-          :to="`/docs/installation/${platform.slug}`"
+          :to="platform.to"
           :label="`${platform.label} installation guide`"
           variant="link"
           trailing-icon="i-lucide-arrow-right" />
@@ -63,15 +59,15 @@
         Docker and NAS
       </h2>
       <p class="my-4 text-toned">
-        Use <code>reaparr/reaparr:latest</code> for Stable or <code>reaparr/reaparr:dev</code> for Dev.
+        The Stable Docker image is <code>reaparr/reaparr:latest</code>. For Dev, use <code>reaparr/reaparr:dev</code>.
       </p>
       <div class="flex flex-wrap gap-3">
         <UButton
           v-for="platform in containerPlatforms"
           :key="platform.slug"
-          :to="`/docs/installation/${platform.slug}`"
+          :to="platform.to"
           :icon="platform.icon"
-          :label="`${platform.label} setup`"
+          :label="platform.slug === 'umbrel' ? 'Umbrel App Store' : `${platform.label} setup`"
           size="lg"
           color="neutral"
           variant="subtle" />
@@ -94,10 +90,28 @@
 <script setup lang="ts">
 import { containerPlatforms, desktopPlatforms } from '~/composables';
 
-const title = 'Download Reaparr';
-const description = 'Download Stable or Dev builds for Windows, macOS, and Linux, or install Reaparr with Docker, Unraid, or Synology.';
+const title = 'Download Reaparr for Windows, macOS, Linux and Docker';
+const description = 'Get the Stable or Dev build of Reaparr for your desktop, or follow the setup instructions for Docker, Unraid, Synology and Umbrel.';
+const homeUrl = withSiteUrl('/');
+const downloadUrl = withSiteUrl('/download');
 useSeoMeta({ title, description, ogTitle: title, ogDescription: description, twitterTitle: title, twitterDescription: description });
-useSocialPreview('download', 'Download Reaparr for Windows, macOS, Linux, Docker or NAS.');
+const image = useSocialPreview('download', 'Download Reaparr for Windows, macOS, Linux, Docker, Unraid, Synology or Umbrel.');
+useHead(() => ({
+  script: [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${downloadUrl.value}#webpage`,
+      url: downloadUrl.value,
+      name: title,
+      description,
+      primaryImageOfPage: image.value,
+      isPartOf: { '@type': 'WebSite', name: 'Reaparr', url: homeUrl.value },
+      about: { '@id': `${homeUrl.value}#software`, '@type': 'SoftwareApplication', name: 'Reaparr' },
+    }),
+  }],
+}));
 
 const recommended = ref<typeof desktopPlatforms[number]['slug']>();
 const orderedPlatforms = computed(() => {

@@ -1,15 +1,16 @@
 import type { IScreenshot } from '@interfaces';
 
 export const desktopPlatforms = [
-  { slug: 'windows', label: 'Windows', icon: 'i-simple-icons-windows' },
-  { slug: 'macos', label: 'macOS', icon: 'i-simple-icons-apple' },
-  { slug: 'linux', label: 'Linux', icon: 'i-simple-icons-linux' },
+  { slug: 'windows', label: 'Windows', icon: 'i-simple-icons-windows', to: '/docs/installation/windows' },
+  { slug: 'macos', label: 'macOS', icon: 'i-simple-icons-apple', to: '/docs/installation/macos' },
+  { slug: 'linux', label: 'Linux', icon: 'i-simple-icons-linux', to: '/docs/installation/linux' },
 ] as const;
 
 export const containerPlatforms = [
-  { slug: 'docker', label: 'Docker', icon: 'i-simple-icons-docker' },
-  { slug: 'unraid', label: 'Unraid', icon: 'i-simple-icons-unraid' },
-  { slug: 'synology', label: 'Synology', icon: 'i-simple-icons-synology' },
+  { slug: 'docker', label: 'Docker', icon: 'i-simple-icons-docker', to: '/docs/installation/docker' },
+  { slug: 'unraid', label: 'Unraid', icon: 'i-simple-icons-unraid', to: '/docs/installation/unraid' },
+  { slug: 'synology', label: 'Synology', icon: 'i-simple-icons-synology', to: '/docs/installation/synology' },
+  { slug: 'umbrel', label: 'Umbrel', icon: 'i-simple-icons-umbrel', to: 'https://apps.umbrel.com/app/reaparr' },
 ] as const;
 
 function screenshot(id: string, text: string): IScreenshot {

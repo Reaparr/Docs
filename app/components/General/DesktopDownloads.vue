@@ -80,10 +80,14 @@ const builds = {
   windows: [
     { label: 'x64 (Intel or AMD)', stableAsset: 'Reaparr-win-x64-stable-Setup.exe', devAsset: 'Reaparr-win-x64-dev-Setup.exe' },
     { label: 'ARM64', stableAsset: 'Reaparr-win-arm64-stable-Setup.exe', devAsset: 'Reaparr-win-arm64-dev-Setup.exe' },
+    { label: 'Portable x64', stableAsset: 'Reaparr-win-x64-stable-Portable.zip', devAsset: 'Reaparr-win-x64-dev-Portable.zip' },
+    { label: 'Portable ARM64', stableAsset: 'Reaparr-win-arm64-stable-Portable.zip', devAsset: 'Reaparr-win-arm64-dev-Portable.zip' },
   ],
   macos: [
     { label: 'Apple silicon (ARM64)', stableAsset: 'Reaparr-osx-arm64-stable-Setup.pkg', devAsset: 'Reaparr-osx-arm64-dev-Setup.pkg' },
     { label: 'Intel (x64)', stableAsset: 'Reaparr-osx-x64-stable-Setup.pkg', devAsset: 'Reaparr-osx-x64-dev-Setup.pkg' },
+    { label: 'Portable Apple silicon', stableAsset: 'Reaparr-osx-arm64-stable-Portable.zip', devAsset: 'Reaparr-osx-arm64-dev-Portable.zip' },
+    { label: 'Portable Intel', stableAsset: 'Reaparr-osx-x64-stable-Portable.zip', devAsset: 'Reaparr-osx-x64-dev-Portable.zip' },
   ],
   linux: [
     { label: 'x64 (Intel or AMD)', stableAsset: 'Reaparr-linux-x64-stable.AppImage', devAsset: 'Reaparr-linux-x64-dev.AppImage' },

@@ -44,6 +44,8 @@ export function startAnalytics(measurementId: string) {
         ['app', 'reaparr', 'app', 'product_help', 'app'],
         ['update', 'reaparr', 'app', 'product_help', 'update_dialog'],
         ['github', 'github', 'referral', 'launch_trailer', 'org_profile'],
+        ['github-readme', 'github.com', 'referral', 'github_readme', 'readme'],
+        ['github-release', 'github.com', 'referral', 'github_release', 'release_notes'],
         ['reddit', 'reddit', 'social', 'launch_trailer', 'post'],
         ['youtube', 'youtube', 'video', 'launch_trailer', 'description'],
         ['discord', 'discord', 'community', 'launch_trailer', 'announcement'],

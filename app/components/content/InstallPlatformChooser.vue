@@ -10,12 +10,14 @@
         class="mb-3 text-sm font-semibold text-muted">
         {{ group.label }}
       </h3>
-      <ul class="grid grid-cols-2 gap-3 @sm:grid-cols-3">
+      <ul
+        class="grid grid-cols-2 gap-3"
+        :class="group.platforms.length === 4 ? '@lg:grid-cols-4' : '@sm:grid-cols-3'">
         <li
           v-for="platform in group.platforms"
           :key="platform.slug">
           <NuxtLink
-            :to="`/docs/installation/${platform.slug}`"
+            :to="platform.to"
             class="flex min-h-28 touch-manipulation flex-col items-center justify-center gap-3 rounded-lg border border-default bg-default/50 p-3 text-center font-semibold text-highlighted hover:border-primary hover:bg-elevated active:bg-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
             <UIcon
               :name="platform.icon"

@@ -5,7 +5,7 @@
         Reaparr in the Wild
       </h1>
       <p class="mt-4 text-pretty text-lg text-toned">
-        A shout-out to the people who talked about Reaparr, listed it, or helped others run it. Some knew us back when we went by PlexRipper.
+        Thanks to everyone who’s recommended Reaparr, packaged it for a new platform or talked about it on a podcast. You’ll find some of the older mentions under our original name, PlexRipper.
       </p>
     </header>
 
@@ -69,19 +69,54 @@ useSeoMeta({ title, ogTitle: title, description, ogDescription: description });
 
 const entries = [
   {
+    title: 'Reaparr on Umbrel', publisher: 'Umbrel App Store', kind: 'App listing', icon: 'i-simple-icons-umbrel',
+    href: 'https://apps.umbrel.com/app/reaparr',
+    description: 'Install Reaparr from the Umbrel App Store and connect it to Sonarr or Radarr on the same Umbrel.',
+  },
+  {
+    title: 'Reaparr for Unraid', publisher: 'Unraid Community Apps', kind: 'App listing', icon: 'i-simple-icons-unraid',
+    href: 'https://ca.unraid.net/apps/reaparr-1bmq45414gn61w',
+    description: 'The Unraid template lets you choose the web interface port and map your download folders during installation.',
+  },
+  {
     title: 'The Btrfs Blues', publisher: 'LINUX Unplugged', kind: 'Podcast pick', icon: 'i-lucide-mic',
     href: 'https://linuxunplugged.com/626?t=3810', image: 'linux-unplugged', width: 540, height: 540,
-    description: 'Episode 626 features PlexRipper in the Picks segment. The link jumps to the pick at 1:03:30.',
+    description: 'Listen to the LINUX Unplugged crew talk about PlexRipper at 1:03:30 in episode 626.',
   },
   {
     title: 'Community Picks', publisher: 'Jupiter Broadcasting', kind: 'Podcast pick index', icon: 'i-lucide-mic',
     href: 'https://www.jupiterbroadcasting.com/community/picks/', image: 'linux-unplugged', width: 540, height: 540,
-    description: 'Indexes the PlexRipper pick from LINUX Unplugged episode 626. A Reaparr name and link correction has been requested.',
+    description: 'Look for Reaparr or PlexRipper in Jupiter Broadcasting’s collection of listener and host recommendations.',
   },
   {
     title: 'Episode 626 Show Notes', publisher: 'Jupiter Broadcasting', kind: 'Episode notes', icon: 'i-lucide-book-open',
     href: 'https://github.com/selfhostedshow/show-notes/blob/main/docs/linux-unplugged/2025/episode-626.md', image: 'linux-unplugged', width: 540, height: 540,
-    description: 'Preserves the original PlexRipper pick and documentation links in the separate show-notes archive.',
+    description: 'The original notes from the episode, including the PlexRipper links the hosts shared at the time.',
+  },
+  {
+    title: 'Awesome *Arr', publisher: 'Ravencentric', kind: 'Community roundup', icon: 'i-simple-icons-github',
+    href: 'https://github.com/Ravencentric/awesome-arr#complimenting-apps',
+    description: 'Reaparr made the list of apps that work alongside Sonarr and Radarr.',
+  },
+  {
+    title: 'Awesome README', publisher: 'Matias Singers', kind: 'Project showcase', icon: 'i-simple-icons-github',
+    href: 'https://github.com/matiassingers/awesome-readme',
+    description: 'Matias Singers picked out the banner, trailer and screenshot gallery in our GitHub README.',
+  },
+  {
+    title: 'Download Management', publisher: 'Selfhost.directory', kind: 'Directory listing', icon: 'i-lucide-folder-down',
+    href: 'https://selfhost.directory/project/reaparr',
+    description: 'A short explanation of how Sonarr and Radarr use Torznab and the qBittorrent API to download from Plex through Reaparr.',
+  },
+  {
+    title: 'Reaparr Project Profile', publisher: 'Opensaurus', kind: 'Project profile', icon: 'i-lucide-chart-no-axes-combined',
+    href: 'https://opensaurus.org/project/reaparr/',
+    description: 'Opensaurus tracks how often we update Reaparr and lists the project’s license.',
+  },
+  {
+    title: 'Self-hosting Reaparr', publisher: 'unsubbed.co', kind: 'Directory listing', icon: 'i-lucide-server',
+    href: 'https://unsubbed.co/tools/reaparr/',
+    description: 'Ivan Protsko lists Reaparr among the media tools you can run on your own server.',
   },
   {
     title: 'Media Management', publisher: 'Awesome Selfhosted', kind: 'Directory listing', icon: 'i-lucide-list',
@@ -101,7 +136,7 @@ const entries = [
   {
     title: 'PlexRipper Project Entry', publisher: 'OpenApps', kind: 'Directory source', icon: 'i-lucide-list',
     href: 'https://github.com/openappssh/openapps/blob/main/projects/media-management/plexripper.mdx',
-    description: 'Lists PlexRipper in its media-management directory. Links to the source entry because the public site is unavailable; a Reaparr update is awaiting review.',
+    description: 'The original PlexRipper entry from the OpenApps directory, still available on GitHub.',
   },
   {
     title: 'Reaparr Helm Chart', publisher: 'TrueCharts', kind: 'Community package', icon: 'i-lucide-package',
@@ -111,22 +146,22 @@ const entries = [
   {
     title: 'Portainer App Catalog', publisher: 'Pi-Hosted', kind: 'Historical listing', icon: 'i-lucide-archive',
     href: 'https://github.com/novaspirit/pi-hosted/blob/master/docs/AppList.md', image: 'pi-hosted', width: 320, height: 320,
-    description: 'Lists PlexRipper in its app catalog. A Reaparr template update with the current image and ARM64 support is awaiting review.',
+    description: 'The Pi-Hosted team included PlexRipper in their collection of Portainer app templates.',
   },
   {
     title: 'PlexRipper Application', publisher: 'NewPush Labs', kind: 'Application documentation', icon: 'i-lucide-book-open',
     href: 'https://labs.newpush.com/applications/PlexRipper.html',
-    description: 'Documents the PlexRipper application and deployment settings. A Reaparr name, image, logo, and configuration update is awaiting review.',
+    description: 'An older guide to running PlexRipper with the Pi-Hosted template.',
   },
   {
     title: 'December 8, 2024 Archive', publisher: 'Track Awesome List', kind: 'Historical listing', icon: 'i-lucide-archive',
     href: 'https://www.trackawesomelist.com/2024/12/08/',
-    description: 'Records the PlexRipper entry in an Awesome Selfhosted update. A homepage-link and star-count correction is awaiting review.',
+    description: 'The day PlexRipper appeared in the Awesome Selfhosted roundup.',
   },
   {
     title: 'Week 49, 2024 Archive', publisher: 'Track Awesome List', kind: 'Historical listing', icon: 'i-lucide-archive',
     href: 'https://www.trackawesomelist.com/2024/49/',
-    description: 'Includes the same PlexRipper mention in the weekly archive. A homepage-link and star-count correction is awaiting review.',
+    description: 'PlexRipper and the other projects added to Awesome Selfhosted that week.',
   },
 ];
 </script>

@@ -1,52 +1,34 @@
 <template>
   <div>
-    <aside
-      aria-label="Reaparr 1.0 launch"
-      class="border-b border-primary/25 bg-primary/10">
-      <UContainer class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-3 text-sm">
-        <strong class="text-highlighted">{{ launched ? 'Reaparr 1.0 is here' : 'Reaparr 1.0 launch · December 18, 2026' }}</strong>
-        <UButton
-          to="/download"
-          label="Download Reaparr"
-          icon="i-lucide-download" />
-        <NuxtLink
-          class="underline underline-offset-4 hover:text-primary"
-          to="/v1.0">What’s new in 1.0</NuxtLink>
-      </UContainer>
-    </aside>
     <UPageHero
       :title="title"
       orientation="horizontal"
-      description="Build your own media library from the Plex servers you have access to. Reaparr downloads movies, TV shows, music, photos and other videos to your computer, home server or NAS."
+      description="Download movies, TV shows, music, photos and other videos from the Plex servers you have access to. Save them on your computer or add them to your own Plex server."
       :ui="pageHeroUi">
       <template #links>
+        <UButton
+          label="Download Reaparr"
+          to="/download"
+          size="lg"
+          icon="i-lucide-download" />
+        <UButton
+          label="Get Started"
+          to="/docs/getting-started"
+          color="neutral"
+          variant="subtle"
+          size="lg"
+          trailing-icon="i-lucide-arrow-right" />
         <UButton
           label="Donate"
           to="/donate"
           size="lg"
           icon="i-lucide-hand-coins"
           color="neutral"
-          variant="subtle" />
-        <UButton
-          label="Get Started"
-          to="/docs/getting-started"
-          size="lg"
-          trailing-icon="i-lucide-arrow-right" />
-        <div class="mt-1 flex basis-full flex-wrap items-center justify-center gap-2 lg:justify-start">
-          <a
-            v-for="badge in communityBadges"
-            :key="badge.href"
-            :href="badge.href"
-            class="rounded-sm py-1 hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-            <img
-              :src="badge.src"
-              :alt="badge.alt"
-              :width="badge.width"
-              height="20"
-              class="h-5 object-contain"
-              fetchpriority="low">
-          </a>
-        </div>
+          variant="link" />
+        <p class="basis-full text-sm text-toned">
+          Windows · macOS · Linux · Docker · Unraid · Synology · Umbrel
+        </p>
+        <MobileInstallShare class="basis-full text-left" />
       </template>
       <template #top>
         <HeroBackground />
@@ -97,29 +79,28 @@
       </template>
     </UPageHero>
     <UContainer>
-      <ScreenshotsMarquee />
+      <ul
+        aria-label="Reaparr community and development"
+        class="grid grid-cols-2 gap-1 rounded-xl border border-default bg-elevated/75 p-2 sm:grid-cols-4">
+        <li
+          v-for="stat in communityStats"
+          :key="stat.label">
+          <NuxtLink
+            :to="stat.to"
+            class="group flex h-full flex-col items-center justify-center rounded-lg px-1 py-3 text-center hover:bg-accented focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="flex items-center gap-2 text-xl font-bold text-highlighted sm:text-2xl">
+              <UIcon
+                :name="stat.icon"
+                class="size-5 text-primary" />
+              {{ stat.value }}
+            </span>
+            <span class="text-sm text-toned underline-offset-4 group-hover:underline">{{ stat.label }}</span>
+          </NuxtLink>
+        </li>
+      </ul>
     </UContainer>
 
     <div>
-      <UPageSection
-        v-bind="pageSectionUi"
-        title="Download from Plex and keep the original files"
-        description="Plex’s offline downloads stay in the Plex app. With a direct download, Reaparr saves the original file in a folder you choose. Play it in your favorite media player or save it where your own Plex server can find it."
-        :links="[
-          {
-            label: 'Download Reaparr',
-            to: '/download',
-            icon: 'i-lucide-download',
-            trailing: true,
-          },
-          {
-            label: 'Explore Reaparr features',
-            to: '/docs/overview/features',
-            color: 'neutral',
-            variant: 'subtle',
-          },
-        ]" />
-
       <!-- Library Feature -->
       <UPageSection
         v-bind="pageSectionUi"
@@ -148,26 +129,38 @@
           },
         ]">
         <ProseImg
-          src="/img/screenshots/silver-nova-tv-episode-selection.avif"
+          src="/img/screenshots/silver-nova-movies-comparison.avif"
           width="800"
           height="450"
           sizes="480px 480:800px lg:600px"
           loading="lazy"
           class="w-full rounded-xl border border-default"
-          alt="Selecting individual episodes of Shadows of the City" />
+          alt="Filtering a Plex movie library by missing titles and available quality upgrades" />
       </UPageSection>
+
+      <UContainer>
+        <ScreenshotsMarquee />
+      </UContainer>
+      <UPageSection
+        v-bind="pageSectionUi"
+        title="Keep the original files"
+        description="Plex Downloads lets you watch offline in the Plex app. A direct download with Reaparr gives you the original file. Save it in your Movies folder, open it in VLC or copy it to your NAS."
+        :links="[
+          { label: 'Download Reaparr', to: '/download', icon: 'i-lucide-download' },
+          { label: 'See all features', to: '/docs/overview/features', color: 'neutral', variant: 'subtle' },
+        ]" />
 
       <!-- Download Features -->
       <UPageSection
         v-bind="pageSectionUiReverse"
         orientation="horizontal"
         headline="Downloads"
-        title="A resilient, multi-threaded download client"
-        description="Reaparr can split a large file into parts and download them in parallel. You can also download from several Plex servers at once."
+        title="Multi-threaded downloads from Plex"
+        description="Reaparr downloads several parts of a file at once. Each Plex server has its own queue, so you can download a movie from one server while a TV series downloads from another."
         :features="[
           {
-            title: 'Pick up where you left off',
-            description: 'Server went offline halfway through a 4K movie? Reaparr automatically resumes the direct download when the server comes back.',
+            title: 'Automatic resume',
+            description: 'If a Plex server goes offline during a direct download, Reaparr resumes where it stopped when the server comes back online.',
             icon: 'i-lucide-refresh-cw',
             to: '/docs/overview/features#download-management',
           },
@@ -296,8 +289,8 @@
         v-bind="pageSectionUiReverse"
         orientation="horizontal"
         headline="Installation"
-        title="Let your NAS do the downloading"
-        description="Run Reaparr in Docker on your home server, Unraid or Synology NAS. Queue a season from your laptop, close the lid and let the server finish the downloads."
+        title="Run Reaparr on your home server or NAS"
+        description="Install Reaparr on Unraid, Synology or Umbrel, or run it in Docker. Start a download from your laptop, then close the lid. Your server does the rest."
         :features="[
           {
             title: 'Prefer a desktop app?',
@@ -349,27 +342,13 @@ import { trailerPoster } from '~/utils/trailer';
 
 const trailerOpen = ref(false);
 const stableVersion = useStableVersion();
-const launched = computed(() => Number(stableVersion.value?.slice(1).split('.')[0]) >= 1);
-
-const communityBadges = [
-  {
-    href: 'https://github.com/Reaparr/Reaparr',
-    src: 'https://img.shields.io/github/stars/Reaparr/Reaparr?style=flat&logo=github&label=GitHub%20stars&color=facc15',
-    alt: 'Reaparr stars on GitHub',
-    width: 127,
-  },
-  {
-    href: 'https://hub.docker.com/r/reaparr/reaparr/',
-    src: 'https://img.shields.io/docker/pulls/reaparr/reaparr?logo=docker&logoColor=white&label=Docker%20pulls&color=0d78d5',
-    alt: 'Reaparr pulls on Docker Hub',
-    width: 133,
-  },
-  {
-    href: 'https://discord.com/invite/k2KvDJbnNm',
-    src: 'https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2Fk2KvDJbnNm%3Fwith_counts%3Dtrue&query=%24.approximate_member_count&label=Discord&suffix=%20members&logo=discord&logoColor=white&color=5865F2',
-    alt: 'Reaparr Discord members — join the server',
-    width: 155,
-  },
+const repository = 'https://github.com/Reaparr/Reaparr';
+const discord = 'https://discord.com/invite/k2KvDJbnNm';
+const communityStats = [
+  { label: 'GitHub stars', value: '700+', icon: 'i-lucide-star', to: repository },
+  { label: 'Docker pulls', value: '160K+', icon: 'i-simple-icons-docker', to: 'https://hub.docker.com/r/reaparr/reaparr/' },
+  { label: 'Discord members', value: '450+', icon: 'i-simple-icons-discord', to: discord },
+  { label: 'In development', value: '6 years', icon: 'i-lucide-code', to: '/v1.0' },
 ];
 
 const pageHeroUi = {
@@ -396,7 +375,10 @@ const description = 'Reaparr is a self-hosted Plex media downloader. Choose movi
 const homeUrl = withSiteUrl('/');
 const logoUrl = withSiteUrl('/favicon.svg');
 const downloadUrl = withSiteUrl('/download');
-const screenshotUrl = withSiteUrl('/img/screenshots/silver-nova-tv-episode-selection.avif');
+const screenshotUrl = withSiteUrl('/img/screenshots/silver-nova-movies-comparison.avif');
+const helpUrl = withSiteUrl('/docs/getting-started');
+const changelogUrl = withSiteUrl('/changelog');
+const license = `${repository}/blob/dev/LICENSE`;
 
 useSeoMeta({
   titleTemplate: '',
@@ -426,6 +408,13 @@ useHead(() => ({
             '@type': 'SoftwareApplication',
             '@id': `${homeUrl.value}#software`,
             name: 'Reaparr',
+            alternateName: 'PlexRipper',
+            softwareVersion: stableVersion.value?.slice(1),
+            license,
+            softwareHelp: { '@type': 'WebPage', url: helpUrl.value },
+            releaseNotes: changelogUrl.value,
+            featureList: ['Plex library comparison', 'Multi-threaded downloads', 'Sonarr and Radarr integration', 'Download speed scheduling'],
+            sameAs: repository,
             description,
             url: homeUrl.value,
             applicationCategory: 'MultimediaApplication',
@@ -437,12 +426,19 @@ useHead(() => ({
             publisher: { '@id': `${homeUrl.value}#organization` },
           },
           {
+            '@type': 'SoftwareSourceCode',
+            codeRepository: repository,
+            name: 'Reaparr',
+            license,
+            targetProduct: { '@id': `${homeUrl.value}#software` },
+          },
+          {
             '@type': 'Organization',
             '@id': `${homeUrl.value}#organization`,
             name: 'Reaparr',
             url: homeUrl.value,
             logo: logoUrl.value,
-            sameAs: ['https://github.com/Reaparr/Reaparr', 'https://discord.com/invite/k2KvDJbnNm'],
+            sameAs: ['https://github.com/Reaparr', discord],
           },
         ],
       }),

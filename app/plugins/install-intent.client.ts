@@ -1,11 +1,13 @@
 import { defineNuxtPlugin } from '#app';
 import { containerPlatforms, desktopPlatforms, screenshotGroups } from '~/composables/useGeneral';
 
-const installer = /^https:\/\/github\.com\/Reaparr\/Reaparr\/releases\/(?:latest\/download|download\/v\d+\.\d+\.\d+-dev\.\d+)\/Reaparr-(win|osx|linux)-(?:x64|arm64)-(stable|dev)(?:-Setup\.(?:exe|pkg)|\.AppImage)$/;
+const installer = /^https:\/\/github\.com\/Reaparr\/Reaparr\/releases\/(?:latest\/download|download\/v\d+\.\d+\.\d+-dev\.\d+)\/Reaparr-(win|osx|linux)-(?:x64|arm64)-(stable|dev)(?:-Setup\.(?:exe|pkg)|\.AppImage|-Portable\.zip)$/;
 const platforms = { win: 'windows', osx: 'macos', linux: 'linux' } as const;
 
 const setupLinks: Record<string, string> = {
   'https://github.com/sponsors/Reaparr': 'reaparr_donation_intent',
+  'https://ko-fi.com/jasonlandbridge': 'reaparr_kofi_donation_intent',
+  'https://github.com/Reaparr/Reaparr': 'reaparr_github_click',
   'https://aur.archlinux.org/packages/reaparr-bin': 'reaparr_aur_stable_click',
   'https://aur.archlinux.org/packages/reaparr-dev-bin': 'reaparr_aur_dev_click',
   'https://discord.com/invite/k2KvDJbnNm': 'reaparr_discord_click',
@@ -23,8 +25,8 @@ const pageEvents: Record<string, string> = {
   '/download': 'reaparr_download_view',
 };
 
-for (const { slug } of [...desktopPlatforms, ...containerPlatforms]) {
-  setupLinks[`/docs/installation/${slug}`] = `reaparr_install_${slug}_click`;
+for (const { slug, to } of [...desktopPlatforms, ...containerPlatforms]) {
+  setupLinks[to] = `reaparr_install_${slug}_click`;
 }
 
 const installActions: Record<string, string> = {
@@ -129,9 +131,11 @@ export default defineNuxtPlugin(() => {
       ? `reaparr_${match[2]}_download_${platforms[match[1] as keyof typeof platforms]}_click`
       : setupLinks[link.origin === location.origin ? link.pathname.replace(/\/$/, '') : href];
     if (!eventName) return;
-    track(eventName);
+    const details = match ? { format: href.endsWith('.zip') ? 'portable' : 'installer' } : undefined;
+    track(eventName, details);
+    if (eventName === 'reaparr_docker_hub_click' && route.path === '/') return;
     const platform = match ? platforms[match[1] as keyof typeof platforms] : installActions[eventName];
-    if (platform) track('reaparr_install_intent', { platform, action: eventName });
+    if (platform) track('reaparr_install_intent', { platform, action: eventName, ...details });
   }
 
   document.addEventListener('playing', trackPlayback, true);
