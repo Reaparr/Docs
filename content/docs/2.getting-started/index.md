@@ -1,23 +1,21 @@
 ---
 title: Getting started
-description: Choose a release channel and find the installation guide for the computer, server, or NAS that will run Reaparr.
+description: Install Reaparr on your computer, home server or NAS.
 seo:
   title: Getting Started with Reaparr
-  description: Install Reaparr on Docker, Unraid, Linux, Windows, macOS, or Synology and start downloading media from Plex servers you can access.
+  description: Choose between Stable and Dev, then install Reaparr on Windows, macOS, Linux, Unraid, Synology or Umbrel, or run it in Docker.
 ---
 
-**On a phone?** Install Reaparr on a computer, server, or NAS first. Then open it in your phone’s browser to manage downloads. Reaparr doesn’t run on iOS or Android.
-
-Already know your platform? [Download Reaparr](/download) or follow the installation guides below.
-
+::mobile-install-share
+::
 ## Release channels
 
 | Channel | When to choose it |
 | --- | --- |
-| **Stable (recommended)** | Recommended for most users  |
-| **Development** | Latest changes, bug fixes and new features but may be unstable. |
+| **Stable** | Recommended for everyday use. |
+| **Development (Dev)** | Choose Dev to try a new feature or bug fix before the next stable release. You may run into bugs. |
 
-Already using Reaparr? [How to switch between Stable and Dev](/docs/faq#switching-channels).
+Already running Reaparr? [Switch between Stable and Dev](/docs/faq#switching-channels).
 
 ## Prerequisites
 
@@ -26,7 +24,9 @@ Already using Reaparr? [How to switch between Stable and Dev](/docs/faq#switchin
 
 ## Choose an installation method
 
-Choose the guide for the machine that will run Reaparr, not the device you’re reading this on.
+Select your platform for installation instructions.
+
+If you only need the installer, [download Reaparr](/download).
 
 ::install-platform-chooser
 ::

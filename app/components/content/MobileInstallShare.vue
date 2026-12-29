@@ -1,5 +1,5 @@
 <template>
-  <div class="not-prose my-4 rounded-lg border border-default bg-elevated/60 p-3 sm:hidden">
+  <div class="not-prose my-4 rounded-lg border border-default bg-elevated/60 p-3 sm:hidden sm:[&+h2]:mt-0">
     <p class="text-sm/6 text-toned">
       <strong class="text-highlighted">On a phone?</strong>
       Install Reaparr on a computer, server or NAS first. Then manage downloads from your phone’s browser.
