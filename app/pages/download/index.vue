@@ -67,7 +67,7 @@
           :key="platform.slug"
           :to="platform.to"
           :icon="platform.icon"
-          :label="platform.slug === 'umbrel' ? 'Umbrel App Store' : `${platform.label} setup`"
+          :label="`${platform.label} setup`"
           size="lg"
           color="neutral"
           variant="subtle" />

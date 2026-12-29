@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="1600" height="1040" role="img" aria-labelledby="title desc" font-family="Public Sans, system-ui, sans-serif" font-size="19" fill="#fafafa">
+  <title id="title">From a Plex search to a Sonarr or Radarr import</title>
+  <desc id="desc">Sonarr or Radarr searches Reaparr’s indexer, receives matches and requests one result. Reaparr downloads the file from Plex Media Server and leaves it in the download folder. Sonarr or Radarr imports it into the final library folder.</desc>
+  <defs>
+    <radialGradient id="backdrop" cx="82%" cy="0%" r="100%">
+      <stop stop-color="#560605"/>
+      <stop offset="1" stop-color="#100708"/>
+    </radialGradient>
+    <linearGradient id="header" x2="0" y2="1">
+      <stop stop-color="#890a08"/>
+      <stop offset="1" stop-color="#540303"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5 0 10Z" fill="#ff5148"/>
+    </marker>
+    <g id="reaper">
+      <path fill="#e32b13" stroke="#0a0303" stroke-width="2" d="M27 57Q-2 51 3 26L9 32Q5 21 13 12L15 22Q16 8 30 1Q27 11 35 14L39 6Q47 15 46 25L51 19Q62 47 27 57Z"/>
+      <path fill="#ffac06" d="M27 53Q6 48 7 32L13 39Q10 26 19 18L18 26Q19 13 27 9L35 25L41 17Q51 38 27 53Z"/>
+      <path fill="#080303" d="M13 38C7 14 31 4 41 23Q53 36 42 46Q48 35 39 30Q38 44 24 51Z"/>
+      <path fill="#fff" d="M17 33C14 17 31 16 35 30Q37 34 31 35L29 40L23 41L21 37Z"/>
+      <path fill="#080303" d="M19 28Q25 30 23 33Q18 34 19 28M26 32Q26 29 32 28Q32 34 26 32M24 36L25 33L27 36Z"/>
+      <path stroke="#080303" stroke-width="6" d="M17 50Q39 35 46 23"/>
+      <path stroke="#ffb000" stroke-width="3" d="M17 50Q39 35 46 23"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="798" height="518" rx="14" fill="url(#backdrop)" stroke="#7f1d1d" stroke-width="2"/>
+  <path d="M2 400L236 235 380 520H15Q2 520 2 506ZM798 145L465 519H798Z" fill="#ef241a" opacity=".045"/>
+  <path d="M134 83V290M666 83V290" stroke="#af6865" stroke-width="2" stroke-dasharray="5 6"/>
+  <g stroke="#ff5148" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M134 141H663"/>
+    <path d="M666 211H137"/>
+    <path d="M134 281H663"/>
+    <path d="M230 377H295"/>
+    <path d="M502 377H567"/>
+  </g>
+  <g stroke="#ef382e" stroke-width="1.6" fill="url(#header)">
+    <rect x="18" y="18" width="232" height="66" rx="7"/>
+    <rect x="550" y="18" width="232" height="66" rx="7"/>
+  </g>
+  <use href="#reaper" x="573" y="22"/>
+  <g font-size="22" font-weight="700" text-anchor="middle">
+    <text x="134" y="59">Sonarr or Radarr</text>
+    <text x="695" y="59">Reaparr</text>
+  </g>
+  <g text-anchor="middle" font-weight="500">
+    <text x="400" y="126"><tspan fill="#ffac45" font-weight="700">1.</tspan> Searches the Reaparr indexer</text>
+    <text x="400" y="196"><tspan fill="#ffac45" font-weight="700">2.</tspan> Returns matching movies or episodes</text>
+    <text x="400" y="266"><tspan fill="#ffac45" font-weight="700">3.</tspan> Picks a result and requests the download</text>
+  </g>
+  <path d="M18 307H782" stroke="#79312e"/>
+  <g fill="#110909" stroke="#cb2921" stroke-width="1.6">
+    <rect x="18" y="329" width="212" height="96" rx="7"/>
+    <rect x="298" y="329" width="204" height="96" rx="7"/>
+    <rect x="570" y="329" width="212" height="96" rx="7"/>
+  </g>
+  <path fill="#e5a00d" d="M111 344H123L136 362 123 380H111L124 362Z"/>
+  <g fill="none" stroke="#ff655b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M381 375V350H395L400 355H419V378H381Z M400 360V372M395 367L400 372 405 367"/>
+    <path d="M659 348V377M666 348V377M674 353V377M681 349L692 376"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-weight="650">
+      <text x="124" y="408">Plex Media Server</text>
+      <text x="400" y="408">Download folder</text>
+      <text x="676" y="408">TV or movie library</text>
+    </g>
+    <text x="219" y="463"><tspan fill="#ffac45" font-weight="700">4.</tspan> Reaparr downloads the file</text>
+    <text x="219" y="489">to the download folder.</text>
+    <text x="581" y="463"><tspan fill="#ffac45" font-weight="700">5.</tspan> Sonarr or Radarr imports it</text>
+    <text x="581" y="489">into its final folder.</text>
+  </g>
+</svg>

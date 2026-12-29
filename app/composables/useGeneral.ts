@@ -10,7 +10,7 @@ export const containerPlatforms = [
   { slug: 'docker', label: 'Docker', icon: 'i-simple-icons-docker', to: '/docs/installation/docker' },
   { slug: 'unraid', label: 'Unraid', icon: 'i-simple-icons-unraid', to: '/docs/installation/unraid' },
   { slug: 'synology', label: 'Synology', icon: 'i-simple-icons-synology', to: '/docs/installation/synology' },
-  { slug: 'umbrel', label: 'Umbrel', icon: 'i-simple-icons-umbrel', to: 'https://apps.umbrel.com/app/reaparr' },
+  { slug: 'umbrel', label: 'Umbrel', icon: 'i-simple-icons-umbrel', to: '/docs/installation/umbrel' },
 ] as const;
 
 function screenshot(id: string, text: string): IScreenshot {

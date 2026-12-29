@@ -14,6 +14,7 @@ const setupLinks: Record<string, string> = {
   'https://hub.docker.com/r/reaparr/reaparr/': 'reaparr_docker_hub_click',
   'https://github.com/Reaparr/Reaparr/blob/dev/docker/docker-compose.yml': 'reaparr_docker_compose_reference_click',
   'https://ca.unraid.net/apps?q=reaparr': 'reaparr_unraid_catalog_click',
+  'https://apps.umbrel.com/app/reaparr': 'reaparr_umbrel_store_click',
 };
 
 const pageEvents: Record<string, string> = {
@@ -33,6 +34,7 @@ const installActions: Record<string, string> = {
   reaparr_docker_hub_click: 'docker',
   reaparr_docker_compose_reference_click: 'docker',
   reaparr_unraid_catalog_click: 'unraid',
+  reaparr_umbrel_store_click: 'umbrel',
   reaparr_aur_stable_click: 'linux',
   reaparr_aur_dev_click: 'linux',
 };

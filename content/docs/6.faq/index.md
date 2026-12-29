@@ -49,7 +49,7 @@ Use the [Download page](/download) for desktop installers or choose a setup guid
 - [Linux](/docs/installation/linux)
 - [macOS](/docs/installation/macos)
 - [Synology](/docs/installation/synology)
-- [Umbrel App Store](https://apps.umbrel.com/app/reaparr) (umbrelOS 1.1 or later)
+- [Umbrel](/docs/installation/umbrel)
 
 #default-creds
 Use these to sign in to Reaparr, then change the default password.
