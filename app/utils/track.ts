@@ -1,5 +1,5 @@
 type AnalyticsWindow = Window & {
-  clarity?: (action: 'event', name: string) => void;
+  clarity?: (...args: ['event', string] | ['set', string, string]) => void;
   gtag?: (...args: unknown[]) => void;
 };
 
@@ -71,13 +71,22 @@ export function startAnalytics(measurementId: string) {
   return true;
 }
 
+export function isAnalyticsEnabled() {
+  return enabled;
+}
+
 export function trackPage(path: string) {
   if (googleEnabled) googleTag('event', 'page_view', { page_location: location.origin + path });
 }
 
 export function track(eventName: string, details?: Record<string, string>) {
   if (!enabled) return;
-  (window as AnalyticsWindow).clarity?.('event', eventName);
+  const { clarity } = window as AnalyticsWindow;
+  if (details?.update_version) {
+    clarity?.('set', 'update_version', details.update_version);
+    if (details.screenshot) clarity?.('set', 'update_screenshot', details.screenshot);
+  }
+  clarity?.('event', eventName);
   if (!googleEnabled) return;
   const params = { ...details, page_location: location.origin + location.pathname };
   if (eventName.startsWith('reaparr_screenshot_open_')) {

@@ -6,3 +6,4 @@ export * from './useImageModal';
 export * from './useStableVersion';
 export * from './useSocialPreview';
 export * from './useUpdates';
+export * from './useUpdateTracking';

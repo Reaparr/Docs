@@ -1,6 +1,6 @@
 <template>
   <UContainer class="max-w-5xl py-8 sm:py-14">
-    <article>
+    <article ref="article">
       <header class="mx-auto max-w-3xl">
         <NuxtLink
           to="/updates"
@@ -39,7 +39,8 @@
           <CopyableValue
             label="Share this update"
             copy-label="Copy link"
-            :value="url" />
+            :value="url"
+            @copied="trackShare" />
         </template>
         <NuxtLink
           to="/changelog"
@@ -60,6 +61,8 @@ if (!post || (!import.meta.dev && !post.publishedAt)) {
   throw createError({ statusCode: 404, statusMessage: 'Update not found', fatal: true });
 }
 const url = withSiteUrl(post.path);
+const article = useTemplateRef<HTMLElement>('article');
+const trackShare = useUpdateTracking(article, post.version);
 useSeoMeta({
   title: post.title,
   description: post.description,

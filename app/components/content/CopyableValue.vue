@@ -43,6 +43,7 @@ const props = defineProps<{
   copyLabel?: string;
 }>();
 
+const emit = defineEmits<{ copied: [] }>();
 const valueEl = ref<HTMLElement | null>(null);
 const state = ref<'idle' | 'copied' | 'error'>('idle');
 const announcement = ref('');
@@ -90,6 +91,7 @@ async function copyValue() {
 
   state.value = 'copied';
   announcement.value = `${props.label} copied to clipboard.`;
+  emit('copied');
   resetTimer = setTimeout(() => {
     state.value = 'idle';
     announcement.value = '';
