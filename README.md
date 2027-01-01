@@ -22,6 +22,14 @@ Start the development server on http://localhost:4000
 bun run dev
 ```
 
+## Release updates
+
+Run `bun run dev` and open [Updates](http://localhost:4000/updates). Drafts appear here only during development. Keep the dev server on localhost.
+
+Use `plans/updates/articles/1.1.md` for the draft and `plans/updates/img/1.1/` for its screenshots and 1200 × 630 JPEG share image. These files are local and Git-ignored. Use `path: /updates/1.1`, a quoted full `version`, `title`, `description`, `author`, `image` and `imageAlt` in front matter. Reference images as `/img/updates/1.1/filename.webp` in `feature-screenshot` blocks. Include width, height and caption; mark the first image `eager`.
+
+When Stable ships, check the article against the final release, replace preview instructions with upgrade notes and add `publishedAt` as a quoted `YYYY-MM-DD` date. Move the Markdown to `content/updates/1.1.md` and its image directory to `public/img/updates/1.1/`. The URLs stay the same. The 1.0 entry links to the original `/v1.0` launch page.
+
 ## Production
 
 Build the application for production:

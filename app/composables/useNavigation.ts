@@ -23,6 +23,12 @@ export const useNavigation = () => {
       active: route.path.startsWith('/screenshots'),
     },
     {
+      label: 'Updates',
+      icon: 'i-lucide-newspaper',
+      to: '/updates',
+      active: route.path.startsWith('/updates') || route.path === '/v1.0',
+    },
+    {
       label: 'Changelog',
       icon: 'i-lucide-history',
       to: '/changelog',
@@ -68,6 +74,11 @@ export const useNavigation = () => {
       label: 'Trailer',
       icon: 'i-lucide-play',
       to: '/trailer',
+    },
+    {
+      label: 'Updates',
+      icon: 'i-lucide-newspaper',
+      to: '/updates',
     },
     {
       label: 'Changelog',

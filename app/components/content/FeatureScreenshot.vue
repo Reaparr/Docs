@@ -7,7 +7,17 @@
       :aria-label="`Enlarge image: ${caption}`"
       aria-haspopup="dialog"
       @click="openModal({ src, text: caption })">
+      <img
+        v-if="src.startsWith('/img/updates/')"
+        :src="src"
+        :width="width"
+        :height="height"
+        :alt="caption"
+        :loading="eager ? 'eager' : 'lazy'"
+        :fetchpriority="eager ? 'high' : 'auto'"
+        class="block h-auto w-full">
       <NuxtImg
+        v-else
         :src="src"
         sizes="640px sm:960px"
         quality="85"
@@ -34,7 +44,7 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{ caption: string; src?: string; width?: string | number; height?: string | number }>();
+defineProps<{ caption: string; src?: string; width?: string | number; height?: string | number; eager?: boolean }>();
 
 const { openModal } = useImageModal();
 </script>

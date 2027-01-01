@@ -12,11 +12,11 @@
           to: 'https://github.com/Reaparr/Reaparr/releases/latest',
         },
         {
-          label: 'What’s new in 1.0',
-          icon: 'i-lucide-sparkles',
+          label: 'Reaparr updates',
+          icon: 'i-lucide-newspaper',
           variant: 'subtle',
           size: 'md',
-          to: '/v1.0',
+          to: '/updates',
         },
         {
           label: 'Installation options',
@@ -140,6 +140,12 @@
             </NuxtLink>
           </template>
           <template #body>
+            <NuxtLink
+              v-if="articles.has(version.tag)"
+              :to="articles.get(version.tag)"
+              class="mb-4 inline-block font-semibold underline underline-offset-4 hover:text-primary">
+              What’s new in {{ version.tag }}
+            </NuxtLink>
             <MDC
               v-if="version.markdown"
               :value="version.markdown" />
@@ -159,6 +165,10 @@ useSeoMeta({
   description: 'Read the release notes for Stable and Dev builds of Reaparr.',
   ogDescription: 'Read the release notes for Stable and Dev builds of Reaparr.',
 });
+
+const { data: updates } = await useUpdates();
+const articles = computed(() => new Map<string, string>(updates.value?.filter((post) => post.publishedAt)
+  .map((post) => [`v${post.version}`, post.path] as const)));
 
 const activeFilter = shallowRef<'stable' | 'dev'>('stable');
 const releaseFilters = [

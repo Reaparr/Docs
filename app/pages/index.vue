@@ -28,6 +28,12 @@
         <p class="basis-full text-sm text-toned">
           Windows · macOS · Linux · Docker · Unraid · Synology · Umbrel
         </p>
+        <NuxtLink
+          v-if="latestUpdate"
+          :to="latestUpdate.path"
+          class="basis-full text-sm font-semibold text-highlighted underline decoration-primary underline-offset-4 hover:text-primary">
+          {{ latestUpdate.title }}
+        </NuxtLink>
         <MobileInstallShare class="basis-full text-left" />
       </template>
       <template #top>
@@ -342,6 +348,8 @@ import { trailerPoster } from '~/utils/trailer';
 
 const trailerOpen = ref(false);
 const stableVersion = useStableVersion();
+const { data: updates } = await useUpdates();
+const latestUpdate = computed(() => updates.value?.find((post) => post.publishedAt));
 const repository = 'https://github.com/Reaparr/Reaparr';
 const discord = 'https://discord.com/invite/k2KvDJbnNm';
 const communityStats = [

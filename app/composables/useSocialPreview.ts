@@ -1,5 +1,5 @@
-export function useSocialPreview(name: 'download' | 'features' | 'screenshots' | 'trailer' | 'v1.0', alt: string) {
-  const image = withSiteUrl(`/img/social/${name}.jpg`);
+export function useSocialPreview(name: string, alt: string) {
+  const image = withSiteUrl(name.startsWith('/') ? name : `/img/social/${name}.jpg`);
   const route = useRoute();
   const url = withSiteUrl(computed(() => route.path));
 
