@@ -48,7 +48,7 @@ Checkout the [deployment documentation](https://v3.nuxtjs.org/docs/deployment) f
 
 ### Amplify redirects and indexing
 
-In **Hosting → Rewrites and redirects → Manage redirects**, keep the `/v1.0` rewrite and the `/updates/<version>` → `/updates/<version>.html` not-found rewrite (`404-200`) before the final `404` rule. The latter only handles missing paths so Nuxt’s existing `_payload.json` and HTML files remain accessible. Amplify stores these rules in the console; `amplify.yml` only controls the build.
+For each new dotted release URL, add an exact **200 rewrite** in Amplify under **Hosting → Rewrites and redirects → Manage redirects**. For example, `/updates/1.1` → `/updates/1.1.html`. Keep these rules and the existing `/v1.0` rewrite before the final `404` rule. Don’t use a wildcard that also matches Nuxt’s `_payload.json`. Amplify stores these rules in the console; `amplify.yml` only controls the build.
 
 Run `bun run generate:amplify` before publishing. Packaging fails if a published update is missing its article HTML or sitemap entry. After deploying, open the article’s campaign URL directly in a new tab to check that it loads without changing the address.
 
