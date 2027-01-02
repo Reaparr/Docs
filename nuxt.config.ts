@@ -106,7 +106,7 @@ export default defineNuxtConfig({
       ? [{ dir: fileURLToPath(new URL('./plans/updates/img/', import.meta.url)), baseURL: '/img/updates', fallthrough: true }]
       : [],
     prerender: {
-      routes: ['/', '/updates', '/v1.0', '/trailer', '/media', '/credits'],
+      routes: ['/', '/updates', '/trailer', '/media', '/credits'],
       crawlLinks: true,
       // Generates /path.html instead of /path/index.html so AWS Amplify can
       // serve routes without trailing slashes directly, avoiding 404 on hard refresh.

@@ -57,6 +57,10 @@
 <script setup lang="ts">
 const { data, error } = await useUpdates();
 if (error.value) throw error.value;
+if (import.meta.prerender) {
+  // Nitro treats the last part of a version like 1.1 as a file extension and skips the link.
+  prerenderRoutes((data.value ?? []).filter((post) => post.publishedAt).map((post) => post.path));
+}
 const posts = computed(() => [
   ...(data.value ?? []).filter((post) => !post.publishedAt),
   ...(data.value ?? []).filter((post) => post.publishedAt),
